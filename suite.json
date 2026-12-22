@@ -1,0 +1,101 @@
+{
+ "A": [
+  "GEO-T01",
+  "GEO-T02",
+  "GEO-T03",
+  "GEO-T04",
+  "GEO-T05",
+  "GEO-T06",
+  "GEO-T07",
+  "GEO-T08",
+  "GEO-T09",
+  "GEO-T10",
+  "GEO-T11",
+  "GEO-T12",
+  "GEO-T13",
+  "GEO-T14",
+  "GEO-T15",
+  "GEO-T16",
+  "GEO-T17"
+ ],
+ "B": [
+  "OBJ-T01",
+  "OBJ-T02",
+  "OBJ-T03",
+  "OBJ-T04",
+  "OBJ-T05",
+  "OBJ-T06",
+  "OBJ-T07",
+  "OBJ-T08",
+  "OBJ-T09",
+  "OBJ-T10",
+  "OBJ-T11",
+  "OBJ-T12",
+  "OBJ-T13"
+ ],
+ "C": [
+  "REL-T01",
+  "REL-T02",
+  "REL-T03",
+  "REL-T04",
+  "REL-T05",
+  "REL-T06",
+  "REL-T07",
+  "REL-T08",
+  "REL-T09",
+  "REL-T10",
+  "REL-T11"
+ ],
+ "D": [
+  "EDT-T01",
+  "EDT-T02",
+  "EDT-T03",
+  "EDT-T04",
+  "EDT-T05",
+  "EDT-T06"
+ ],
+ "E": [
+  "SPC-T01",
+  "SPC-T02",
+  "SPC-T03",
+  "SPC-T04",
+  "SPC-T05"
+ ],
+ "F": [
+  "DAT-T01",
+  "DAT-T02",
+  "DAT-T03",
+  "DAT-T04",
+  "DAT-T05"
+ ],
+ "G": [
+  "VIS-T01",
+  "VIS-T02"
+ ],
+ "H": [
+  "IO-T01",
+  "IO-T02",
+  "IO-T03",
+  "IO-T04",
+  "IO-T05",
+  "IO-T06"
+ ],
+ "I": [
+  "ANA-T01",
+  "ANA-T02",
+  "ANA-T03",
+  "ANA-T04"
+ ],
+ "J": [
+  "AUT-T01",
+  "AUT-T02",
+  "AUT-T03",
+  "AUT-T04",
+  "AUT-T05",
+  "AUT-T06"
+ ],
+ "K": [
+  "COL-T01",
+  "COL-T02"
+ ]
+}

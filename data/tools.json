@@ -1,0 +1,51 @@
+[
+ {
+  "id": "blender-bonsai",
+  "name": "Bonsai",
+  "version": "Blender 5.2.6, Bonsai 0.9.0post1",
+  "mcp": "ifc-bonsai-mcp",
+  "rule": "b"
+ },
+ {
+  "id": "freecad",
+  "name": "FreeCAD",
+  "version": "26.3",
+  "mcp": "neka-nat/freecad-mcp",
+  "rule": "b"
+ },
+ {
+  "id": "ifc-lite",
+  "name": "IFClite",
+  "version": "0.40.1",
+  "mcp": "@ifc-lite/mcp",
+  "rule": "a"
+ },
+ {
+  "id": "ifcopenshell",
+  "name": "IfcOpenShell",
+  "version": "0.9.0",
+  "mcp": "ifcopenshell-mcp",
+  "rule": ""
+ },
+ {
+  "id": "lapin",
+  "name": "Lapin",
+  "version": "0.1.3884",
+  "mcp": "Lapin MCP bridge",
+  "rule": "a"
+ },
+ {
+  "id": "mutinybim",
+  "name": "MutinyBIM",
+  "version": "0.2.445",
+  "mcp": "mutiny mcp",
+  "rule": "a"
+ },
+ {
+  "id": "openconstructiondesign",
+  "name": "OpenConstructionDesign",
+  "version": "2.0.8",
+  "mcp": "VibeBIMBench adapter",
+  "rule": "a"
+ }
+]
