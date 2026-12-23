@@ -180,13 +180,13 @@ function toolPage(main, id) {
     ${GROUPS.map(m => { const rs = all.filter(r => r.group === m); if (!rs.length) return ''; return `<h2 style="margin-top:28px">${groupName(m)}</h2>${m === MAIN ? legend() : ''}<div class="scroll" style="margin-top:8px"><table class="stack"><thead><tr><th>${L('Task', 'Aufgabe')}</th><th>${L('Runs', 'Läufe')}</th><th>${L('Mean score', 'Punkte im Mittel')}</th><th>${L('Cost per run', 'Kosten je Lauf')}</th><th>${L('What was missed most', 'Was am häufigsten fehlte')}</th></tr></thead><tbody>${TASKS.filter(k => rs.some(r => r.task === k.id)).map(k => { const x = rs.filter(r => r.task === k.id).sort((a, b) => a.run - b.run), miss = {}; x.forEach(r => r.checks.forEach(([c, p]) => { if (p < 1 && c[0] !== 'I') miss[c] = (miss[c] || 0) + 1; })); const top = Object.entries(miss).sort((a, b) => b[1] - a[1])[0]; return `<tr><td><a href="#task-${k.id}">${short(k.id)}</a> <span class="id muted">${k.id}</span></td><td>${pips(x)}</td><td class="num">${nf(mean(x.map(r => r.score)), 2)}</td><td class="num">${usd(mean(x.map(r => r.usd)))}</td><td>${top ? esc(k.checks.find(c => c[0] === top[0])?.[1] || top[0]) : '–'}</td></tr>`; }).join('')}</tbody></table></div>`; }).join('')}
     ${meshes.length ? `<h2 style="margin-top:28px">${L('Models it produced', 'Erzeugte Modelle')}</h2><div class="cards" id="cards"></div>` : ''}
   </div></section>`;
-  if (meshes.length) cards($('#cards'), meshes.map(r => ({ id: r.id, href: '#run-' + r.id, t: short(r.task), s: `${stat(r.status)}, ${L('score', 'Punkte')} ${nf(r.score, 2)}` })));
+  if (meshes.length) cards($('#cards'), meshes.map(r => ({ id: r.id, href: '#run-' + r.id, t: short(r.task), s: `${stat(r.status)}, ${L('score', 'Punkte')} ${nf(r.score, 2)}`, m: groupName(r.group) })));
   labelCells();
 }
 
 function cards(box, list) {
   const rig = new Rig(0.6, 0.45, 1.05);
-  box.innerHTML = list.map(c => `<div class="card">${c.id ? `<canvas data-id="${c.id}" tabindex="0" role="img" aria-label="${esc(c.t)}"></canvas>` : `<div class="ph">${esc(c.ph)}</div>`}<a href="${c.href}"><strong>${esc(c.t)}</strong><span class="small muted">${esc(c.s)}</span></a></div>`).join('');
+  box.innerHTML = list.map(c => `<div class="card">${c.id ? `<canvas data-id="${c.id}" tabindex="0" role="img" aria-label="${esc(c.t)}"></canvas>` : `<div class="ph">${esc(c.ph)}</div>`}<a href="${c.href}"><strong>${esc(c.t)}</strong><span class="small muted">${esc(c.s)}</span>${c.m ? `<span class="small muted">${esc(c.m)}</span>` : ''}</a></div>`).join('');
   $$('canvas', box).forEach(cv => { const v = show(cv, cv.dataset.id, rig); if (/SPC/.test(cv.dataset.id)) v.hidden.clear(); });
 }
 
@@ -386,7 +386,7 @@ function gallery(main) {
   </div></section>`;
   $('#gm').value = gal.group;
   const list = RUNS.filter(r => r.model3d && r.task === gal.task && (gal.group === 'all' || r.group === gal.group)).sort((a, b) => b.score - a.score);
-  if (list.length) cards($('#cards'), [{ id: 'reference-' + gal.task, href: '#task-' + gal.task, t: L('Reference', 'Referenz'), s: L('the target, built by script', 'das Ziel, per Skript gebaut') }, ...list.map(r => ({ id: r.id, href: '#run-' + r.id, t: tool(r.tool).name, s: `${stat(r.status)}, ${L('score', 'Punkte')} ${nf(r.score, 2)}${gal.group === 'all' ? ', ' + groupName(r.group) : ''}` }))]);
+  if (list.length) cards($('#cards'), [{ id: 'reference-' + gal.task, href: '#task-' + gal.task, t: L('Reference', 'Referenz'), s: L('the target, built by script', 'das Ziel, per Skript gebaut') }, ...list.map(r => ({ id: r.id, href: '#run-' + r.id, t: tool(r.tool).name, s: `${stat(r.status)}, ${L('score', 'Punkte')} ${nf(r.score, 2)}`, m: groupName(r.group) }))]);
   else $('#cards').innerHTML = `<p>${L('No model for this combination.', 'Für diese Kombination gibt es kein Modell.')}</p>`;
   $('#gt').addEventListener('change', e => { gal.task = e.target.value; route(true); $('#gt').focus(); });
   $('#gm').addEventListener('change', e => { gal.group = e.target.value; route(true); $('#gm').focus(); });
