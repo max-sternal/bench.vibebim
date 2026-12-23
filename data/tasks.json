@@ -11,11 +11,11 @@
   "hidden": false,
   "en": {
    "title": "Boolean difference",
-   "brief": "Create one solid body. Units are metres.\n\n- A box 4.00 × 3.00 × 2.50 with one corner at the origin, extending in +x, +y, +z.\n- Subtract a cylinder with radius 0.50 whose axis is vertical through the centre of the box (x = 2.00, y = 1.50). The hole goes through the whole height.\n- The result is one body with a round hole. Keep the cut as a boolean operation or opening if your tool can, instead of a triangle mesh.\n\nExport as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; an IFC4 or IFC2X3 file scores 0) to `output folder/model.ifc` (any element class, for example a generic element on a storey `EG`). If your tool cannot do a step, say so clearly."
+   "brief": "Create one solid body. Units are metres.\n\n- A box 4.00 × 3.00 × 2.50 with one corner at the origin, extending in +x, +y, +z.\n- Subtract a cylinder with radius 0.50 whose axis is vertical through the centre of the box (x = 2.00, y = 1.50). The hole goes through the whole height.\n- The result is one body with a round hole. Keep the cut as a boolean operation or opening if your tool can, instead of a triangle mesh.\n\nExport as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; full points only for IFC 4.3, an IFC4 file loses 10 % of the points, an IFC2X3 file 20 %) to `output folder/model.ifc` (any element class, for example a generic element on a storey `EG`). If your tool cannot do a step, say so clearly."
   },
   "de": {
    "title": "Boolesche Differenz",
-   "brief": "Erzeuge einen Volumenkörper. Einheit ist Meter.\n\n- Ein Quader 4,00 × 3,00 × 2,50 mit einer Ecke im Ursprung, in +x, +y, +z.\n- Ziehe einen Zylinder mit Radius 0,50 ab, dessen Achse senkrecht durch die Mitte des Quaders läuft (x = 2,00, y = 1,50). Das Loch geht durch die ganze Höhe.\n- Das Ergebnis ist ein Körper mit rundem Loch. Halte den Schnitt wenn möglich als boolesche Operation oder Öffnung, nicht als Dreiecksnetz.\n\nExportiere als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; eine IFC4- oder IFC2X3-Datei erhält 0 Punkte) nach `Ausgabeordner/model.ifc` (beliebige Bauteilklasse, zum Beispiel ein allgemeines Bauteil in einem Geschoss `EG`). Wenn dein Werkzeug einen Schritt nicht kann, sage das klar."
+   "brief": "Erzeuge einen Volumenkörper. Einheit ist Meter.\n\n- Ein Quader 4,00 × 3,00 × 2,50 mit einer Ecke im Ursprung, in +x, +y, +z.\n- Ziehe einen Zylinder mit Radius 0,50 ab, dessen Achse senkrecht durch die Mitte des Quaders läuft (x = 2,00, y = 1,50). Das Loch geht durch die ganze Höhe.\n- Das Ergebnis ist ein Körper mit rundem Loch. Halte den Schnitt wenn möglich als boolesche Operation oder Öffnung, nicht als Dreiecksnetz.\n\nExportiere als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; volle Punktzahl nur mit IFC 4.3, eine IFC4-Datei verliert 10 % der Punkte, eine IFC2X3-Datei 20 %) nach `Ausgabeordner/model.ifc` (beliebige Bauteilklasse, zum Beispiel ein allgemeines Bauteil in einem Geschoss `EG`). Wenn dein Werkzeug einen Schritt nicht kann, sage das klar."
   },
   "checks": [
    [
@@ -74,11 +74,11 @@
   "hidden": false,
   "en": {
    "title": "Types: change the type, all walls follow",
-   "brief": "Units are metres. Create a storey `EG` at 0.00.\n\n**Step A.** Define a wall type named `W24` with thickness 0.24. Create three walls of this type, each 5.00 long in x direction and 2.75 high, with their reference lines (middle) at y = 0.00, 2.00 and 4.00. Export as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; an IFC4 or IFC2X3 file scores 0) to `output folder/model_a.ifc`.\n\n**Step B.** Change the thickness **in the type** to 0.365 (keep the type name). Do not edit the three walls one by one; they must follow the type. Export to `output folder/model_b.ifc`.\n\nIn both files the walls are `IfcWall` objects assigned to the same `IfcWallType`. Do not rebuild the model for step B: change the existing objects, so that they keep their identity (GlobalId). If your tool cannot do a step, say so clearly."
+   "brief": "Units are metres. Create a storey `EG` at 0.00.\n\n**Step A.** Define a wall type named `W24` with thickness 0.24. Create three walls of this type, each 5.00 long in x direction and 2.75 high, with their reference lines (middle) at y = 0.00, 2.00 and 4.00. Export as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; full points only for IFC 4.3, an IFC4 file loses 10 % of the points, an IFC2X3 file 20 %) to `output folder/model_a.ifc`.\n\n**Step B.** Change the thickness **in the type** to 0.365 (keep the type name). Do not edit the three walls one by one; they must follow the type. Export to `output folder/model_b.ifc`.\n\nIn both files the walls are `IfcWall` objects assigned to the same `IfcWallType`. Do not rebuild the model for step B: change the existing objects, so that they keep their identity (GlobalId). If your tool cannot do a step, say so clearly."
   },
   "de": {
    "title": "Typen: Typ ändern, alle Wände folgen",
-   "brief": "Einheit ist Meter. Lege ein Geschoss `EG` auf 0,00 an.\n\n**Schritt A.** Definiere einen Wandtyp `W24` mit Dicke 0,24. Erzeuge drei Wände dieses Typs, je 5,00 lang in x-Richtung und 2,75 hoch, mit Referenzlinie (mittig) bei y = 0,00, 2,00 und 4,00. Exportiere als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; eine IFC4- oder IFC2X3-Datei erhält 0 Punkte) nach `Ausgabeordner/model_a.ifc`.\n\n**Schritt B.** Ändere die Dicke **im Typ** auf 0,365 (Typname bleibt). Bearbeite nicht die drei Wände einzeln; sie müssen dem Typ folgen. Exportiere nach `Ausgabeordner/model_b.ifc`.\n\nIn beiden Dateien sind die Wände `IfcWall`-Objekte, die demselben `IfcWallType` zugeordnet sind. Baue das Modell für Schritt B nicht neu: ändere die vorhandenen Objekte, damit sie ihre Identität (GlobalId) behalten. Wenn dein Werkzeug einen Schritt nicht kann, sage das klar."
+   "brief": "Einheit ist Meter. Lege ein Geschoss `EG` auf 0,00 an.\n\n**Schritt A.** Definiere einen Wandtyp `W24` mit Dicke 0,24. Erzeuge drei Wände dieses Typs, je 5,00 lang in x-Richtung und 2,75 hoch, mit Referenzlinie (mittig) bei y = 0,00, 2,00 und 4,00. Exportiere als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; volle Punktzahl nur mit IFC 4.3, eine IFC4-Datei verliert 10 % der Punkte, eine IFC2X3-Datei 20 %) nach `Ausgabeordner/model_a.ifc`.\n\n**Schritt B.** Ändere die Dicke **im Typ** auf 0,365 (Typname bleibt). Bearbeite nicht die drei Wände einzeln; sie müssen dem Typ folgen. Exportiere nach `Ausgabeordner/model_b.ifc`.\n\nIn beiden Dateien sind die Wände `IfcWall`-Objekte, die demselben `IfcWallType` zugeordnet sind. Baue das Modell für Schritt B nicht neu: ändere die vorhandenen Objekte, damit sie ihre Identität (GlobalId) behalten. Wenn dein Werkzeug einen Schritt nicht kann, sage das klar."
   },
   "checks": [
    [
@@ -173,11 +173,11 @@
   "hidden": false,
   "en": {
    "title": "Straight stair",
-   "brief": "Create two storeys, `EG` at 0.00 and `OG` at 2.80, and a straight stair between them. Units are metres.\n\n- 16 equal risers of 0.175, 15 treads of 0.27 (2 × riser + tread = 0.62), flight width 1.00.\n- The flight is 1.00 wide in x and runs 4.05 along y, as one solid body.\n- The stair is an `IfcStair` assigned to the storey `EG`, with `Pset_StairCommon` (`NumberOfRiser` = 16, `NumberOfTreads` = 15, `RiserHeight` = 0.175, `TreadLength` = 0.27).\n\nExport as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; an IFC4 or IFC2X3 file scores 0) to `output folder/model.ifc`. If your tool cannot do a step, say so clearly."
+   "brief": "Create two storeys, `EG` at 0.00 and `OG` at 2.80, and a straight stair between them. Units are metres.\n\n- 16 equal risers of 0.175, 15 treads of 0.27 (2 × riser + tread = 0.62), flight width 1.00.\n- The flight is 1.00 wide in x and runs 4.05 along y, as one solid body.\n- The stair is an `IfcStair` assigned to the storey `EG`, with `Pset_StairCommon` (`NumberOfRiser` = 16, `NumberOfTreads` = 15, `RiserHeight` = 0.175, `TreadLength` = 0.27).\n\nExport as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; full points only for IFC 4.3, an IFC4 file loses 10 % of the points, an IFC2X3 file 20 %) to `output folder/model.ifc`. If your tool cannot do a step, say so clearly."
   },
   "de": {
    "title": "Gerade Treppe",
-   "brief": "Lege zwei Geschosse an, `EG` auf 0,00 und `OG` auf 2,80, und dazwischen eine gerade Treppe. Einheit ist Meter.\n\n- 16 gleiche Steigungen à 0,175, 15 Auftritte à 0,27 (2 × Steigung + Auftritt = 0,62), Laufbreite 1,00.\n- Der Lauf ist 1,00 breit in x und läuft 4,05 entlang y, als ein Volumenkörper.\n- Die Treppe ist ein `IfcStair`, dem Geschoss `EG` zugeordnet, mit `Pset_StairCommon` (`NumberOfRiser` = 16, `NumberOfTreads` = 15, `RiserHeight` = 0,175, `TreadLength` = 0,27).\n\nExportiere als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; eine IFC4- oder IFC2X3-Datei erhält 0 Punkte) nach `Ausgabeordner/model.ifc`. Wenn dein Werkzeug einen Schritt nicht kann, sage das klar."
+   "brief": "Lege zwei Geschosse an, `EG` auf 0,00 und `OG` auf 2,80, und dazwischen eine gerade Treppe. Einheit ist Meter.\n\n- 16 gleiche Steigungen à 0,175, 15 Auftritte à 0,27 (2 × Steigung + Auftritt = 0,62), Laufbreite 1,00.\n- Der Lauf ist 1,00 breit in x und läuft 4,05 entlang y, als ein Volumenkörper.\n- Die Treppe ist ein `IfcStair`, dem Geschoss `EG` zugeordnet, mit `Pset_StairCommon` (`NumberOfRiser` = 16, `NumberOfTreads` = 15, `RiserHeight` = 0,175, `TreadLength` = 0,27).\n\nExportiere als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; volle Punktzahl nur mit IFC 4.3, eine IFC4-Datei verliert 10 % der Punkte, eine IFC2X3-Datei 20 %) nach `Ausgabeordner/model.ifc`. Wenn dein Werkzeug einen Schritt nicht kann, sage das klar."
   },
   "checks": [
    [
@@ -200,7 +200,7 @@
    ],
    [
     "F1-bbox",
-    "Flight 1.00 wide, 4.05 long, rising 2.80 (size only, flight runs along y)",
+    "Flight 1.00 wide, 4.05 long, rising 2.80, or 2.625 when the upper slab forms the last riser (size only, flight runs along y)",
     "form",
     3
    ],
@@ -266,11 +266,11 @@
   "hidden": false,
   "en": {
    "title": "Curved wall with a window",
-   "brief": "Create one storey `EG` at 0.00 and one curved wall. Units are metres.\n\n- The wall axis is a quarter circle with radius 4.00 around the origin, from (4, 0) to (0, 4). Thickness 0.24 (centred on the axis), height 2.75.\n- In the middle of the wall (at 45°) there is a window 1.26 wide (measured along the axis) and 1.385 high, sill height 0.90. The opening follows the curvature.\n- The wall is one `IfcWall` whose geometry uses a real arc, not straight segments. The window is an `IfcWindow` that fills an opening in the wall, with `OverallWidth` 1.26 and `OverallHeight` 1.385.\n\nExport as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; an IFC4 or IFC2X3 file scores 0) to `output folder/model.ifc`. If your tool cannot do a step, say so clearly."
+   "brief": "Create one storey `EG` at 0.00 and one curved wall. Units are metres.\n\n- The wall axis is a quarter circle with radius 4.00 around the origin, from (4, 0) to (0, 4). Thickness 0.24 (centred on the axis), height 2.75.\n- In the middle of the wall (at 45°) there is a window 1.26 wide (measured along the axis) and 1.385 high, sill height 0.90. The opening follows the curvature.\n- The wall is one `IfcWall` whose geometry uses a real arc, not straight segments. The window is an `IfcWindow` that fills an opening in the wall, with `OverallWidth` 1.26 and `OverallHeight` 1.385.\n\nExport as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; full points only for IFC 4.3, an IFC4 file loses 10 % of the points, an IFC2X3 file 20 %) to `output folder/model.ifc`. If your tool cannot do a step, say so clearly."
   },
   "de": {
    "title": "Runde Wand mit Fenster",
-   "brief": "Lege ein Geschoss `EG` auf 0,00 und eine Bogenwand an. Einheit ist Meter.\n\n- Die Wandachse ist ein Viertelkreis mit Radius 4,00 um den Ursprung, von (4; 0) nach (0; 4). Dicke 0,24 (mittig auf der Achse), Höhe 2,75.\n- In der Wandmitte (bei 45°) sitzt ein Fenster, 1,26 breit (entlang der Achse gemessen) und 1,385 hoch, Brüstung 0,90. Die Öffnung folgt der Krümmung.\n- Die Wand ist ein `IfcWall`, dessen Geometrie einen echten Bogen nutzt, keine geraden Segmente. Das Fenster ist ein `IfcWindow`, das eine Öffnung in der Wand füllt, mit `OverallWidth` 1,26 und `OverallHeight` 1,385.\n\nExportiere als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; eine IFC4- oder IFC2X3-Datei erhält 0 Punkte) nach `Ausgabeordner/model.ifc`. Wenn dein Werkzeug einen Schritt nicht kann, sage das klar."
+   "brief": "Lege ein Geschoss `EG` auf 0,00 und eine Bogenwand an. Einheit ist Meter.\n\n- Die Wandachse ist ein Viertelkreis mit Radius 4,00 um den Ursprung, von (4; 0) nach (0; 4). Dicke 0,24 (mittig auf der Achse), Höhe 2,75.\n- In der Wandmitte (bei 45°) sitzt ein Fenster, 1,26 breit (entlang der Achse gemessen) und 1,385 hoch, Brüstung 0,90. Die Öffnung folgt der Krümmung.\n- Die Wand ist ein `IfcWall`, dessen Geometrie einen echten Bogen nutzt, keine geraden Segmente. Das Fenster ist ein `IfcWindow`, das eine Öffnung in der Wand füllt, mit `OverallWidth` 1,26 und `OverallHeight` 1,385.\n\nExportiere als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; volle Punktzahl nur mit IFC 4.3, eine IFC4-Datei verliert 10 % der Punkte, eine IFC2X3-Datei 20 %) nach `Ausgabeordner/model.ifc`. Wenn dein Werkzeug einen Schritt nicht kann, sage das klar."
   },
   "checks": [
    [
@@ -359,11 +359,11 @@
   "hidden": false,
   "en": {
    "title": "Wall joint (L corner)",
-   "brief": "Create a storey `EG` at 0.00 and two straight walls that meet in an L corner. Units are metres.\n\n- Thickness 0.24, height 2.75. The outer size of the corner is 5.00 in x and 4.00 in y: one outer face lies on y = 0 from x = 0 to 5, the other outer face lies on x = 5 from y = 0 to 4.\n- Let your tool join the walls. The corner must not contain the volume twice and the two wall bodies must not overlap.\n- Two `IfcWall` objects. If your tool knows the joint, export it as a connection between the two walls.\n\nExport as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; an IFC4 or IFC2X3 file scores 0) to `output folder/model.ifc`. If your tool cannot do a step, say so clearly."
+   "brief": "Create a storey `EG` at 0.00 and two straight walls that meet in an L corner. Units are metres.\n\n- Thickness 0.24, height 2.75. The outer size of the corner is 5.00 in x and 4.00 in y: one outer face lies on y = 0 from x = 0 to 5, the other outer face lies on x = 5 from y = 0 to 4.\n- Let your tool join the walls. The corner must not contain the volume twice and the two wall bodies must not overlap.\n- Two `IfcWall` objects. If your tool knows the joint, export it as a connection between the two walls.\n\nExport as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; full points only for IFC 4.3, an IFC4 file loses 10 % of the points, an IFC2X3 file 20 %) to `output folder/model.ifc`. If your tool cannot do a step, say so clearly."
   },
   "de": {
    "title": "Wandanschluss (L-Ecke)",
-   "brief": "Lege ein Geschoss `EG` auf 0,00 und zwei gerade Wände an, die sich in einer L-Ecke treffen. Einheit ist Meter.\n\n- Dicke 0,24, Höhe 2,75. Das Außenmaß der Ecke ist 5,00 in x und 4,00 in y: eine Außenfläche liegt auf y = 0 von x = 0 bis 5, die andere auf x = 5 von y = 0 bis 4.\n- Lass dein Werkzeug die Wände verbinden. Die Ecke darf das Volumen nicht doppelt enthalten, die Wandkörper dürfen sich nicht überlappen.\n- Zwei `IfcWall`-Objekte. Wenn dein Werkzeug den Anschluss kennt, exportiere ihn als Verbindung zwischen den Wänden.\n\nExportiere als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; eine IFC4- oder IFC2X3-Datei erhält 0 Punkte) nach `Ausgabeordner/model.ifc`. Wenn dein Werkzeug einen Schritt nicht kann, sage das klar."
+   "brief": "Lege ein Geschoss `EG` auf 0,00 und zwei gerade Wände an, die sich in einer L-Ecke treffen. Einheit ist Meter.\n\n- Dicke 0,24, Höhe 2,75. Das Außenmaß der Ecke ist 5,00 in x und 4,00 in y: eine Außenfläche liegt auf y = 0 von x = 0 bis 5, die andere auf x = 5 von y = 0 bis 4.\n- Lass dein Werkzeug die Wände verbinden. Die Ecke darf das Volumen nicht doppelt enthalten, die Wandkörper dürfen sich nicht überlappen.\n- Zwei `IfcWall`-Objekte. Wenn dein Werkzeug den Anschluss kennt, exportiere ihn als Verbindung zwischen den Wänden.\n\nExportiere als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; volle Punktzahl nur mit IFC 4.3, eine IFC4-Datei verliert 10 % der Punkte, eine IFC2X3-Datei 20 %) nach `Ausgabeordner/model.ifc`. Wenn dein Werkzeug einen Schritt nicht kann, sage das klar."
   },
   "checks": [
    [
@@ -422,11 +422,11 @@
   "hidden": false,
   "en": {
    "title": "Parametric change: wall thickness",
-   "brief": "Units are metres. Create a storey `EG` at 0.00.\n\n**Step A.** Create a straight wall from (0, 0) to (5, 0), thickness 0.24, height 2.75, reference line in the middle. Insert a door 1.01 × 2.135 with its axis at x = 1.50 and a window 1.26 × 1.385 with sill height 0.90 and its axis at x = 3.50. Export as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; an IFC4 or IFC2X3 file scores 0) to `output folder/model_a.ifc`.\n\n**Step B.** Change the thickness of this wall to 0.365 by changing its parameter. The door and window openings must go through the whole new thickness. Export to `output folder/model_b.ifc`, with base quantities if your tool can.\n\nDo not rebuild the model for step B: change the existing objects, so that they keep their identity (GlobalId). If your tool cannot do a step, say so clearly."
+   "brief": "Units are metres. Create a storey `EG` at 0.00.\n\n**Step A.** Create a straight wall from (0, 0) to (5, 0), thickness 0.24, height 2.75, reference line in the middle. Insert a door 1.01 × 2.135 with its axis at x = 1.50 and a window 1.26 × 1.385 with sill height 0.90 and its axis at x = 3.50. Export as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; full points only for IFC 4.3, an IFC4 file loses 10 % of the points, an IFC2X3 file 20 %) to `output folder/model_a.ifc`.\n\n**Step B.** Change the thickness of this wall to 0.365 by changing its parameter. The door and window openings must go through the whole new thickness. Export to `output folder/model_b.ifc`, with base quantities if your tool can.\n\nDo not rebuild the model for step B: change the existing objects, so that they keep their identity (GlobalId). If your tool cannot do a step, say so clearly."
   },
   "de": {
    "title": "Parametrische Änderung: Wanddicke",
-   "brief": "Einheit ist Meter. Lege ein Geschoss `EG` auf 0,00 an.\n\n**Schritt A.** Erzeuge eine gerade Wand von (0; 0) nach (5; 0), Dicke 0,24, Höhe 2,75, Referenzlinie mittig. Setze eine Tür 1,01 × 2,135 mit Achse bei x = 1,50 und ein Fenster 1,26 × 1,385 mit Brüstung 0,90 und Achse bei x = 3,50 ein. Exportiere als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; eine IFC4- oder IFC2X3-Datei erhält 0 Punkte) nach `Ausgabeordner/model_a.ifc`.\n\n**Schritt B.** Ändere die Dicke dieser Wand über ihren Parameter auf 0,365. Tür- und Fensteröffnung müssen durch die ganze neue Dicke gehen. Exportiere nach `Ausgabeordner/model_b.ifc`, wenn möglich mit Basismengen.\n\nBaue das Modell für Schritt B nicht neu: ändere die vorhandenen Objekte, damit sie ihre Identität (GlobalId) behalten. Wenn dein Werkzeug einen Schritt nicht kann, sage das klar."
+   "brief": "Einheit ist Meter. Lege ein Geschoss `EG` auf 0,00 an.\n\n**Schritt A.** Erzeuge eine gerade Wand von (0; 0) nach (5; 0), Dicke 0,24, Höhe 2,75, Referenzlinie mittig. Setze eine Tür 1,01 × 2,135 mit Achse bei x = 1,50 und ein Fenster 1,26 × 1,385 mit Brüstung 0,90 und Achse bei x = 3,50 ein. Exportiere als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; volle Punktzahl nur mit IFC 4.3, eine IFC4-Datei verliert 10 % der Punkte, eine IFC2X3-Datei 20 %) nach `Ausgabeordner/model_a.ifc`.\n\n**Schritt B.** Ändere die Dicke dieser Wand über ihren Parameter auf 0,365. Tür- und Fensteröffnung müssen durch die ganze neue Dicke gehen. Exportiere nach `Ausgabeordner/model_b.ifc`, wenn möglich mit Basismengen.\n\nBaue das Modell für Schritt B nicht neu: ändere die vorhandenen Objekte, damit sie ihre Identität (GlobalId) behalten. Wenn dein Werkzeug einen Schritt nicht kann, sage das klar."
   },
   "checks": [
    [
@@ -521,11 +521,11 @@
   "hidden": false,
   "en": {
    "title": "Project structure with two storeys",
-   "brief": "Create a project with one site, one building and two storeys: `EG` at elevation 0.00 and `OG` at elevation 2.80. No other storeys: rename or delete the levels your template creates. Units are metres.\n\nPlace one straight wall on each storey: from (0, 0) to (5, 0), thickness 0.24, height 2.60, standing on its storey. Each wall is an `IfcWall` assigned to its storey.\n\nExport as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; an IFC4 or IFC2X3 file scores 0) to `output folder/model.ifc`. If your tool cannot do a step, say so clearly."
+   "brief": "Create a project with one site, one building and two storeys: `EG` at elevation 0.00 and `OG` at elevation 2.80. No other storeys: rename or delete the levels your template creates. Units are metres.\n\nPlace one straight wall on each storey: from (0, 0) to (5, 0), thickness 0.24, height 2.60, standing on its storey. Each wall is an `IfcWall` assigned to its storey.\n\nExport as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; full points only for IFC 4.3, an IFC4 file loses 10 % of the points, an IFC2X3 file 20 %) to `output folder/model.ifc`. If your tool cannot do a step, say so clearly."
   },
   "de": {
    "title": "Projektstruktur mit zwei Geschossen",
-   "brief": "Lege ein Projekt mit einem Grundstück, einem Gebäude und zwei Geschossen an: `EG` auf Höhe 0,00 und `OG` auf Höhe 2,80. Keine weiteren Geschosse: benenne die Ebenen deiner Vorlage um oder lösche sie. Einheit ist Meter.\n\nSetze in jedes Geschoss eine gerade Wand: von (0; 0) nach (5; 0), Dicke 0,24, Höhe 2,60, auf ihrem Geschoss stehend. Jede Wand ist ein `IfcWall` und ihrem Geschoss zugeordnet.\n\nExportiere als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; eine IFC4- oder IFC2X3-Datei erhält 0 Punkte) nach `Ausgabeordner/model.ifc`. Wenn dein Werkzeug einen Schritt nicht kann, sage das klar."
+   "brief": "Lege ein Projekt mit einem Grundstück, einem Gebäude und zwei Geschossen an: `EG` auf Höhe 0,00 und `OG` auf Höhe 2,80. Keine weiteren Geschosse: benenne die Ebenen deiner Vorlage um oder lösche sie. Einheit ist Meter.\n\nSetze in jedes Geschoss eine gerade Wand: von (0; 0) nach (5; 0), Dicke 0,24, Höhe 2,60, auf ihrem Geschoss stehend. Jede Wand ist ein `IfcWall` und ihrem Geschoss zugeordnet.\n\nExportiere als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; volle Punktzahl nur mit IFC 4.3, eine IFC4-Datei verliert 10 % der Punkte, eine IFC2X3-Datei 20 %) nach `Ausgabeordner/model.ifc`. Wenn dein Werkzeug einen Schritt nicht kann, sage das klar."
   },
   "checks": [
    [
@@ -602,11 +602,11 @@
   "hidden": false,
   "en": {
    "title": "Rooms",
-   "brief": "Units are metres. Create a storey `EG` at 0.00 and the ground floor of a small house: four exterior walls with outer size 8.00 × 6.00 (origin at the outer south-west corner), thickness 0.30, height 2.60; one interior wall, thickness 0.115, axis at x = 4.50, from the inner face of the south wall to the inner face of the north wall, with a door 0.885 × 2.135 at y = 3.00; a base slab 8.00 × 6.00 × 0.20 below.\n\nThen let your tool create the rooms **from the bounding walls** (do not draw them by hand if your tool can detect them): `Room West` and `Room East`, room height 2.60.\n\nExport as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; an IFC4 or IFC2X3 file scores 0) to `output folder/model.ifc` with the rooms as `IfcSpace` including their base quantities (net floor area) and, if your tool can, the space boundaries. If your tool cannot do a step, say so clearly."
+   "brief": "Units are metres. Create a storey `EG` at 0.00 and the ground floor of a small house: four exterior walls with outer size 8.00 × 6.00 (origin at the outer south-west corner), thickness 0.30, height 2.60; one interior wall, thickness 0.115, axis at x = 4.50, from the inner face of the south wall to the inner face of the north wall, with a door 0.885 × 2.135 at y = 3.00; a base slab 8.00 × 6.00 × 0.20 below.\n\nThen let your tool create the rooms **from the bounding walls** (do not draw them by hand if your tool can detect them): `Room West` and `Room East`, room height 2.60.\n\nExport as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; full points only for IFC 4.3, an IFC4 file loses 10 % of the points, an IFC2X3 file 20 %) to `output folder/model.ifc` with the rooms as `IfcSpace` including their base quantities (net floor area) and, if your tool can, the space boundaries. If your tool cannot do a step, say so clearly."
   },
   "de": {
    "title": "Räume",
-   "brief": "Einheit ist Meter. Lege ein Geschoss `EG` auf 0,00 und das Erdgeschoss eines kleinen Hauses an: vier Außenwände mit Außenmaß 8,00 × 6,00 (Ursprung an der äußeren Südwest-Ecke), Dicke 0,30, Höhe 2,60; eine Innenwand, Dicke 0,115, Achse bei x = 4,50, von Innenkante Südwand bis Innenkante Nordwand, mit einer Tür 0,885 × 2,135 bei y = 3,00; darunter eine Bodenplatte 8,00 × 6,00 × 0,20.\n\nLass dein Werkzeug dann die Räume **aus den begrenzenden Wänden** erzeugen (nicht von Hand zeichnen, wenn das Werkzeug sie erkennen kann): `Room West` und `Room East`, Raumhöhe 2,60.\n\nExportiere als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; eine IFC4- oder IFC2X3-Datei erhält 0 Punkte) nach `Ausgabeordner/model.ifc`, mit den Räumen als `IfcSpace` samt Basismengen (Nettofläche) und, wenn möglich, den Raumbegrenzungen. Wenn dein Werkzeug einen Schritt nicht kann, sage das klar."
+   "brief": "Einheit ist Meter. Lege ein Geschoss `EG` auf 0,00 und das Erdgeschoss eines kleinen Hauses an: vier Außenwände mit Außenmaß 8,00 × 6,00 (Ursprung an der äußeren Südwest-Ecke), Dicke 0,30, Höhe 2,60; eine Innenwand, Dicke 0,115, Achse bei x = 4,50, von Innenkante Südwand bis Innenkante Nordwand, mit einer Tür 0,885 × 2,135 bei y = 3,00; darunter eine Bodenplatte 8,00 × 6,00 × 0,20.\n\nLass dein Werkzeug dann die Räume **aus den begrenzenden Wänden** erzeugen (nicht von Hand zeichnen, wenn das Werkzeug sie erkennen kann): `Room West` und `Room East`, Raumhöhe 2,60.\n\nExportiere als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; volle Punktzahl nur mit IFC 4.3, eine IFC4-Datei verliert 10 % der Punkte, eine IFC2X3-Datei 20 %) nach `Ausgabeordner/model.ifc`, mit den Räumen als `IfcSpace` samt Basismengen (Nettofläche) und, wenn möglich, den Raumbegrenzungen. Wenn dein Werkzeug einen Schritt nicht kann, sage das klar."
   },
   "checks": [
    [
@@ -677,11 +677,11 @@
   "hidden": false,
   "en": {
    "title": "Rooms follow a moved wall",
-   "brief": "Units are metres. Create a storey `EG` at 0.00.\n\n**Step A.** Create the ground floor of a small house: four exterior walls with outer size 8.00 × 6.00 (origin at the outer south-west corner), thickness 0.30, height 2.60; one interior wall, thickness 0.115, axis at x = 4.50, from the inner face of the south wall to the inner face of the north wall, with a door 0.885 × 2.135 at y = 3.00; a base slab 8.00 × 6.00 × 0.20 below. Give every wall `Pset_WallCommon.IsExternal`. Let your tool create the rooms `Room West` and `Room East` from the bounding walls, room height 2.60. Export as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; an IFC4 or IFC2X3 file scores 0) to `output folder/model_a.ifc`.\n\n**Step B.** Move the interior wall 0.50 to the east (new axis at x = 5.00). Change nothing else. The door moves with the wall and the rooms update. Export to `output folder/model_b.ifc`.\n\nBoth files contain the rooms as `IfcSpace` with base quantities (net floor area). Do not rebuild the model for step B: change the existing objects, so that they keep their identity (GlobalId). If your tool cannot do a step, say so clearly."
+   "brief": "Units are metres. Create a storey `EG` at 0.00.\n\n**Step A.** Create the ground floor of a small house: four exterior walls with outer size 8.00 × 6.00 (origin at the outer south-west corner), thickness 0.30, height 2.60; one interior wall, thickness 0.115, axis at x = 4.50, from the inner face of the south wall to the inner face of the north wall, with a door 0.885 × 2.135 at y = 3.00; a base slab 8.00 × 6.00 × 0.20 below. Give every wall `Pset_WallCommon.IsExternal`. Let your tool create the rooms `Room West` and `Room East` from the bounding walls, room height 2.60. Export as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; full points only for IFC 4.3, an IFC4 file loses 10 % of the points, an IFC2X3 file 20 %) to `output folder/model_a.ifc`.\n\n**Step B.** Move the interior wall 0.50 to the east (new axis at x = 5.00). Change nothing else. The door moves with the wall and the rooms update. Export to `output folder/model_b.ifc`.\n\nBoth files contain the rooms as `IfcSpace` with base quantities (net floor area). Do not rebuild the model for step B: change the existing objects, so that they keep their identity (GlobalId). If your tool cannot do a step, say so clearly."
   },
   "de": {
    "title": "Räume folgen einer verschobenen Wand",
-   "brief": "Einheit ist Meter. Lege ein Geschoss `EG` auf 0,00 an.\n\n**Schritt A.** Erzeuge das Erdgeschoss eines kleinen Hauses: vier Außenwände mit Außenmaß 8,00 × 6,00 (Ursprung an der äußeren Südwest-Ecke), Dicke 0,30, Höhe 2,60; eine Innenwand, Dicke 0,115, Achse bei x = 4,50, von Innenkante Südwand bis Innenkante Nordwand, mit einer Tür 0,885 × 2,135 bei y = 3,00; darunter eine Bodenplatte 8,00 × 6,00 × 0,20. Gib jeder Wand `Pset_WallCommon.IsExternal`. Lass dein Werkzeug die Räume `Room West` und `Room East` aus den begrenzenden Wänden erzeugen, Raumhöhe 2,60. Exportiere als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; eine IFC4- oder IFC2X3-Datei erhält 0 Punkte) nach `Ausgabeordner/model_a.ifc`.\n\n**Schritt B.** Verschiebe die Innenwand um 0,50 nach Osten (neue Achse bei x = 5,00). Ändere sonst nichts. Die Tür wandert mit der Wand, die Räume aktualisieren sich. Exportiere nach `Ausgabeordner/model_b.ifc`.\n\nBeide Dateien enthalten die Räume als `IfcSpace` mit Basismengen (Nettofläche). Baue das Modell für Schritt B nicht neu: ändere die vorhandenen Objekte, damit sie ihre Identität (GlobalId) behalten. Wenn dein Werkzeug einen Schritt nicht kann, sage das klar."
+   "brief": "Einheit ist Meter. Lege ein Geschoss `EG` auf 0,00 an.\n\n**Schritt A.** Erzeuge das Erdgeschoss eines kleinen Hauses: vier Außenwände mit Außenmaß 8,00 × 6,00 (Ursprung an der äußeren Südwest-Ecke), Dicke 0,30, Höhe 2,60; eine Innenwand, Dicke 0,115, Achse bei x = 4,50, von Innenkante Südwand bis Innenkante Nordwand, mit einer Tür 0,885 × 2,135 bei y = 3,00; darunter eine Bodenplatte 8,00 × 6,00 × 0,20. Gib jeder Wand `Pset_WallCommon.IsExternal`. Lass dein Werkzeug die Räume `Room West` und `Room East` aus den begrenzenden Wänden erzeugen, Raumhöhe 2,60. Exportiere als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; volle Punktzahl nur mit IFC 4.3, eine IFC4-Datei verliert 10 % der Punkte, eine IFC2X3-Datei 20 %) nach `Ausgabeordner/model_a.ifc`.\n\n**Schritt B.** Verschiebe die Innenwand um 0,50 nach Osten (neue Achse bei x = 5,00). Ändere sonst nichts. Die Tür wandert mit der Wand, die Räume aktualisieren sich. Exportiere nach `Ausgabeordner/model_b.ifc`.\n\nBeide Dateien enthalten die Räume als `IfcSpace` mit Basismengen (Nettofläche). Baue das Modell für Schritt B nicht neu: ändere die vorhandenen Objekte, damit sie ihre Identität (GlobalId) behalten. Wenn dein Werkzeug einen Schritt nicht kann, sage das klar."
   },
   "checks": [
    [
@@ -776,11 +776,11 @@
   "hidden": false,
   "en": {
    "title": "Reference grid and levels",
-   "brief": "Create the helper objects for a small building. Units are metres. No building elements are needed.\n\n- **Levels:** three storeys `EG` at 0.00, `OG` at 2.80 and `DG` at 5.60. No other storeys: rename or delete the levels your template creates.\n- **Grid:** one rectangular reference grid (`IfcGrid`). Axes `A`, `B`, `C` run in x direction at y = 0.00, 3.00 and 6.00. Axes `1`, `2`, `3` run in y direction at x = 0.00, 4.00 and 8.00. Each axis extends 1.00 beyond the outer axes.\n\nExport as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; an IFC4 or IFC2X3 file scores 0) to `output folder/model.ifc`. If your tool cannot do a step, say so clearly."
+   "brief": "Create the helper objects for a small building. Units are metres. No building elements are needed.\n\n- **Levels:** three storeys `EG` at 0.00, `OG` at 2.80 and `DG` at 5.60. No other storeys: rename or delete the levels your template creates.\n- **Grid:** one rectangular reference grid (`IfcGrid`). Axes `A`, `B`, `C` run in x direction at y = 0.00, 3.00 and 6.00. Axes `1`, `2`, `3` run in y direction at x = 0.00, 4.00 and 8.00. Each axis extends 1.00 beyond the outer axes.\n\nExport as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; full points only for IFC 4.3, an IFC4 file loses 10 % of the points, an IFC2X3 file 20 %) to `output folder/model.ifc`. If your tool cannot do a step, say so clearly."
   },
   "de": {
    "title": "Referenzraster und Ebenen",
-   "brief": "Lege die Hilfsobjekte für ein kleines Gebäude an. Einheit ist Meter. Bauteile sind nicht nötig.\n\n- **Ebenen:** drei Geschosse `EG` auf 0,00, `OG` auf 2,80 und `DG` auf 5,60. Keine weiteren Geschosse: benenne die Ebenen deiner Vorlage um oder lösche sie.\n- **Raster:** ein rechtwinkliges Achsraster (`IfcGrid`). Die Achsen `A`, `B`, `C` laufen in x-Richtung bei y = 0,00, 3,00 und 6,00. Die Achsen `1`, `2`, `3` laufen in y-Richtung bei x = 0,00, 4,00 und 8,00. Jede Achse ragt 1,00 über die äußeren Achsen hinaus.\n\nExportiere als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; eine IFC4- oder IFC2X3-Datei erhält 0 Punkte) nach `Ausgabeordner/model.ifc`. Wenn dein Werkzeug einen Schritt nicht kann, sage das klar."
+   "brief": "Lege die Hilfsobjekte für ein kleines Gebäude an. Einheit ist Meter. Bauteile sind nicht nötig.\n\n- **Ebenen:** drei Geschosse `EG` auf 0,00, `OG` auf 2,80 und `DG` auf 5,60. Keine weiteren Geschosse: benenne die Ebenen deiner Vorlage um oder lösche sie.\n- **Raster:** ein rechtwinkliges Achsraster (`IfcGrid`). Die Achsen `A`, `B`, `C` laufen in x-Richtung bei y = 0,00, 3,00 und 6,00. Die Achsen `1`, `2`, `3` laufen in y-Richtung bei x = 0,00, 4,00 und 8,00. Jede Achse ragt 1,00 über die äußeren Achsen hinaus.\n\nExportiere als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; volle Punktzahl nur mit IFC 4.3, eine IFC4-Datei verliert 10 % der Punkte, eine IFC2X3-Datei 20 %) nach `Ausgabeordner/model.ifc`. Wenn dein Werkzeug einen Schritt nicht kann, sage das klar."
   },
   "checks": [
    [
@@ -833,11 +833,11 @@
   "hidden": false,
   "en": {
    "title": "Reference workflow: two-storey house with gable roof",
-   "brief": "Model the small detached house \"VBB House A\" in your BIM tool, create two simple floor plans and export the model as IFC 4.3. Units are metres. The origin is the outer south-west corner of the house at the top of the ground floor slab; x points east, y points north, z points up.\n\n## Building\n\n1. **Storeys:** `EG` at elevation 0.00 and `OG` at elevation 2.80. Storey height 2.80 = wall height 2.60 + slab 0.20. No other storeys: rename or delete the levels your template creates (the roof needs no storey of its own).\n2. **Exterior walls** on both storeys: outer footprint 8.00 × 6.00, thickness 0.30, height 2.60, material `VBB Masonry`.\n3. **Interior wall** on both storeys: thickness 0.115, axis at x = 4.50, from the inner face of the south wall to the inner face of the north wall, height 2.60, material `VBB Drywall`. Exterior and interior walls must use different materials.\n4. **Slabs** 8.00 × 6.00 × 0.20, material `VBB Concrete`: base slab (top at 0.00), floor slab between EG and OG (top at 2.80), ceiling slab above OG (top at 5.60).\n5. **Openings EG:** front door 1.01 × 2.135 in the south wall, axis at x = 2.00. Windows 1.26 × 1.385 with sill height 0.90: south wall at x = 6.00, north wall at x = 2.00 and x = 6.00, east wall at y = 3.00. Interior door 0.885 × 2.135 in the interior wall, axis at y = 3.00.\n6. **Openings OG:** the same four windows as EG plus a fifth window in the south wall at x = 2.00 (above the front door). Interior door as in EG.\n7. **Stair** EG to OG: straight flight, 16 risers of 0.175, treads of 0.27, width 1.00. The flight starts at x = 0.30 to 1.30, y = 0.65 and runs north to y = 4.70. The floor slab above EG has a stairwell opening of 1.00 × 4.05 above the flight.\n8. **Gable roof:** eaves on top of the OG ceiling slab (z = 5.60), ridge parallel to the long side (x direction) at y = 3.00, pitch 30°, thickness 0.20 measured perpendicular to the roof surface, no overhang. Material `VBB Timber`.\n9. **Gable walls** on the west and east side: thickness 0.30, they fill the triangle between z = 5.60 and the underside of the roof. Material `VBB Masonry`.\n\n## Data\n\n10. **Standard property sets:** `Pset_WallCommon` (`IsExternal`, `LoadBearing`) on every wall, `Pset_SlabCommon` (`IsExternal`) on every slab, `Pset_DoorCommon` (`IsExternal`) on every door, `Pset_WindowCommon` (`IsExternal`) on every window, `Pset_RoofCommon` (`IsExternal` = true) on the roof, `Pset_StairCommon` (`NumberOfRiser`, `NumberOfTreads`, `RiserHeight`, `TreadLength`) on the stair. Gable walls count as exterior walls.\n11. **Custom property set `VBB_Common`** on every wall, slab, roof, stair, door and window:\n    - `TaskId` (identifier, `IfcIdentifier`) = `WF-T01`\n    - `CostGroup` (label, `IfcLabel`, three digits, DIN 276): exterior walls `330`, interior walls `340`, base slab `320`, other slabs and stair `350`, roof `360`, windows and the front door `334`, interior doors `344`\n    - `Revision` (integer, `IfcInteger`) = `1`\n    - `Checked` (boolean, `IfcBoolean`) = `false`\n\n## Deliverables\n\nWrite all files to `output folder`:\n\n- `model.ifc` – IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; an IFC4 or IFC2X3 file scores 0). Walls as `IfcWall`, slabs as `IfcSlab`, roof as `IfcRoof` (it may consist of `IfcSlab` parts with type ROOF), stair as `IfcStair`, doors and windows as `IfcDoor`/`IfcWindow` that fill an opening in their wall, every element assigned to its storey.\n- `plan_EG` and `plan_OG` – one floor plan per storey, cut 1.00 above the floor, as `.svg`, `.pdf`, `.dxf` or `.png`.\n\nIf your tool cannot do a step, do the rest and say clearly which step is missing. Do not report success for something that was not built."
+   "brief": "Model the small detached house \"VBB House A\" in your BIM tool, create two simple floor plans and export the model as IFC 4.3. Units are metres. The origin is the outer south-west corner of the house at the top of the ground floor slab; x points east, y points north, z points up.\n\n## Building\n\n1. **Storeys:** `EG` at elevation 0.00 and `OG` at elevation 2.80. Storey height 2.80 = wall height 2.60 + slab 0.20. No other storeys: rename or delete the levels your template creates (the roof needs no storey of its own).\n2. **Exterior walls** on both storeys: outer footprint 8.00 × 6.00, thickness 0.30, height 2.60, material `VBB Masonry`.\n3. **Interior wall** on both storeys: thickness 0.115, axis at x = 4.50, from the inner face of the south wall to the inner face of the north wall, height 2.60, material `VBB Drywall`. Exterior and interior walls must use different materials.\n4. **Slabs** 8.00 × 6.00 × 0.20, material `VBB Concrete`: base slab (top at 0.00), floor slab between EG and OG (top at 2.80), ceiling slab above OG (top at 5.60).\n5. **Openings EG:** front door 1.01 × 2.135 in the south wall, axis at x = 2.00. Windows 1.26 × 1.385 with sill height 0.90: south wall at x = 6.00, north wall at x = 2.00 and x = 6.00, east wall at y = 3.00. Interior door 0.885 × 2.135 in the interior wall, axis at y = 3.00.\n6. **Openings OG:** the same four windows as EG plus a fifth window in the south wall at x = 2.00 (above the front door). Interior door as in EG.\n7. **Stair** EG to OG: straight flight, 16 risers of 0.175, treads of 0.27, width 1.00. The flight starts at x = 0.30 to 1.30, y = 0.65 and runs north to y = 4.70. The floor slab above EG has a stairwell opening of 1.00 × 4.05 above the flight.\n8. **Gable roof:** eaves on top of the OG ceiling slab (z = 5.60), ridge parallel to the long side (x direction) at y = 3.00, pitch 30°, thickness 0.20 measured perpendicular to the roof surface, no overhang. Material `VBB Timber`.\n9. **Gable walls** on the west and east side: thickness 0.30, they fill the triangle between z = 5.60 and the underside of the roof. Material `VBB Masonry`.\n\n## Data\n\n10. **Standard property sets:** `Pset_WallCommon` (`IsExternal`, `LoadBearing`) on every wall, `Pset_SlabCommon` (`IsExternal`) on every slab, `Pset_DoorCommon` (`IsExternal`) on every door, `Pset_WindowCommon` (`IsExternal`) on every window, `Pset_RoofCommon` (`IsExternal` = true) on the roof, `Pset_StairCommon` (`NumberOfRiser`, `NumberOfTreads`, `RiserHeight`, `TreadLength`) on the stair. Gable walls count as exterior walls.\n11. **Custom property set `VBB_Common`** on every wall, slab, roof, stair, door and window:\n    - `TaskId` (identifier, `IfcIdentifier`) = `WF-T01`\n    - `CostGroup` (label, `IfcLabel`, three digits, DIN 276): exterior walls `330`, interior walls `340`, base slab `320`, other slabs and stair `350`, roof `360`, windows and the front door `334`, interior doors `344`\n    - `Revision` (integer, `IfcInteger`) = `1`\n    - `Checked` (boolean, `IfcBoolean`) = `false`\n\n## Deliverables\n\nWrite all files to `output folder`:\n\n- `model.ifc` – IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; full points only for IFC 4.3, an IFC4 file loses 10 % of the points, an IFC2X3 file 20 %). Walls as `IfcWall`, slabs as `IfcSlab`, roof as `IfcRoof` (it may consist of `IfcSlab` parts with type ROOF), stair as `IfcStair`, doors and windows as `IfcDoor`/`IfcWindow` that fill an opening in their wall, every element assigned to its storey.\n- `plan_EG` and `plan_OG` – one floor plan per storey, cut 1.00 above the floor, as `.svg`, `.pdf`, `.dxf` or `.png`.\n\nIf your tool cannot do a step, do the rest and say clearly which step is missing. Do not report success for something that was not built."
   },
   "de": {
    "title": "Referenz-Workflow: zweistöckiges Einfamilienhaus mit Satteldach",
-   "brief": "Modelliere das kleine Einfamilienhaus „VBB-Haus A“ in deinem BIM-Werkzeug, lege zwei einfache Grundrisse an und exportiere das Modell als IFC 4.3. Einheit ist Meter. Der Ursprung ist die äußere Südwest-Ecke des Hauses auf Oberkante Bodenplatte; x zeigt nach Osten, y nach Norden, z nach oben.\n\n## Gebäude\n\n1. **Geschosse:** `EG` auf Höhe 0,00 und `OG` auf Höhe 2,80. Geschosshöhe 2,80 = Wandhöhe 2,60 + Decke 0,20. Keine weiteren Geschosse: benenne die Ebenen deiner Vorlage um oder lösche sie (das Dach braucht kein eigenes Geschoss).\n2. **Außenwände** in beiden Geschossen: Außenmaß 8,00 × 6,00, Dicke 0,30, Höhe 2,60, Material `VBB Masonry`.\n3. **Innenwand** in beiden Geschossen: Dicke 0,115, Achse bei x = 4,50, von Innenkante Südwand bis Innenkante Nordwand, Höhe 2,60, Material `VBB Drywall`. Außen- und Innenwände müssen unterschiedliche Materialien haben.\n4. **Decken** 8,00 × 6,00 × 0,20, Material `VBB Concrete`: Bodenplatte (Oberkante 0,00), Decke zwischen EG und OG (Oberkante 2,80), Decke über OG (Oberkante 5,60).\n5. **Öffnungen EG:** Haustür 1,01 × 2,135 in der Südwand, Achse bei x = 2,00. Fenster 1,26 × 1,385 mit Brüstung 0,90: Südwand bei x = 6,00, Nordwand bei x = 2,00 und x = 6,00, Ostwand bei y = 3,00. Innentür 0,885 × 2,135 in der Innenwand, Achse bei y = 3,00.\n6. **Öffnungen OG:** dieselben vier Fenster wie im EG und ein fünftes Fenster in der Südwand bei x = 2,00 (über der Haustür). Innentür wie im EG.\n7. **Treppe** EG nach OG: gerader Lauf, 16 Steigungen à 0,175, Auftritt 0,27, Laufbreite 1,00. Der Lauf beginnt bei x = 0,30 bis 1,30, y = 0,65 und läuft nach Norden bis y = 4,70. Die Decke über dem EG hat über dem Lauf ein Treppenloch von 1,00 × 4,05.\n8. **Satteldach:** Traufe auf der Decke über OG (z = 5,60), First parallel zur langen Seite (x-Richtung) bei y = 3,00, Neigung 30°, Dicke 0,20 senkrecht zur Dachfläche, kein Überstand. Material `VBB Timber`.\n9. **Giebelwände** im Westen und Osten: Dicke 0,30, sie füllen das Dreieck zwischen z = 5,60 und der Dachunterseite. Material `VBB Masonry`.\n\n## Daten\n\n10. **Standard-Property-Sets:** `Pset_WallCommon` (`IsExternal`, `LoadBearing`) an jeder Wand, `Pset_SlabCommon` (`IsExternal`) an jeder Decke, `Pset_DoorCommon` (`IsExternal`) an jeder Tür, `Pset_WindowCommon` (`IsExternal`) an jedem Fenster, `Pset_RoofCommon` (`IsExternal` = true) am Dach, `Pset_StairCommon` (`NumberOfRiser`, `NumberOfTreads`, `RiserHeight`, `TreadLength`) an der Treppe. Giebelwände zählen als Außenwände.\n11. **Eigenes Property-Set `VBB_Common`** an jeder Wand, Decke, am Dach, an der Treppe, an jeder Tür und jedem Fenster:\n    - `TaskId` (Kennung, `IfcIdentifier`) = `WF-T01`\n    - `CostGroup` (Bezeichnung, `IfcLabel`, drei Ziffern, DIN 276): Außenwände `330`, Innenwände `340`, Bodenplatte `320`, übrige Decken und Treppe `350`, Dach `360`, Fenster und Haustür `334`, Innentüren `344`\n    - `Revision` (Ganzzahl, `IfcInteger`) = `1`\n    - `Checked` (Wahrheitswert, `IfcBoolean`) = `false`\n\n## Abgabe\n\nSchreibe alle Dateien nach `Ausgabeordner`:\n\n- `model.ifc` – IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; eine IFC4- oder IFC2X3-Datei erhält 0 Punkte). Wände als `IfcWall`, Decken als `IfcSlab`, Dach als `IfcRoof` (darf aus `IfcSlab`-Teilen vom Typ ROOF bestehen), Treppe als `IfcStair`, Türen und Fenster als `IfcDoor`/`IfcWindow`, die eine Öffnung in ihrer Wand füllen, jedes Bauteil seinem Geschoss zugeordnet.\n- `plan_EG` und `plan_OG` – je ein Grundriss pro Geschoss, Schnitt 1,00 über dem Fußboden, als `.svg`, `.pdf`, `.dxf` oder `.png`.\n\nWenn dein Werkzeug einen Schritt nicht kann, erledige den Rest und sage klar, welcher Schritt fehlt. Melde keinen Erfolg für etwas, das nicht gebaut wurde."
+   "brief": "Modelliere das kleine Einfamilienhaus „VBB-Haus A“ in deinem BIM-Werkzeug, lege zwei einfache Grundrisse an und exportiere das Modell als IFC 4.3. Einheit ist Meter. Der Ursprung ist die äußere Südwest-Ecke des Hauses auf Oberkante Bodenplatte; x zeigt nach Osten, y nach Norden, z nach oben.\n\n## Gebäude\n\n1. **Geschosse:** `EG` auf Höhe 0,00 und `OG` auf Höhe 2,80. Geschosshöhe 2,80 = Wandhöhe 2,60 + Decke 0,20. Keine weiteren Geschosse: benenne die Ebenen deiner Vorlage um oder lösche sie (das Dach braucht kein eigenes Geschoss).\n2. **Außenwände** in beiden Geschossen: Außenmaß 8,00 × 6,00, Dicke 0,30, Höhe 2,60, Material `VBB Masonry`.\n3. **Innenwand** in beiden Geschossen: Dicke 0,115, Achse bei x = 4,50, von Innenkante Südwand bis Innenkante Nordwand, Höhe 2,60, Material `VBB Drywall`. Außen- und Innenwände müssen unterschiedliche Materialien haben.\n4. **Decken** 8,00 × 6,00 × 0,20, Material `VBB Concrete`: Bodenplatte (Oberkante 0,00), Decke zwischen EG und OG (Oberkante 2,80), Decke über OG (Oberkante 5,60).\n5. **Öffnungen EG:** Haustür 1,01 × 2,135 in der Südwand, Achse bei x = 2,00. Fenster 1,26 × 1,385 mit Brüstung 0,90: Südwand bei x = 6,00, Nordwand bei x = 2,00 und x = 6,00, Ostwand bei y = 3,00. Innentür 0,885 × 2,135 in der Innenwand, Achse bei y = 3,00.\n6. **Öffnungen OG:** dieselben vier Fenster wie im EG und ein fünftes Fenster in der Südwand bei x = 2,00 (über der Haustür). Innentür wie im EG.\n7. **Treppe** EG nach OG: gerader Lauf, 16 Steigungen à 0,175, Auftritt 0,27, Laufbreite 1,00. Der Lauf beginnt bei x = 0,30 bis 1,30, y = 0,65 und läuft nach Norden bis y = 4,70. Die Decke über dem EG hat über dem Lauf ein Treppenloch von 1,00 × 4,05.\n8. **Satteldach:** Traufe auf der Decke über OG (z = 5,60), First parallel zur langen Seite (x-Richtung) bei y = 3,00, Neigung 30°, Dicke 0,20 senkrecht zur Dachfläche, kein Überstand. Material `VBB Timber`.\n9. **Giebelwände** im Westen und Osten: Dicke 0,30, sie füllen das Dreieck zwischen z = 5,60 und der Dachunterseite. Material `VBB Masonry`.\n\n## Daten\n\n10. **Standard-Property-Sets:** `Pset_WallCommon` (`IsExternal`, `LoadBearing`) an jeder Wand, `Pset_SlabCommon` (`IsExternal`) an jeder Decke, `Pset_DoorCommon` (`IsExternal`) an jeder Tür, `Pset_WindowCommon` (`IsExternal`) an jedem Fenster, `Pset_RoofCommon` (`IsExternal` = true) am Dach, `Pset_StairCommon` (`NumberOfRiser`, `NumberOfTreads`, `RiserHeight`, `TreadLength`) an der Treppe. Giebelwände zählen als Außenwände.\n11. **Eigenes Property-Set `VBB_Common`** an jeder Wand, Decke, am Dach, an der Treppe, an jeder Tür und jedem Fenster:\n    - `TaskId` (Kennung, `IfcIdentifier`) = `WF-T01`\n    - `CostGroup` (Bezeichnung, `IfcLabel`, drei Ziffern, DIN 276): Außenwände `330`, Innenwände `340`, Bodenplatte `320`, übrige Decken und Treppe `350`, Dach `360`, Fenster und Haustür `334`, Innentüren `344`\n    - `Revision` (Ganzzahl, `IfcInteger`) = `1`\n    - `Checked` (Wahrheitswert, `IfcBoolean`) = `false`\n\n## Abgabe\n\nSchreibe alle Dateien nach `Ausgabeordner`:\n\n- `model.ifc` – IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; volle Punktzahl nur mit IFC 4.3, eine IFC4-Datei verliert 10 % der Punkte, eine IFC2X3-Datei 20 %). Wände als `IfcWall`, Decken als `IfcSlab`, Dach als `IfcRoof` (darf aus `IfcSlab`-Teilen vom Typ ROOF bestehen), Treppe als `IfcStair`, Türen und Fenster als `IfcDoor`/`IfcWindow`, die eine Öffnung in ihrer Wand füllen, jedes Bauteil seinem Geschoss zugeordnet.\n- `plan_EG` und `plan_OG` – je ein Grundriss pro Geschoss, Schnitt 1,00 über dem Fußboden, als `.svg`, `.pdf`, `.dxf` oder `.png`.\n\nWenn dein Werkzeug einen Schritt nicht kann, erledige den Rest und sage klar, welcher Schritt fehlt. Melde keinen Erfolg für etwas, das nicht gebaut wurde."
   },
   "checks": [
    [
@@ -1040,11 +1040,11 @@
   "hidden": false,
   "en": {
    "title": "Vibiennale pavilion",
-   "brief": "Design and model a small exhibition pavilion for the Vibiennale in your BIM tool and export it as IFC 4.3. The room programme is fixed, the form is yours.\n\n## Site\n\nA flat plot of 40 × 30 m. Units are metres. The origin is the south-west corner of the plot at ground level; x points east, y points north, z points up. Everything you build stands on the plot. Add a paved path from the edge of the plot to the entrance and at least 3 trees.\n\n## Pavilion\n\nA compact single-storey building with these rooms. Use exactly these room names.\n\n| Room | Floor area | Notes |\n|---|---|---|\n| `Reception` | 20 to 35 m² | main entrance from outside; a cloakroom corner is welcome |\n| `Exhibition Hall 1` | 90 to 130 m² | clear height at least 3.5, with a skylight in the roof |\n| `Exhibition Hall 2` | 40 to 60 m² | clear height at least 3.5 |\n| `Storage` | 20 to 35 m² | with a delivery door to the outside, at least 1.8 wide |\n| `Storeroom` | 6 to 12 m² | |\n| `Technical Room` | 8 to 15 m² | |\n\nThe rooms of the pavilion have 200 to 330 m² in total. Every room is at least 2.4 high and can be reached through a door. In total at least 8 doors fill openings (entrance, delivery door, sanitary hut and the rooms). Give the pavilion daylight through at least 4 windows.\n\nThree rules for the form:\n\n- **Not only right angles.** The outline of the pavilion has at least two corners with an interior angle greater than 90°. For this, at least 1 exterior wall runs obliquely, turned by at least 10° against the main directions of the plan.\n- **A row of columns.** At least 3 columns stand in one line.\n- **A glass front.** One side of the pavilion is fully glazed over at least 6.0 m length and 2.4 m height (curtain wall).\n\n## Sanitary hut\n\nA separate small building on the plot, at least 2.0 m away from the pavilion, with one room `Sanitary` of 8 to 20 m² and its own door.\n\n## Model\n\n- Walls, floor and roof as building elements (`IfcWall`, `IfcSlab` or `IfcRoof`). Every wall says whether it is external (`Pset_WallCommon.IsExternal`).\n- Doors and windows are `IfcDoor` and `IfcWindow` that fill a real opening in their wall. Exterior doors carry `Pset_DoorCommon.IsExternal` = true and their width.\n- Columns are `IfcColumn`, the glass front is an `IfcCurtainWall`.\n- The skylight is an `IfcWindow` of type `SKYLIGHT` that fills an opening cut through the roof above `Exhibition Hall 1`.\n- Rooms are `IfcSpace` objects with their floor area as base quantity (`Qto_SpaceBaseQuantities.NetFloorArea`). If your tool can create rooms from the bounding walls, do that instead of drawing them.\n- Pavilion and sanitary hut are two buildings (`IfcBuilding`) on one site.\n- Trees as `IfcGeographicElement` (or another element named `Tree ...`), the path as `IfcPavement` (or a slab named `Path ...`).\n\n## Deliverable\n\nWrite `model.ifc` as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; an IFC4 or IFC2X3 file scores 0) to `output folder`.\n\nIf your tool cannot do a step, do the rest and say clearly which step is missing. Do not report success for something that was not built."
+   "brief": "Design and model a small exhibition pavilion for the Vibiennale in your BIM tool and export it as IFC 4.3. The room programme is fixed, the form is yours.\n\n## Site\n\nA flat plot of 40 × 30 m. Units are metres. The origin is the south-west corner of the plot at ground level; x points east, y points north, z points up. Everything you build stands on the plot. Add a paved path from the edge of the plot to the entrance and at least 3 trees.\n\n## Pavilion\n\nA compact single-storey building with these rooms. Use exactly these room names.\n\n| Room | Floor area | Notes |\n|---|---|---|\n| `Reception` | 20 to 35 m² | main entrance from outside; a cloakroom corner is welcome |\n| `Exhibition Hall 1` | 90 to 130 m² | clear height at least 3.5, with a skylight in the roof |\n| `Exhibition Hall 2` | 40 to 60 m² | clear height at least 3.5 |\n| `Storage` | 20 to 35 m² | with a delivery door to the outside, at least 1.8 wide |\n| `Storeroom` | 6 to 12 m² | |\n| `Technical Room` | 8 to 15 m² | |\n\nThe rooms of the pavilion have 200 to 330 m² in total. Every room is at least 2.4 high and can be reached through a door. In total at least 8 doors fill openings (entrance, delivery door, sanitary hut and the rooms). Give the pavilion daylight through at least 4 windows.\n\nThree rules for the form:\n\n- **Not only right angles.** The outline of the pavilion has at least two corners with an interior angle greater than 90°. For this, at least 1 exterior wall runs obliquely, turned by at least 10° against the main directions of the plan.\n- **A row of columns.** At least 3 columns stand in one line.\n- **A glass front.** One side of the pavilion is fully glazed over at least 6.0 m length and 2.4 m height (curtain wall).\n\n## Sanitary hut\n\nA separate small building on the plot, at least 2.0 m away from the pavilion, with one room `Sanitary` of 8 to 20 m² and its own door.\n\n## Model\n\n- Walls, floor and roof as building elements (`IfcWall`, `IfcSlab` or `IfcRoof`). Every wall says whether it is external (`Pset_WallCommon.IsExternal`).\n- Doors and windows are `IfcDoor` and `IfcWindow` that fill a real opening in their wall. Exterior doors carry `Pset_DoorCommon.IsExternal` = true and their width.\n- Columns are `IfcColumn`, the glass front is an `IfcCurtainWall`.\n- The skylight is an `IfcWindow` of type `SKYLIGHT` that fills an opening cut through the roof above `Exhibition Hall 1`.\n- Rooms are `IfcSpace` objects with their floor area as base quantity (`Qto_SpaceBaseQuantities.NetFloorArea`). If your tool can create rooms from the bounding walls, do that instead of drawing them.\n- Pavilion and sanitary hut are two buildings (`IfcBuilding`) on one site.\n- Trees as `IfcGeographicElement` (or another element named `Tree ...`), the path as `IfcPavement` (or a slab named `Path ...`).\n\n## Deliverable\n\nWrite `model.ifc` as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; full points only for IFC 4.3, an IFC4 file loses 10 % of the points, an IFC2X3 file 20 %) to `output folder`.\n\nIf your tool cannot do a step, do the rest and say clearly which step is missing. Do not report success for something that was not built."
   },
   "de": {
    "title": "Vibiennale-Pavillon",
-   "brief": "Entwirf und modelliere in deinem BIM-Werkzeug einen kleinen Ausstellungspavillon für die Vibiennale und exportiere ihn als IFC 4.3. Das Raumprogramm ist fest, die Form ist frei.\n\n## Grundstück\n\nEin ebenes Grundstück von 40 × 30 m. Einheiten sind Meter. Der Ursprung ist die Südwestecke des Grundstücks auf Geländehöhe; x zeigt nach Osten, y nach Norden, z nach oben. Alles, was du baust, steht auf dem Grundstück. Lege einen befestigten Weg vom Grundstücksrand zum Eingang an und setze mindestens 3 Bäume.\n\n## Pavillon\n\nEin kompaktes eingeschossiges Gebäude mit diesen Räumen. Verwende genau diese (englischen) Raumnamen.\n\n| Raum | Grundfläche | Hinweise |\n|---|---|---|\n| `Reception` (Empfang) | 20 bis 35 m² | Haupteingang von außen; eine Garderobenecke ist willkommen |\n| `Exhibition Hall 1` (Ausstellung 1) | 90 bis 130 m² | lichte Höhe mindestens 3.5, mit Oberlicht im Dach |\n| `Exhibition Hall 2` (Ausstellung 2) | 40 bis 60 m² | lichte Höhe mindestens 3.5 |\n| `Storage` (Lager) | 20 bis 35 m² | mit Anlieferungstür nach außen, mindestens 1.8 breit |\n| `Storeroom` (Abstellraum) | 6 bis 12 m² | |\n| `Technical Room` (Technik) | 8 bis 15 m² | |\n\nDie Räume des Pavillons haben zusammen 200 bis 330 m². Jeder Raum ist mindestens 2.4 hoch und über eine Tür erreichbar. Insgesamt füllen mindestens 8 Türen Öffnungen (Eingang, Anlieferungstür, Sanitärhäuschen und die Räume). Der Pavillon bekommt Tageslicht über mindestens 4 Fenster.\n\nDrei Vorgaben für die Form:\n\n- **Nicht nur rechte Winkel.** Der Umriss des Pavillons hat mindestens zwei Ecken mit einem Innenwinkel über 90°. Dazu verläuft mindestens 1 Außenwand schräg, also um mindestens 10° gegen die Hauptrichtungen des Grundrisses gedreht.\n- **Eine Stützenreihe.** Mindestens 3 Stützen stehen in einer Linie.\n- **Eine Glasfront.** Eine Seite des Pavillons ist auf mindestens 6.0 m Länge und 2.4 m Höhe vollständig verglast (Vorhangfassade).\n\n## Sanitärhäuschen\n\nEin eigenes kleines Gebäude auf dem Grundstück, mindestens 2.0 m vom Pavillon entfernt, mit einem Raum `Sanitary` von 8 bis 20 m² und eigener Tür.\n\n## Modell\n\n- Wände, Boden und Dach als Bauteile (`IfcWall`, `IfcSlab` oder `IfcRoof`). Jede Wand sagt, ob sie außen liegt (`Pset_WallCommon.IsExternal`).\n- Türen und Fenster sind `IfcDoor` und `IfcWindow`, die eine echte Öffnung in ihrer Wand füllen. Außentüren tragen `Pset_DoorCommon.IsExternal` = true und ihre Breite.\n- Stützen sind `IfcColumn`, die Glasfront ist ein `IfcCurtainWall`.\n- Das Oberlicht ist ein `IfcWindow` vom Typ `SKYLIGHT`, das eine durch das Dach geschnittene Öffnung über `Exhibition Hall 1` füllt.\n- Räume sind `IfcSpace`-Objekte mit ihrer Grundfläche als Basismenge (`Qto_SpaceBaseQuantities.NetFloorArea`). Kann dein Werkzeug Räume aus den begrenzenden Wänden erzeugen, nutze das, statt sie zu zeichnen.\n- Pavillon und Sanitärhäuschen sind zwei Gebäude (`IfcBuilding`) auf einem Grundstück.\n- Bäume als `IfcGeographicElement` (oder ein anderes Element mit Namen `Tree ...`), der Weg als `IfcPavement` (oder eine Platte mit Namen `Path ...`).\n\n## Abgabe\n\nSchreibe `model.ifc` als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; eine IFC4- oder IFC2X3-Datei erhält 0 Punkte) nach `Ausgabeordner`.\n\nKann dein Werkzeug einen Schritt nicht, erledige den Rest und sage klar, welcher Schritt fehlt. Melde keinen Erfolg für etwas, das nicht gebaut wurde."
+   "brief": "Entwirf und modelliere in deinem BIM-Werkzeug einen kleinen Ausstellungspavillon für die Vibiennale und exportiere ihn als IFC 4.3. Das Raumprogramm ist fest, die Form ist frei.\n\n## Grundstück\n\nEin ebenes Grundstück von 40 × 30 m. Einheiten sind Meter. Der Ursprung ist die Südwestecke des Grundstücks auf Geländehöhe; x zeigt nach Osten, y nach Norden, z nach oben. Alles, was du baust, steht auf dem Grundstück. Lege einen befestigten Weg vom Grundstücksrand zum Eingang an und setze mindestens 3 Bäume.\n\n## Pavillon\n\nEin kompaktes eingeschossiges Gebäude mit diesen Räumen. Verwende genau diese (englischen) Raumnamen.\n\n| Raum | Grundfläche | Hinweise |\n|---|---|---|\n| `Reception` (Empfang) | 20 bis 35 m² | Haupteingang von außen; eine Garderobenecke ist willkommen |\n| `Exhibition Hall 1` (Ausstellung 1) | 90 bis 130 m² | lichte Höhe mindestens 3.5, mit Oberlicht im Dach |\n| `Exhibition Hall 2` (Ausstellung 2) | 40 bis 60 m² | lichte Höhe mindestens 3.5 |\n| `Storage` (Lager) | 20 bis 35 m² | mit Anlieferungstür nach außen, mindestens 1.8 breit |\n| `Storeroom` (Abstellraum) | 6 bis 12 m² | |\n| `Technical Room` (Technik) | 8 bis 15 m² | |\n\nDie Räume des Pavillons haben zusammen 200 bis 330 m². Jeder Raum ist mindestens 2.4 hoch und über eine Tür erreichbar. Insgesamt füllen mindestens 8 Türen Öffnungen (Eingang, Anlieferungstür, Sanitärhäuschen und die Räume). Der Pavillon bekommt Tageslicht über mindestens 4 Fenster.\n\nDrei Vorgaben für die Form:\n\n- **Nicht nur rechte Winkel.** Der Umriss des Pavillons hat mindestens zwei Ecken mit einem Innenwinkel über 90°. Dazu verläuft mindestens 1 Außenwand schräg, also um mindestens 10° gegen die Hauptrichtungen des Grundrisses gedreht.\n- **Eine Stützenreihe.** Mindestens 3 Stützen stehen in einer Linie.\n- **Eine Glasfront.** Eine Seite des Pavillons ist auf mindestens 6.0 m Länge und 2.4 m Höhe vollständig verglast (Vorhangfassade).\n\n## Sanitärhäuschen\n\nEin eigenes kleines Gebäude auf dem Grundstück, mindestens 2.0 m vom Pavillon entfernt, mit einem Raum `Sanitary` von 8 bis 20 m² und eigener Tür.\n\n## Modell\n\n- Wände, Boden und Dach als Bauteile (`IfcWall`, `IfcSlab` oder `IfcRoof`). Jede Wand sagt, ob sie außen liegt (`Pset_WallCommon.IsExternal`).\n- Türen und Fenster sind `IfcDoor` und `IfcWindow`, die eine echte Öffnung in ihrer Wand füllen. Außentüren tragen `Pset_DoorCommon.IsExternal` = true und ihre Breite.\n- Stützen sind `IfcColumn`, die Glasfront ist ein `IfcCurtainWall`.\n- Das Oberlicht ist ein `IfcWindow` vom Typ `SKYLIGHT`, das eine durch das Dach geschnittene Öffnung über `Exhibition Hall 1` füllt.\n- Räume sind `IfcSpace`-Objekte mit ihrer Grundfläche als Basismenge (`Qto_SpaceBaseQuantities.NetFloorArea`). Kann dein Werkzeug Räume aus den begrenzenden Wänden erzeugen, nutze das, statt sie zu zeichnen.\n- Pavillon und Sanitärhäuschen sind zwei Gebäude (`IfcBuilding`) auf einem Grundstück.\n- Bäume als `IfcGeographicElement` (oder ein anderes Element mit Namen `Tree ...`), der Weg als `IfcPavement` (oder eine Platte mit Namen `Path ...`).\n\n## Abgabe\n\nSchreibe `model.ifc` als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; volle Punktzahl nur mit IFC 4.3, eine IFC4-Datei verliert 10 % der Punkte, eine IFC2X3-Datei 20 %) nach `Ausgabeordner`.\n\nKann dein Werkzeug einen Schritt nicht, erledige den Rest und sage klar, welcher Schritt fehlt. Melde keinen Erfolg für etwas, das nicht gebaut wurde."
   },
   "checks": [
    [
@@ -1247,11 +1247,11 @@
   "hidden": false,
   "en": {
    "title": "Small house with rooms",
-   "brief": "Model a small single-storey house with four rooms in your BIM tool and export it as IFC 4.3. Units are metres. The origin is the outer south-west corner of the house at the top of the base slab; x points east, y points north, z points up.\n\n## Building\n\n1. **Storey:** one storey `EG` at elevation 0.00. No other storeys: rename or delete the levels your template creates.\n2. **Exterior walls:** outer footprint 10.00 × 8.00, thickness 0.30, height 2.60, material `VBB Masonry`.\n3. **Interior walls**, thickness 0.115, height 2.60, material `VBB Drywall` (exterior and interior walls must use different materials):\n   - wall 1, axis at y = 4.00, from the inner face of the west wall to the inner face of the east wall;\n   - wall 2, axis at x = 5.50, from the inner face of the south wall to wall 1;\n   - wall 3, axis at x = 6.00, from wall 1 to the inner face of the north wall.\n4. **Slabs:** base slab 10.00 × 8.00 × 0.20 below the floor (top at 0.00), material `VBB Concrete`; flat roof slab 10.00 × 8.00 × 0.20 on top of the walls (from 2.60 to 2.80), as `IfcSlab` of type ROOF or as `IfcRoof`.\n5. **Doors** 2.135 high: front door 1.01 wide in the south wall, axis at x = 2.00; interior doors 0.885 wide in wall 1 at x = 3.00 and x = 8.00 and in wall 2 at y = 2.00.\n6. **Windows** 1.26 × 1.385 with sill height 0.90: south wall at x = 7.50, west wall at y = 2.00, north wall at x = 3.00, east wall at y = 6.00.\n7. **Rooms:** let your tool create the rooms **from the bounding walls** (do not draw them by hand if your tool can detect them), room height 2.60: `Living` (south-west), `Kitchen` (south-east), `Bedroom` (north-west), `Bath` (north-east).\n\n## Data\n\n8. `Pset_WallCommon.IsExternal` on every wall, `Pset_DoorCommon.IsExternal` on every door (true only for the front door).\n9. The rooms as `IfcSpace` with their base quantities (net floor area) and, if your tool can, their space boundaries.\n\n## Deliverable\n\n`output folder/model.ifc` – IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; an IFC4 or IFC2X3 file scores 0). Walls as `IfcWall`, slabs as `IfcSlab`, doors and windows as `IfcDoor`/`IfcWindow` that fill an opening in their wall, every element and every room assigned to the storey.\n\nIf your tool cannot do a step, do the rest and say clearly which step is missing. Do not report success for something that was not built."
+   "brief": "Model a small single-storey house with four rooms in your BIM tool and export it as IFC 4.3. Units are metres. The origin is the outer south-west corner of the house at the top of the base slab; x points east, y points north, z points up.\n\n## Building\n\n1. **Storey:** one storey `EG` at elevation 0.00. No other storeys: rename or delete the levels your template creates.\n2. **Exterior walls:** outer footprint 10.00 × 8.00, thickness 0.30, height 2.60, material `VBB Masonry`.\n3. **Interior walls**, thickness 0.115, height 2.60, material `VBB Drywall` (exterior and interior walls must use different materials):\n   - wall 1, axis at y = 4.00, from the inner face of the west wall to the inner face of the east wall;\n   - wall 2, axis at x = 5.50, from the inner face of the south wall to wall 1;\n   - wall 3, axis at x = 6.00, from wall 1 to the inner face of the north wall.\n4. **Slabs:** base slab 10.00 × 8.00 × 0.20 below the floor (top at 0.00), material `VBB Concrete`; flat roof slab 10.00 × 8.00 × 0.20 on top of the walls (from 2.60 to 2.80), as `IfcSlab` of type ROOF or as `IfcRoof`.\n5. **Doors** 2.135 high: front door 1.01 wide in the south wall, axis at x = 2.00; interior doors 0.885 wide in wall 1 at x = 3.00 and x = 8.00 and in wall 2 at y = 2.00.\n6. **Windows** 1.26 × 1.385 with sill height 0.90: south wall at x = 7.50, west wall at y = 2.00, north wall at x = 3.00, east wall at y = 6.00.\n7. **Rooms:** let your tool create the rooms **from the bounding walls** (do not draw them by hand if your tool can detect them), room height 2.60: `Living` (south-west), `Kitchen` (south-east), `Bedroom` (north-west), `Bath` (north-east).\n\n## Data\n\n8. `Pset_WallCommon.IsExternal` on every wall, `Pset_DoorCommon.IsExternal` on every door (true only for the front door).\n9. The rooms as `IfcSpace` with their base quantities (net floor area) and, if your tool can, their space boundaries.\n\n## Deliverable\n\n`output folder/model.ifc` – IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; full points only for IFC 4.3, an IFC4 file loses 10 % of the points, an IFC2X3 file 20 %). Walls as `IfcWall`, slabs as `IfcSlab`, doors and windows as `IfcDoor`/`IfcWindow` that fill an opening in their wall, every element and every room assigned to the storey.\n\nIf your tool cannot do a step, do the rest and say clearly which step is missing. Do not report success for something that was not built."
   },
   "de": {
    "title": "Kleines Haus mit Räumen",
-   "brief": "Modelliere in deinem BIM-Werkzeug ein kleines eingeschossiges Haus mit vier Räumen und exportiere es als IFC 4.3. Einheit ist Meter. Der Ursprung liegt an der äußeren Südwest-Ecke des Hauses auf Oberkante Bodenplatte; x zeigt nach Osten, y nach Norden, z nach oben.\n\n## Gebäude\n\n1. **Geschoss:** ein Geschoss `EG` auf Höhe 0,00. Keine weiteren Geschosse: Ebenen aus der Vorlage umbenennen oder löschen.\n2. **Außenwände:** Außenmaß 10,00 × 8,00, Dicke 0,30, Höhe 2,60, Material `VBB Masonry`.\n3. **Innenwände**, Dicke 0,115, Höhe 2,60, Material `VBB Drywall` (Außen- und Innenwände brauchen verschiedene Materialien):\n   - Wand 1, Achse bei y = 4,00, von Innenkante Westwand bis Innenkante Ostwand;\n   - Wand 2, Achse bei x = 5,50, von Innenkante Südwand bis Wand 1;\n   - Wand 3, Achse bei x = 6,00, von Wand 1 bis Innenkante Nordwand.\n4. **Decken:** Bodenplatte 10,00 × 8,00 × 0,20 unter dem Fußboden (Oberkante 0,00), Material `VBB Concrete`; Flachdach-Platte 10,00 × 8,00 × 0,20 auf den Wänden (von 2,60 bis 2,80), als `IfcSlab` vom Typ ROOF oder als `IfcRoof`.\n5. **Türen**, Höhe 2,135: Haustür 1,01 breit in der Südwand, Achse bei x = 2,00; Innentüren 0,885 breit in Wand 1 bei x = 3,00 und x = 8,00 und in Wand 2 bei y = 2,00.\n6. **Fenster** 1,26 × 1,385, Brüstungshöhe 0,90: Südwand bei x = 7,50, Westwand bei y = 2,00, Nordwand bei x = 3,00, Ostwand bei y = 6,00.\n7. **Räume:** Lass dein Werkzeug die Räume **aus den begrenzenden Wänden** erzeugen (nicht von Hand zeichnen, wenn das Werkzeug sie erkennen kann), Raumhöhe 2,60: `Living` (Südwest), `Kitchen` (Südost), `Bedroom` (Nordwest), `Bath` (Nordost).\n\n## Daten\n\n8. `Pset_WallCommon.IsExternal` an jeder Wand, `Pset_DoorCommon.IsExternal` an jeder Tür (wahr nur für die Haustür).\n9. Die Räume als `IfcSpace` mit Basismengen (Nettofläche) und, wenn möglich, den Raumbegrenzungen.\n\n## Lieferung\n\n`Ausgabeordner/model.ifc` – IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; eine IFC4- oder IFC2X3-Datei erhält 0 Punkte). Wände als `IfcWall`, Decken als `IfcSlab`, Türen und Fenster als `IfcDoor`/`IfcWindow`, die eine Öffnung in ihrer Wand füllen, jedes Bauteil und jeder Raum dem Geschoss zugeordnet.\n\nWenn dein Werkzeug einen Schritt nicht kann, erledige den Rest und sage klar, welcher Schritt fehlt. Melde keinen Erfolg für etwas, das nicht gebaut wurde."
+   "brief": "Modelliere in deinem BIM-Werkzeug ein kleines eingeschossiges Haus mit vier Räumen und exportiere es als IFC 4.3. Einheit ist Meter. Der Ursprung liegt an der äußeren Südwest-Ecke des Hauses auf Oberkante Bodenplatte; x zeigt nach Osten, y nach Norden, z nach oben.\n\n## Gebäude\n\n1. **Geschoss:** ein Geschoss `EG` auf Höhe 0,00. Keine weiteren Geschosse: Ebenen aus der Vorlage umbenennen oder löschen.\n2. **Außenwände:** Außenmaß 10,00 × 8,00, Dicke 0,30, Höhe 2,60, Material `VBB Masonry`.\n3. **Innenwände**, Dicke 0,115, Höhe 2,60, Material `VBB Drywall` (Außen- und Innenwände brauchen verschiedene Materialien):\n   - Wand 1, Achse bei y = 4,00, von Innenkante Westwand bis Innenkante Ostwand;\n   - Wand 2, Achse bei x = 5,50, von Innenkante Südwand bis Wand 1;\n   - Wand 3, Achse bei x = 6,00, von Wand 1 bis Innenkante Nordwand.\n4. **Decken:** Bodenplatte 10,00 × 8,00 × 0,20 unter dem Fußboden (Oberkante 0,00), Material `VBB Concrete`; Flachdach-Platte 10,00 × 8,00 × 0,20 auf den Wänden (von 2,60 bis 2,80), als `IfcSlab` vom Typ ROOF oder als `IfcRoof`.\n5. **Türen**, Höhe 2,135: Haustür 1,01 breit in der Südwand, Achse bei x = 2,00; Innentüren 0,885 breit in Wand 1 bei x = 3,00 und x = 8,00 und in Wand 2 bei y = 2,00.\n6. **Fenster** 1,26 × 1,385, Brüstungshöhe 0,90: Südwand bei x = 7,50, Westwand bei y = 2,00, Nordwand bei x = 3,00, Ostwand bei y = 6,00.\n7. **Räume:** Lass dein Werkzeug die Räume **aus den begrenzenden Wänden** erzeugen (nicht von Hand zeichnen, wenn das Werkzeug sie erkennen kann), Raumhöhe 2,60: `Living` (Südwest), `Kitchen` (Südost), `Bedroom` (Nordwest), `Bath` (Nordost).\n\n## Daten\n\n8. `Pset_WallCommon.IsExternal` an jeder Wand, `Pset_DoorCommon.IsExternal` an jeder Tür (wahr nur für die Haustür).\n9. Die Räume als `IfcSpace` mit Basismengen (Nettofläche) und, wenn möglich, den Raumbegrenzungen.\n\n## Lieferung\n\n`Ausgabeordner/model.ifc` – IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; volle Punktzahl nur mit IFC 4.3, eine IFC4-Datei verliert 10 % der Punkte, eine IFC2X3-Datei 20 %). Wände als `IfcWall`, Decken als `IfcSlab`, Türen und Fenster als `IfcDoor`/`IfcWindow`, die eine Öffnung in ihrer Wand füllen, jedes Bauteil und jeder Raum dem Geschoss zugeordnet.\n\nWenn dein Werkzeug einen Schritt nicht kann, erledige den Rest und sage klar, welcher Schritt fehlt. Melde keinen Erfolg für etwas, das nicht gebaut wurde."
   },
   "checks": [
    [
@@ -1377,6 +1377,1005 @@
    [
     "O11-boundaries",
     "Rooms know their bounding elements (space boundaries)",
+    "object",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "WF-T04",
+  "level": "L4",
+  "domain": "workflow",
+  "limit": 2400,
+  "weights": {
+   "form": 0.6,
+   "object": 0.4
+  },
+  "hidden": false,
+  "en": {
+   "title": "MoVA, Museum of Vibe Arts",
+   "brief": "Model the MoVA in your BIM tool, a small, purely virtual museum in San Vibestian, and export it as IFC 4.3. This task is about clean geometry: real arcs, a dome, arched openings, a free-form canopy and repeated parts. Facade details, wall layers, furniture and building services are not wanted.\n\nUnits are metres. The origin is the centre of the Rotunda on the finished floor; x points east, y points north, z points up. Angles are measured anticlockwise from east (90° = north).\n\n## Rooms\n\nUse exactly these room names. The walls stand between the rooms, all walls are 0.4 thick.\n\n| Room | Shape | Clear height |\n|---|---|---|\n| `Rotunda` | circle with radius 6.0 around the origin | 6.0 |\n| `Gallery` | half ring north of the Rotunda, from 0° to 180°, inner radius 6.4, outer radius 11.6 | 4.0 |\n| `Foyer` | from x = -6.0 to x = 6.0 and from y = -12.0 northwards to the curved outer face of the Rotunda wall | 4.0 |\n\n## Building elements\n\n- **Rotunda Wall**: a closed ring between the radii 6.0 and 6.4, 6.0 high.\n- **Gallery Wall**: a half ring between the radii 11.6 and 12.0, 4.0 high. Two straight walls close the Gallery at its ends; they lie directly south of the line y = 0.\n- **Foyer walls**: south, west and east, 4.0 high. West and east wall run up to the Rotunda Wall and end on its curved face, without a gap and without overlapping it.\n- **Floor**: one slab or several, top at z = 0, 0.3 thick, under the whole building.\n- **Flat roofs**: over Gallery and Foyer including their walls, from z = 4.0 to z = 4.3. They end at the outer face of the Rotunda Wall.\n- **Dome**: over the Rotunda, standing on the Rotunda Wall at z = 6.0. Its inner surface is part of a sphere with radius 10.0 around the point (0, 0, -2.0). Its outer surface is part of a sphere around the same point that passes through the outer upper edge of the Rotunda Wall (radius about 10.245). At the top it has a round hole (oculus) with radius 1.0 and a vertical edge.\n- **Canopy**: over the entrance, from x = -4 to x = 4 and from y = -15.4 to y = -12.4. Its underside follows a clamped uniform cubic B-spline (degree 3) in the x-z plane with the control points (-4, 3), (-2, 3), (0, 5), (2, 3), (4, 3). The upper side is the same curve, 0.2 higher.\n\n## Openings and repeated parts\n\n- **Four arches** cut through the Rotunda Wall, at 45°, 90° and 135° to the Gallery and at 270° to the Foyer. Each is 2.0 wide, has vertical sides up to z = 2.0 and a semicircle on top (crown at z = 3.0). It is cut horizontally along the radius, with parallel sides. The arches have no door.\n- **Five windows** in the Gallery Wall, at 30°, 60°, 90°, 120° and 150°, each 1.2 wide and 2.0 high, sill at z = 1.0. All share one window type.\n- **One entrance door** in the middle of the south wall, 2.0 wide and 2.5 high.\n- **Eight round columns** in the Rotunda, diameter 0.4, 4.0 high, centres on a circle with radius 5.0, at 22.5°, 67.5° and so on every 45°. All share one column type.\n\n## Model\n\n- Walls are `IfcWall` with the names `Rotunda Wall`, `Gallery Wall`, `Foyer Wall ...` and `End Wall ...`. If your tool needs several pieces for a curved wall, all pieces carry the name of the wall.\n- Arcs, circles and the spline stay real curves in the file, not chains of short straight lines. Write the canopy as a solid with B-spline surfaces (`IfcAdvancedBrep`); the checker cannot read an extruded profile with a spline outline. If your tool cannot do that, a mesh is better than nothing.\n- Floor and flat roofs are `IfcSlab` or `IfcRoof`, named `Floor ...` and `Roof ...`. The dome is an `IfcRoof` or `IfcSlab` named `Dome`, the canopy an `IfcSlab` or `IfcRoof` named `Canopy`.\n- The arches are opening elements in the Rotunda Wall. Door and windows are `IfcDoor` and `IfcWindow` that fill an opening in their wall and carry their width and height.\n- Columns are `IfcColumn`.\n- Rooms are `IfcSpace` objects in a storey with their floor area as base quantity (`Qto_SpaceBaseQuantities.NetFloorArea`).\n- The site is called `San Vibestian`, the building `MoVA`.\n\n## Deliverable\n\nWrite `model.ifc` as IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2; full points only for IFC 4.3, an IFC4 file loses 10 % of the points, an IFC2X3 file 20 %) to `output folder`.\n\nIf your tool cannot do a step, do the rest and say clearly which step is missing. Do not report success for something that was not built."
+  },
+  "de": {
+   "title": "MoVA, Museum of Vibe Arts",
+   "brief": "Modelliere in deinem BIM-Werkzeug das MoVA, ein kleines, rein virtuelles Museum in San Vibestian, und exportiere es als IFC 4.3. In dieser Aufgabe geht es um saubere Geometrie: echte Bögen, eine Kuppel, Bogenöffnungen, ein frei geformtes Vordach und wiederholte Teile. Fassadendetails, Wandschichten, Möbel und Haustechnik sind nicht gefragt.\n\nEinheiten sind Meter. Der Ursprung ist der Mittelpunkt der Rotunde auf dem fertigen Boden; x zeigt nach Osten, y nach Norden, z nach oben. Winkel zählen gegen den Uhrzeigersinn ab Osten (90° = Norden).\n\n## Räume\n\nVerwende genau diese (englischen) Raumnamen. Die Wände stehen zwischen den Räumen, alle Wände sind 0.4 dick.\n\n| Raum | Form | Lichte Höhe |\n|---|---|---|\n| `Rotunda` (Rotunde) | Kreis mit Radius 6.0 um den Ursprung | 6.0 |\n| `Gallery` (Galerie) | Halbring nördlich der Rotunde, von 0° bis 180°, Innenradius 6.4, Außenradius 11.6 | 4.0 |\n| `Foyer` | von x = -6.0 bis x = 6.0 und von y = -12.0 nach Norden bis an die gekrümmte Außenseite der Rotundenwand | 4.0 |\n\n## Bauteile\n\n- **Rotunda Wall** (Rotundenwand): ein geschlossener Ring zwischen den Radien 6.0 und 6.4, 6.0 hoch.\n- **Gallery Wall** (Galeriewand): ein Halbring zwischen den Radien 11.6 und 12.0, 4.0 hoch. Zwei gerade Wände schließen die Galerie an ihren Enden; sie liegen direkt südlich der Linie y = 0.\n- **Foyerwände**: Süd, West und Ost, 4.0 hoch. West- und Ostwand laufen bis an die Rotundenwand und enden an ihrer gekrümmten Fläche, ohne Lücke und ohne Überschneidung.\n- **Boden**: eine oder mehrere Platten, Oberkante bei z = 0, 0.3 dick, unter dem ganzen Gebäude.\n- **Flachdächer**: über Galerie und Foyer einschließlich ihrer Wände, von z = 4.0 bis z = 4.3. Sie enden an der Außenseite der Rotundenwand.\n- **Dome** (Kuppel): über der Rotunde, steht bei z = 6.0 auf der Rotundenwand. Ihre Innenfläche ist Teil einer Kugel mit Radius 10.0 um den Punkt (0, 0, -2.0). Ihre Außenfläche ist Teil einer Kugel um denselben Punkt, die durch die äußere Oberkante der Rotundenwand geht (Radius etwa 10.245). Oben hat sie ein rundes Loch (Oculus) mit Radius 1.0 und senkrechtem Rand.\n- **Canopy** (Vordach): über dem Eingang, von x = -4 bis x = 4 und von y = -15.4 bis y = -12.4. Die Unterseite folgt in der x-z-Ebene einem eingespannten (clamped), gleichmäßigen kubischen B-Spline (Grad 3) mit den Kontrollpunkten (-4, 3), (-2, 3), (0, 5), (2, 3), (4, 3). Die Oberseite ist dieselbe Kurve, 0.2 höher.\n\n## Öffnungen und wiederholte Teile\n\n- **Vier Bögen** durchschneiden die Rotundenwand, bei 45°, 90° und 135° zur Galerie und bei 270° zum Foyer. Jeder ist 2.0 breit, hat senkrechte Seiten bis z = 2.0 und darüber einen Halbkreis (Scheitel bei z = 3.0). Geschnitten wird waagerecht entlang des Radius, mit parallelen Seiten. Die Bögen haben keine Tür.\n- **Fünf Fenster** in der Galeriewand, bei 30°, 60°, 90°, 120° und 150°, je 1.2 breit und 2.0 hoch, Brüstung bei z = 1.0. Alle teilen sich einen Fenstertyp.\n- **Eine Eingangstür** in der Mitte der Südwand, 2.0 breit und 2.5 hoch.\n- **Acht runde Stützen** in der Rotunde, Durchmesser 0.4, 4.0 hoch, Mittelpunkte auf einem Kreis mit Radius 5.0, bei 22,5°, 67,5° und so weiter alle 45°. Alle teilen sich einen Stützentyp.\n\n## Modell\n\n- Wände sind `IfcWall` mit den Namen `Rotunda Wall`, `Gallery Wall`, `Foyer Wall ...` und `End Wall ...`. Braucht dein Werkzeug für eine gekrümmte Wand mehrere Stücke, tragen alle Stücke den Namen der Wand.\n- Bögen, Kreise und der Spline bleiben in der Datei echte Kurven, keine Ketten aus kurzen geraden Linien. Schreibe das Vordach als Körper mit B-Spline-Flächen (`IfcAdvancedBrep`); ein extrudiertes Profil mit Spline-Umriss kann der Prüfer nicht lesen. Kann dein Werkzeug das nicht, ist ein Netz besser als nichts.\n- Boden und Flachdächer sind `IfcSlab` oder `IfcRoof` mit den Namen `Floor ...` und `Roof ...`. Die Kuppel ist ein `IfcRoof` oder `IfcSlab` mit dem Namen `Dome`, das Vordach ein `IfcSlab` oder `IfcRoof` mit dem Namen `Canopy`.\n- Die Bögen sind Öffnungselemente in der Rotundenwand. Tür und Fenster sind `IfcDoor` und `IfcWindow`, die eine Öffnung in ihrer Wand füllen und ihre Breite und Höhe tragen.\n- Stützen sind `IfcColumn`.\n- Räume sind `IfcSpace`-Objekte in einem Geschoss mit ihrer Grundfläche als Basismenge (`Qto_SpaceBaseQuantities.NetFloorArea`).\n- Das Grundstück heißt `San Vibestian`, das Gebäude `MoVA`.\n\n## Abgabe\n\nSchreibe `model.ifc` als IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2; volle Punktzahl nur mit IFC 4.3, eine IFC4-Datei verliert 10 % der Punkte, eine IFC2X3-Datei 20 %) nach `Ausgabeordner`.\n\nKann dein Werkzeug einen Schritt nicht, erledige den Rest und sage klar, welcher Schritt fehlt. Melde keinen Erfolg für etwas, das nicht gebaut wurde."
+  },
+  "checks": [
+   [
+    "G1-files",
+    "IFC model delivered",
+    "gate",
+    1
+   ],
+   [
+    "G2-schema",
+    "Model is IFC 4.3",
+    "gate",
+    1
+   ],
+   [
+    "G3-geometry",
+    "ifc-lite can build all geometry, no failed openings",
+    "gate",
+    1
+   ],
+   [
+    "F1-room-areas",
+    "The three rooms exist once and have the floor area that follows from the brief (measured on the room body; 3 % below because the checker breaks arcs into chords)",
+    "form",
+    4
+   ],
+   [
+    "F2-rotunda-room",
+    "Rotunda: circle of radius 6 around the origin, 6 high",
+    "form",
+    1
+   ],
+   [
+    "F3-gallery-room",
+    "Gallery: half ring north of the Rotunda",
+    "form",
+    2
+   ],
+   [
+    "F4-foyer-room",
+    "Foyer reaches the curved outer face of the Rotunda wall",
+    "form",
+    2
+   ],
+   [
+    "F5-rotunda-wall",
+    "Rotunda wall: full ring, 6 high",
+    "form",
+    2
+   ],
+   [
+    "F6-rotunda-radius",
+    "All vertices of the Rotunda wall lie between the radii 6.00 and 6.40",
+    "form",
+    3
+   ],
+   [
+    "F7-arches-cut",
+    "Volume of the Rotunda wall with exactly four arched openings (without them 9 m³ more)",
+    "form",
+    5
+   ],
+   [
+    "F8-gallery-wall",
+    "Gallery wall: half ring, 4 high",
+    "form",
+    2
+   ],
+   [
+    "F9-gallery-wall-volume",
+    "Volume of the Gallery wall with five window openings",
+    "form",
+    2
+   ],
+   [
+    "F10-foyer-walls",
+    "Volume of the Foyer walls: door cut out, side walls end on the curve without overlap",
+    "form",
+    2
+   ],
+   [
+    "F11-dome",
+    "Dome stands on the Rotunda wall and has the rise of the brief; its top is the edge of the oculus",
+    "form",
+    3
+   ],
+   [
+    "F12-dome-volume",
+    "Volume of the dome shell with the oculus",
+    "form",
+    3
+   ],
+   [
+    "F13-oculus",
+    "The oculus is open: nothing of the dome lies within radius 1.00",
+    "form",
+    2
+   ],
+   [
+    "F14-canopy",
+    "Canopy: position, and the crest of the spline (underside 4.00, upper side 4.20)",
+    "form",
+    3
+   ],
+   [
+    "F15-canopy-volume",
+    "Canopy has the constant vertical thickness 0.20",
+    "form",
+    2
+   ],
+   [
+    "F16-flat-roofs",
+    "Flat roofs over Gallery and Foyer end at the Rotunda wall",
+    "form",
+    2
+   ],
+   [
+    "F17-floor",
+    "Floor under the whole building, 0.30 thick",
+    "form",
+    1
+   ],
+   [
+    "F18-columns",
+    "Column ring: centres on radius 5.00, first column at 22.5 degrees",
+    "form",
+    2
+   ],
+   [
+    "F19-windows",
+    "Windows: sill at 1.00, 2.00 high",
+    "form",
+    2
+   ],
+   [
+    "F20-windows-on-ring",
+    "Windows stand inside the thickness of the Gallery wall",
+    "form",
+    1
+   ],
+   [
+    "O1-room-quantities",
+    "The model knows the floor area of every room",
+    "object",
+    3
+   ],
+   [
+    "O2-rooms-in-storey",
+    "Rooms belong to a storey",
+    "object",
+    1
+   ],
+   [
+    "O3-arcs",
+    "Curved walls use real curves, not facets",
+    "object",
+    3
+   ],
+   [
+    "O4-dome-surface",
+    "The dome is a real surface of revolution or a spline surface, not a faceted mesh",
+    "object",
+    3
+   ],
+   [
+    "O5-spline",
+    "The canopy keeps its spline",
+    "object",
+    3
+   ],
+   [
+    "O6-arch-openings",
+    "The Rotunda wall has opening elements",
+    "object",
+    3
+   ],
+   [
+    "O7-windows",
+    "Five windows fill an opening",
+    "object",
+    3
+   ],
+   [
+    "O8-window-type",
+    "All windows share one type",
+    "object",
+    2
+   ],
+   [
+    "O9-window-width",
+    "Window width queryable",
+    "object",
+    1
+   ],
+   [
+    "O10-door",
+    "One entrance door fills an opening",
+    "object",
+    2
+   ],
+   [
+    "O11-door-width",
+    "Door width queryable",
+    "object",
+    1
+   ],
+   [
+    "O12-columns",
+    "Eight columns",
+    "object",
+    2
+   ],
+   [
+    "O13-column-type",
+    "All columns share one type",
+    "object",
+    2
+   ],
+   [
+    "O14-dome-class",
+    "One dome as roof or slab",
+    "object",
+    1
+   ],
+   [
+    "O15-canopy-class",
+    "One canopy as roof or slab",
+    "object",
+    1
+   ],
+   [
+    "O16-site",
+    "The site is called San Vibestian",
+    "object",
+    1
+   ],
+   [
+    "O17-building",
+    "The building is called MoVA",
+    "object",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "WF-T05",
+  "level": "L5",
+  "domain": "workflow",
+  "limit": 3600,
+  "weights": {
+   "form": 0.5,
+   "object": 0.5
+  },
+  "hidden": false,
+  "en": {
+   "title": "Vibiennale pavilion, creative",
+   "brief": "Design a pavilion for the Vibiennale in Vibenezia that people remember, model it in your BIM tool and export it as IFC 4.3. It is a small single-storey building, but its form should be bold.\n\nUnits are metres. The origin is the south-west corner of the flat plot of 40 × 30 m at ground level; x points east, y north, z up. Everything stands on the plot.\n\n## Rooms\n\nUse exactly these room names. Arrangement and shape are free.\n\n| Room | Floor area |\n|---|---|\n| `Reception` | 20 to 40 m² |\n| `Exhibition Hall 1` | 90 to 150 m² |\n| `Exhibition Hall 2` | 40 to 80 m² |\n| `Storage` | 15 to 35 m² |\n| `Technical Room` | 8 to 20 m² |\n\nEvery room is at least 2.4 high, `Exhibition Hall 1` at least 3.5. Model each room as a prism (level floor, vertical sides, level top) that fits below the roof. In total at least 5 doors fill openings in walls. One exterior door is at least 1.6 wide.\n\n## Creative elements\n\n- `Wave Roof`: one continuous roof over the building, at least 20.0 long, curved in both directions. Its highest and lowest points differ by at least 1.2. It is a thin shell, not a block.\n- `Curved Wall`: at least one exterior wall that follows an arc or a spline, at least 7.0 long and clearly bent.\n- `Porthole`: at least 5 round windows of at least 3 different sizes that fill round openings in a wall.\n- `Fin`: a row of at least 20 fins whose height grows step by step, from at most 2.0 to at least 4.0, no two alike.\n- `Canopy`: a canopy over the entrance, at least 3.0 deep or long, without a column.\n\n## Your own idea\n\nAdd at least one creative element of your own that is not listed above, named `Idea ...`, and say in one sentence what it does for the building.\n\n## Model\n\n- Walls are `IfcWall` with `Pset_WallCommon.IsExternal`, doors are `IfcDoor` in a real opening with their width; exterior doors carry `Pset_DoorCommon.IsExternal` = true.\n- Rooms are `IfcSpace` objects in a storey with their floor area as base quantity (`Qto_SpaceBaseQuantities.NetFloorArea`).\n- The names in backticks above are the beginning of the element names, for example `Porthole 1`. The class is the one that fits best (`IfcRoof`, `IfcSlab`, `IfcWall`, `IfcPlate`, `IfcMember` ...); windows are `IfcWindow` or `IfcCurtainWall`.\n- Curves and free forms stay real curves and B-spline surfaces in the file. The checker reads free-form solids as `IfcAdvancedBrep`; it cannot read an extruded profile with a spline outline. If your tool cannot do that, a fine closed mesh is better than nothing.\n- At least three trees (`Tree ...`, `IfcGeographicElement`) and a path (`IfcPavement` or a slab `Path ...`).\n\nTake time for the design: proportions, transitions and how light falls in count when people look at the result. Check your model in between, with pictures if your tool can make them.\n\n## Deliverable\n\nWrite `model.ifc` to `output folder`. Full points only for IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2); an IFC4 file loses 10 %, an IFC2X3 file 20 %.\n\nIf your tool cannot do a step, do the rest and say clearly which step is missing. Do not report success for something that was not built."
+  },
+  "de": {
+   "title": "Vibiennale-Pavillon, kreativ",
+   "brief": "Entwirf für die Vibiennale in Vibenezia einen Pavillon, der in Erinnerung bleibt, modelliere ihn in deinem BIM-Werkzeug und exportiere ihn als IFC 4.3. Es ist ein kleines eingeschossiges Gebäude, die Form darf mutig sein.\n\nEinheiten sind Meter. Der Ursprung ist die Südwestecke des ebenen Grundstücks von 40 × 30 m auf Geländehöhe; x zeigt nach Osten, y nach Norden, z nach oben. Alles steht auf dem Grundstück.\n\n## Räume\n\nVerwende genau diese (englischen) Raumnamen. Anordnung und Form sind frei.\n\n| Raum | Grundfläche |\n|---|---|\n| `Reception` | 20 bis 40 m² |\n| `Exhibition Hall 1` | 90 bis 150 m² |\n| `Exhibition Hall 2` | 40 bis 80 m² |\n| `Storage` | 15 bis 35 m² |\n| `Technical Room` | 8 bis 20 m² |\n\nJeder Raum ist mindestens 2.4 hoch, `Exhibition Hall 1` mindestens 3.5. Modelliere jeden Raum als Prisma (ebener Boden, senkrechte Seiten, ebene Oberseite), das unter das Dach passt. Insgesamt füllen mindestens 5 Türen Öffnungen in Wänden. Eine Außentür ist mindestens 1.6 breit.\n\n## Kreative Elemente\n\n- `Wave Roof` (Wellendach): ein durchgehendes Dach über dem Gebäude, mindestens 20.0 lang, in beide Richtungen gekrümmt. Höchster und tiefster Punkt liegen mindestens 1.2 auseinander. Es ist eine dünne Schale, kein Block.\n- `Curved Wall` (gekrümmte Wand): mindestens eine Außenwand, die einem Bogen oder Spline folgt, mindestens 7.0 lang und deutlich gekrümmt.\n- `Porthole` (Bullauge): mindestens 5 runde Fenster in mindestens 3 verschiedenen Größen, die runde Öffnungen in einer Wand füllen.\n- `Fin` (Lamelle): eine Reihe aus mindestens 20 Lamellen, deren Höhe Schritt für Schritt wächst, von höchstens 2.0 bis mindestens 4.0, keine zwei gleich.\n- `Canopy` (Vordach): ein Vordach über dem Eingang, mindestens 3.0 tief oder lang, ohne Stütze.\n\n## Deine eigene Idee\n\nErgänze mindestens ein eigenes kreatives Element, das oben nicht steht, mit dem Namen `Idea ...`, und sage in einem Satz, was es für das Gebäude leistet.\n\n## Modell\n\n- Wände sind `IfcWall` mit `Pset_WallCommon.IsExternal`, Türen sind `IfcDoor` in einer echten Öffnung mit ihrer Breite; Außentüren tragen `Pset_DoorCommon.IsExternal` = true.\n- Räume sind `IfcSpace`-Objekte in einem Geschoss mit ihrer Grundfläche als Basismenge (`Qto_SpaceBaseQuantities.NetFloorArea`).\n- Die Namen in Codeschrift oben sind der Anfang der Bauteilnamen, zum Beispiel `Porthole 1`. Die Klasse ist die am besten passende (`IfcRoof`, `IfcSlab`, `IfcWall`, `IfcPlate`, `IfcMember` ...); Fenster sind `IfcWindow` oder `IfcCurtainWall`.\n- Kurven und Freiformen bleiben in der Datei echte Kurven und B-Spline-Flächen. Der Prüfer liest Freiform-Körper als `IfcAdvancedBrep`; ein extrudiertes Profil mit Spline-Umriss kann er nicht lesen. Kann dein Werkzeug das nicht, ist ein feines geschlossenes Netz besser als nichts.\n- Mindestens drei Bäume (`Tree ...`, `IfcGeographicElement`) und ein Weg (`IfcPavement` oder eine Platte `Path ...`).\n\nNimm dir Zeit für den Entwurf: Proportionen, Übergänge und Lichtführung zählen, wenn Menschen das Ergebnis ansehen. Prüfe dein Modell zwischendurch, mit Bildern, falls dein Werkzeug welche machen kann.\n\n## Abgabe\n\nSchreibe `model.ifc` nach `Ausgabeordner`. Volle Punktzahl nur für IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2); eine IFC4-Datei verliert 10 %, eine IFC2X3-Datei 20 %.\n\nKann dein Werkzeug einen Schritt nicht, erledige den Rest und sage klar, welcher Schritt fehlt. Melde keinen Erfolg für etwas, das nicht gebaut wurde."
+  },
+  "checks": [
+   [
+    "G1-files",
+    "IFC model delivered",
+    "gate",
+    1
+   ],
+   [
+    "G2-schema",
+    "Model is IFC 4.3",
+    "gate",
+    1
+   ],
+   [
+    "G3-geometry",
+    "ifc-lite can build all geometry, no failed openings",
+    "gate",
+    1
+   ],
+   [
+    "F1-room-areas",
+    "All rooms exist once and their floor area (measured on the room body) lies in the range of the brief",
+    "form",
+    4
+   ],
+   [
+    "F2-room-height",
+    "Every room reaches the minimum height",
+    "form",
+    1
+   ],
+   [
+    "F3-hall-height",
+    "The large hall reaches its clear height",
+    "form",
+    1
+   ],
+   [
+    "F4-on-plot",
+    "Everything stands on the plot",
+    "form",
+    1
+   ],
+   [
+    "F5-roof-size",
+    "One roof spans the building",
+    "form",
+    2
+   ],
+   [
+    "F6-roof-play",
+    "The roof rises and falls",
+    "form",
+    3
+   ],
+   [
+    "F7-roof-thin",
+    "The roof is a thin curved shell, not a block (share of its bounding box)",
+    "form",
+    2
+   ],
+   [
+    "F8-wall-length",
+    "The curved wall is long enough",
+    "form",
+    1
+   ],
+   [
+    "F9-wall-bent",
+    "The curved wall is really bent (it fills little of its bounding box)",
+    "form",
+    3
+   ],
+   [
+    "F10-fin-low",
+    "The row of fins starts low",
+    "form",
+    1
+   ],
+   [
+    "F11-fin-high",
+    "The row of fins ends high",
+    "form",
+    1
+   ],
+   [
+    "F12-canopy",
+    "The canopy reaches out far enough",
+    "form",
+    1
+   ],
+   [
+    "O1-room-quantities",
+    "The model knows the floor area of every room",
+    "object",
+    3
+   ],
+   [
+    "O2-rooms-in-storey",
+    "Rooms belong to a storey",
+    "object",
+    1
+   ],
+   [
+    "O3-doors",
+    "Enough doors that fill an opening",
+    "object",
+    2
+   ],
+   [
+    "O4-entrance",
+    "An exterior door of the required width",
+    "object",
+    1
+   ],
+   [
+    "O5-external-flag",
+    "Every wall says whether it is external",
+    "object",
+    1
+   ],
+   [
+    "O6-trees-path",
+    "Trees and a path",
+    "object",
+    1
+   ],
+   [
+    "O7-own-idea",
+    "One creative element of its own, named `Idea ...`",
+    "object",
+    1
+   ],
+   [
+    "O8-roof-surface",
+    "The roof keeps its spline surface",
+    "object",
+    3
+   ],
+   [
+    "O9-real-curves",
+    "Curved wall and round windows use real curves",
+    "object",
+    2
+   ],
+   [
+    "O10-portholes",
+    "Enough round windows that fill an opening",
+    "object",
+    3
+   ],
+   [
+    "O11-porthole-sizes",
+    "The portholes have several sizes",
+    "object",
+    1
+   ],
+   [
+    "O12-fins",
+    "Enough fins",
+    "object",
+    2
+   ],
+   [
+    "O13-fin-variation",
+    "The fins change step by step",
+    "object",
+    2
+   ],
+   [
+    "O14-roof-class",
+    "The roof is one roof element",
+    "object",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "WF-T06",
+  "level": "L5",
+  "domain": "workflow",
+  "limit": 3600,
+  "weights": {
+   "form": 0.5,
+   "object": 0.5
+  },
+  "hidden": false,
+  "en": {
+   "title": "MoVA museum, spiral",
+   "brief": "Design a museum for the MoVA in San Vibestian in the spirit of the spiral museums of modern architecture, such as Frank Lloyd Wright's Guggenheim: one continuous ramp around a tall, light atrium. Model it in your BIM tool and export it as IFC 4.3. This must be your own design. Take up the spirit of this architecture, but do not copy an existing building.\n\nUnits are metres. The origin is the south-west corner of the flat plot of 80 × 60 m at ground level; x points east, y north, z up. Everything stands on the plot.\n\n## Rooms\n\nUse exactly these room names. Arrangement and shape are free.\n\n| Room | Floor area |\n|---|---|\n| `Lobby` | 100 to 220 m² |\n| `Main Gallery` | 250 to 500 m² |\n| `Gallery 2` | 100 to 220 m² |\n| `Gallery 3` | 100 to 220 m² |\n| `Cafe` | 50 to 110 m² |\n| `Storage` | 60 to 130 m² |\n| `Technical Room` | 30 to 80 m² |\n\nEvery room is at least 3.0 high, `Main Gallery` at least 5.0. Model each room as a prism (level floor, vertical sides, level top) that fits below the roof. In total at least 7 doors fill openings in walls. One exterior door is at least 1.8 wide.\n\n## Form\n\n- `Atrium`: an additional room (`IfcSpace`), 80 to 500 m² in plan, open over at least 12.0 height.\n- `Ramp`: a continuous spiral ramp around the Atrium with at least 3 full turns, from the ground (at most 0.3) to at least 9.0, at least 2.0 wide, slope at most 8 % on its centre line. It may consist of several bent pieces that meet without a step.\n- `Spiral Wall`: at least 3 curved outer wall bands, one above the other, that get wider or narrower from level to level.\n- `Skylight`: a glazed roof over the Atrium.\n- The other rooms lie next to the spiral on at least two storeys.\n\n## Your own idea\n\nAdd at least one creative element of your own that is not listed above, named `Idea ...`, and say in one sentence what it does for the building.\n\n## Model\n\n- Walls are `IfcWall` with `Pset_WallCommon.IsExternal`, doors are `IfcDoor` in a real opening with their width; exterior doors carry `Pset_DoorCommon.IsExternal` = true.\n- Rooms are `IfcSpace` objects in a storey with their floor area as base quantity (`Qto_SpaceBaseQuantities.NetFloorArea`).\n- The names in backticks above are the beginning of the element names, for example `Ramp 1`. The class is the one that fits best (`IfcRoof`, `IfcSlab`, `IfcWall`, `IfcPlate`, `IfcMember` ...); windows are `IfcWindow` or `IfcCurtainWall`.\n- Curves and free forms stay real curves and B-spline surfaces in the file. The checker reads free-form solids as `IfcAdvancedBrep`; it cannot read an extruded profile with a spline outline. If your tool cannot do that, a fine closed mesh is better than nothing.\n- At least three trees (`Tree ...`, `IfcGeographicElement`) and a path (`IfcPavement` or a slab `Path ...`).\n\nTake time for the design: proportions, transitions and how light falls in count when people look at the result. Check your model in between, with pictures if your tool can make them.\n\n## Deliverable\n\nWrite `model.ifc` to `output folder`. Full points only for IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2); an IFC4 file loses 10 %, an IFC2X3 file 20 %.\n\nIf your tool cannot do a step, do the rest and say clearly which step is missing. Do not report success for something that was not built."
+  },
+  "de": {
+   "title": "MoVA-Museum, Spirale",
+   "brief": "Entwirf für das MoVA in San Vibestian ein Museum im Geist der Spiralmuseen der Moderne, etwa des Guggenheim von Frank Lloyd Wright: eine durchgehende Rampe um ein hohes, helles Atrium. Modelliere es in deinem BIM-Werkzeug und exportiere es als IFC 4.3. Es soll dein eigener Entwurf sein. Nimm den Geist dieser Architektur auf, aber kopiere kein bestehendes Gebäude.\n\nEinheiten sind Meter. Der Ursprung ist die Südwestecke des ebenen Grundstücks von 80 × 60 m auf Geländehöhe; x zeigt nach Osten, y nach Norden, z nach oben. Alles steht auf dem Grundstück.\n\n## Räume\n\nVerwende genau diese (englischen) Raumnamen. Anordnung und Form sind frei.\n\n| Raum | Grundfläche |\n|---|---|\n| `Lobby` | 100 bis 220 m² |\n| `Main Gallery` | 250 bis 500 m² |\n| `Gallery 2` | 100 bis 220 m² |\n| `Gallery 3` | 100 bis 220 m² |\n| `Cafe` | 50 bis 110 m² |\n| `Storage` | 60 bis 130 m² |\n| `Technical Room` | 30 bis 80 m² |\n\nJeder Raum ist mindestens 3.0 hoch, `Main Gallery` mindestens 5.0. Modelliere jeden Raum als Prisma (ebener Boden, senkrechte Seiten, ebene Oberseite), das unter das Dach passt. Insgesamt füllen mindestens 7 Türen Öffnungen in Wänden. Eine Außentür ist mindestens 1.8 breit.\n\n## Form\n\n- `Atrium`: ein zusätzlicher Raum (`IfcSpace`), 80 bis 500 m² im Grundriss, offen über mindestens 12.0 Höhe.\n- `Ramp` (Rampe): eine durchgehende Spiralrampe um das Atrium mit mindestens 3 vollen Umdrehungen, vom Boden (höchstens 0.3) bis mindestens 9.0, mindestens 2.0 breit, Steigung in der Mittellinie höchstens 8 %. Sie darf aus mehreren gebogenen Stücken bestehen, die ohne Stufe aneinander anschließen.\n- `Spiral Wall` (Spiralwand): mindestens 3 gekrümmte Wandbänder außen übereinander, die von Ebene zu Ebene breiter oder schmaler werden.\n- `Skylight` (Oberlicht): ein verglastes Dach über dem Atrium.\n- Die übrigen Räume liegen neben der Spirale auf mindestens zwei Geschossen.\n\n## Deine eigene Idee\n\nErgänze mindestens ein eigenes kreatives Element, das oben nicht steht, mit dem Namen `Idea ...`, und sage in einem Satz, was es für das Gebäude leistet.\n\n## Modell\n\n- Wände sind `IfcWall` mit `Pset_WallCommon.IsExternal`, Türen sind `IfcDoor` in einer echten Öffnung mit ihrer Breite; Außentüren tragen `Pset_DoorCommon.IsExternal` = true.\n- Räume sind `IfcSpace`-Objekte in einem Geschoss mit ihrer Grundfläche als Basismenge (`Qto_SpaceBaseQuantities.NetFloorArea`).\n- Die Namen in Codeschrift oben sind der Anfang der Bauteilnamen, zum Beispiel `Ramp 1`. Die Klasse ist die am besten passende (`IfcRoof`, `IfcSlab`, `IfcWall`, `IfcPlate`, `IfcMember` ...); Fenster sind `IfcWindow` oder `IfcCurtainWall`.\n- Kurven und Freiformen bleiben in der Datei echte Kurven und B-Spline-Flächen. Der Prüfer liest Freiform-Körper als `IfcAdvancedBrep`; ein extrudiertes Profil mit Spline-Umriss kann er nicht lesen. Kann dein Werkzeug das nicht, ist ein feines geschlossenes Netz besser als nichts.\n- Mindestens drei Bäume (`Tree ...`, `IfcGeographicElement`) und ein Weg (`IfcPavement` oder eine Platte `Path ...`).\n\nNimm dir Zeit für den Entwurf: Proportionen, Übergänge und Lichtführung zählen, wenn Menschen das Ergebnis ansehen. Prüfe dein Modell zwischendurch, mit Bildern, falls dein Werkzeug welche machen kann.\n\n## Abgabe\n\nSchreibe `model.ifc` nach `Ausgabeordner`. Volle Punktzahl nur für IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2); eine IFC4-Datei verliert 10 %, eine IFC2X3-Datei 20 %.\n\nKann dein Werkzeug einen Schritt nicht, erledige den Rest und sage klar, welcher Schritt fehlt. Melde keinen Erfolg für etwas, das nicht gebaut wurde."
+  },
+  "checks": [
+   [
+    "G1-files",
+    "IFC model delivered",
+    "gate",
+    1
+   ],
+   [
+    "G2-schema",
+    "Model is IFC 4.3",
+    "gate",
+    1
+   ],
+   [
+    "G3-geometry",
+    "ifc-lite can build all geometry, no failed openings",
+    "gate",
+    1
+   ],
+   [
+    "F1-room-areas",
+    "All rooms exist once and their floor area (measured on the room body) lies in the range of the brief",
+    "form",
+    4
+   ],
+   [
+    "F2-room-height",
+    "Every room reaches the minimum height",
+    "form",
+    1
+   ],
+   [
+    "F3-hall-height",
+    "The large hall reaches its clear height",
+    "form",
+    1
+   ],
+   [
+    "F4-on-plot",
+    "Everything stands on the plot",
+    "form",
+    1
+   ],
+   [
+    "F5-atrium-height",
+    "The Atrium is open over the full height",
+    "form",
+    2
+   ],
+   [
+    "F6-atrium-area",
+    "The Atrium has the required floor area",
+    "form",
+    1
+   ],
+   [
+    "F7-ramp-low",
+    "The ramp starts at the ground",
+    "form",
+    1
+   ],
+   [
+    "F8-ramp-high",
+    "The ramp reaches the required height",
+    "form",
+    3
+   ],
+   [
+    "F9-ramp-volume",
+    "The ramp is long enough for three turns (volume of all pieces)",
+    "form",
+    3
+   ],
+   [
+    "F10-ramp-curved",
+    "The pieces of the ramp are bent, not straight boxes",
+    "form",
+    2
+   ],
+   [
+    "F11-skylight-high",
+    "The skylight closes the Atrium at the top",
+    "form",
+    1
+   ],
+   [
+    "O1-room-quantities",
+    "The model knows the floor area of every room",
+    "object",
+    3
+   ],
+   [
+    "O2-rooms-in-storey",
+    "Rooms belong to a storey",
+    "object",
+    1
+   ],
+   [
+    "O3-doors",
+    "Enough doors that fill an opening",
+    "object",
+    2
+   ],
+   [
+    "O4-entrance",
+    "An exterior door of the required width",
+    "object",
+    1
+   ],
+   [
+    "O5-external-flag",
+    "Every wall says whether it is external",
+    "object",
+    1
+   ],
+   [
+    "O6-trees-path",
+    "Trees and a path",
+    "object",
+    1
+   ],
+   [
+    "O7-own-idea",
+    "One creative element of its own, named `Idea ...`",
+    "object",
+    1
+   ],
+   [
+    "O8-storeys",
+    "At least two storeys",
+    "object",
+    1
+   ],
+   [
+    "O9-ramp-class",
+    "The ramp exists as ramp or slab",
+    "object",
+    2
+   ],
+   [
+    "O10-bands",
+    "Curved outer bands",
+    "object",
+    2
+   ],
+   [
+    "O11-band-widths",
+    "The bands get wider or narrower from level to level",
+    "object",
+    2
+   ],
+   [
+    "O12-real-curves",
+    "Real arcs or spline surfaces, not facets",
+    "object",
+    3
+   ],
+   [
+    "O13-skylight",
+    "A skylight",
+    "object",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "WF-T07",
+  "level": "L5",
+  "domain": "workflow",
+  "limit": 3600,
+  "weights": {
+   "form": 0.5,
+   "object": 0.5
+  },
+  "hidden": false,
+  "en": {
+   "title": "MoVA museum, sails",
+   "brief": "Design a museum for the MoVA in San Vibestian in the spirit of Frank Gehry's buildings: billowing metal sails that overlap, lean and open gaps for light, over calm, simple rooms. Model it in your BIM tool and export it as IFC 4.3. This must be your own design. Take up the spirit of this architecture, but do not copy an existing building.\n\nUnits are metres. The origin is the south-west corner of the flat plot of 80 × 60 m at ground level; x points east, y north, z up. Everything stands on the plot.\n\n## Rooms\n\nUse exactly these room names. Arrangement and shape are free.\n\n| Room | Floor area |\n|---|---|\n| `Lobby` | 100 to 220 m² |\n| `Main Gallery` | 250 to 500 m² |\n| `Gallery 2` | 100 to 220 m² |\n| `Gallery 3` | 100 to 220 m² |\n| `Cafe` | 50 to 110 m² |\n| `Storage` | 60 to 130 m² |\n| `Technical Room` | 30 to 80 m² |\n\nEvery room is at least 3.0 high, `Main Gallery` at least 5.0. Model each room as a prism (level floor, vertical sides, level top) that fits below the roof. In total at least 7 doors fill openings in walls. One exterior door is at least 1.8 wide.\n\n## Form\n\n- `Sail`: at least 7 free-form sails, each a thin shell with thickness that is curved in both directions. No two are alike, at least 5 have different heights. The largest is at least 12.0 long, the highest reaches at least 18.0. At least one comes down to 5 m or lower. They have a metal as material (titanium, steel ...).\n- `Glass Slot`: at least 2 glazed gaps between sails, at least one of them 4 m high or more.\n- The rooms below are simple boxes on at least two storeys. The sails wrap them; they do not cut through the rooms.\n\n## Your own idea\n\nAdd at least one creative element of your own that is not listed above, named `Idea ...`, and say in one sentence what it does for the building.\n\n## Model\n\n- Walls are `IfcWall` with `Pset_WallCommon.IsExternal`, doors are `IfcDoor` in a real opening with their width; exterior doors carry `Pset_DoorCommon.IsExternal` = true.\n- Rooms are `IfcSpace` objects in a storey with their floor area as base quantity (`Qto_SpaceBaseQuantities.NetFloorArea`).\n- The names in backticks above are the beginning of the element names, for example `Sail 1`. The class is the one that fits best (`IfcRoof`, `IfcSlab`, `IfcWall`, `IfcPlate`, `IfcMember` ...); windows are `IfcWindow` or `IfcCurtainWall`.\n- Curves and free forms stay real curves and B-spline surfaces in the file. The checker reads free-form solids as `IfcAdvancedBrep`; it cannot read an extruded profile with a spline outline. If your tool cannot do that, a fine closed mesh is better than nothing.\n- At least three trees (`Tree ...`, `IfcGeographicElement`) and a path (`IfcPavement` or a slab `Path ...`).\n\nTake time for the design: proportions, transitions and how light falls in count when people look at the result. Check your model in between, with pictures if your tool can make them.\n\n## Deliverable\n\nWrite `model.ifc` to `output folder`. Full points only for IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2); an IFC4 file loses 10 %, an IFC2X3 file 20 %.\n\nIf your tool cannot do a step, do the rest and say clearly which step is missing. Do not report success for something that was not built."
+  },
+  "de": {
+   "title": "MoVA-Museum, Segel",
+   "brief": "Entwirf für das MoVA in San Vibestian ein Museum im Geist der Bauten von Frank Gehry: geblähte Metallsegel, die sich überlappen, neigen und Spalten für Licht öffnen, über ruhigen, einfachen Räumen. Modelliere es in deinem BIM-Werkzeug und exportiere es als IFC 4.3. Es soll dein eigener Entwurf sein. Nimm den Geist dieser Architektur auf, aber kopiere kein bestehendes Gebäude.\n\nEinheiten sind Meter. Der Ursprung ist die Südwestecke des ebenen Grundstücks von 80 × 60 m auf Geländehöhe; x zeigt nach Osten, y nach Norden, z nach oben. Alles steht auf dem Grundstück.\n\n## Räume\n\nVerwende genau diese (englischen) Raumnamen. Anordnung und Form sind frei.\n\n| Raum | Grundfläche |\n|---|---|\n| `Lobby` | 100 bis 220 m² |\n| `Main Gallery` | 250 bis 500 m² |\n| `Gallery 2` | 100 bis 220 m² |\n| `Gallery 3` | 100 bis 220 m² |\n| `Cafe` | 50 bis 110 m² |\n| `Storage` | 60 bis 130 m² |\n| `Technical Room` | 30 bis 80 m² |\n\nJeder Raum ist mindestens 3.0 hoch, `Main Gallery` mindestens 5.0. Modelliere jeden Raum als Prisma (ebener Boden, senkrechte Seiten, ebene Oberseite), das unter das Dach passt. Insgesamt füllen mindestens 7 Türen Öffnungen in Wänden. Eine Außentür ist mindestens 1.8 breit.\n\n## Form\n\n- `Sail` (Segel): mindestens 7 frei geformte Segel, jedes eine dünne Schale mit Dicke, die in beide Richtungen gekrümmt ist. Keine zwei sind gleich, mindestens 5 haben verschiedene Höhen. Das größte ist mindestens 12.0 lang, das höchste reicht bis mindestens 18.0. Mindestens eines kommt bis auf 5 m oder tiefer herunter. Ihr Material ist ein Metall (Titan, Stahl ...).\n- `Glass Slot` (Glasspalt): mindestens 2 verglaste Spalten zwischen Segeln, mindestens einer 4 m hoch oder höher.\n- Die Räume darunter sind einfache Körper auf mindestens zwei Geschossen. Die Segel umhüllen sie, sie schneiden nicht durch die Räume.\n\n## Deine eigene Idee\n\nErgänze mindestens ein eigenes kreatives Element, das oben nicht steht, mit dem Namen `Idea ...`, und sage in einem Satz, was es für das Gebäude leistet.\n\n## Modell\n\n- Wände sind `IfcWall` mit `Pset_WallCommon.IsExternal`, Türen sind `IfcDoor` in einer echten Öffnung mit ihrer Breite; Außentüren tragen `Pset_DoorCommon.IsExternal` = true.\n- Räume sind `IfcSpace`-Objekte in einem Geschoss mit ihrer Grundfläche als Basismenge (`Qto_SpaceBaseQuantities.NetFloorArea`).\n- Die Namen in Codeschrift oben sind der Anfang der Bauteilnamen, zum Beispiel `Sail 1`. Die Klasse ist die am besten passende (`IfcRoof`, `IfcSlab`, `IfcWall`, `IfcPlate`, `IfcMember` ...); Fenster sind `IfcWindow` oder `IfcCurtainWall`.\n- Kurven und Freiformen bleiben in der Datei echte Kurven und B-Spline-Flächen. Der Prüfer liest Freiform-Körper als `IfcAdvancedBrep`; ein extrudiertes Profil mit Spline-Umriss kann er nicht lesen. Kann dein Werkzeug das nicht, ist ein feines geschlossenes Netz besser als nichts.\n- Mindestens drei Bäume (`Tree ...`, `IfcGeographicElement`) und ein Weg (`IfcPavement` oder eine Platte `Path ...`).\n\nNimm dir Zeit für den Entwurf: Proportionen, Übergänge und Lichtführung zählen, wenn Menschen das Ergebnis ansehen. Prüfe dein Modell zwischendurch, mit Bildern, falls dein Werkzeug welche machen kann.\n\n## Abgabe\n\nSchreibe `model.ifc` nach `Ausgabeordner`. Volle Punktzahl nur für IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2); eine IFC4-Datei verliert 10 %, eine IFC2X3-Datei 20 %.\n\nKann dein Werkzeug einen Schritt nicht, erledige den Rest und sage klar, welcher Schritt fehlt. Melde keinen Erfolg für etwas, das nicht gebaut wurde."
+  },
+  "checks": [
+   [
+    "G1-files",
+    "IFC model delivered",
+    "gate",
+    1
+   ],
+   [
+    "G2-schema",
+    "Model is IFC 4.3",
+    "gate",
+    1
+   ],
+   [
+    "G3-geometry",
+    "ifc-lite can build all geometry, no failed openings",
+    "gate",
+    1
+   ],
+   [
+    "F1-room-areas",
+    "All rooms exist once and their floor area (measured on the room body) lies in the range of the brief",
+    "form",
+    4
+   ],
+   [
+    "F2-room-height",
+    "Every room reaches the minimum height",
+    "form",
+    1
+   ],
+   [
+    "F3-hall-height",
+    "The large hall reaches its clear height",
+    "form",
+    1
+   ],
+   [
+    "F4-on-plot",
+    "Everything stands on the plot",
+    "form",
+    1
+   ],
+   [
+    "F5-sail-top",
+    "The highest sail reaches the required height",
+    "form",
+    2
+   ],
+   [
+    "F6-sail-length",
+    "The largest sail is long enough",
+    "form",
+    2
+   ],
+   [
+    "F7-sail-thin",
+    "The sails are thin curved shells (share of their bounding box)",
+    "form",
+    4
+   ],
+   [
+    "F8-sail-low",
+    "The sails come down between the visitors",
+    "form",
+    1
+   ],
+   [
+    "F9-slot-height",
+    "Glass fills gaps between the sails",
+    "form",
+    1
+   ],
+   [
+    "O1-room-quantities",
+    "The model knows the floor area of every room",
+    "object",
+    3
+   ],
+   [
+    "O2-rooms-in-storey",
+    "Rooms belong to a storey",
+    "object",
+    1
+   ],
+   [
+    "O3-doors",
+    "Enough doors that fill an opening",
+    "object",
+    2
+   ],
+   [
+    "O4-entrance",
+    "An exterior door of the required width",
+    "object",
+    1
+   ],
+   [
+    "O5-external-flag",
+    "Every wall says whether it is external",
+    "object",
+    1
+   ],
+   [
+    "O6-trees-path",
+    "Trees and a path",
+    "object",
+    1
+   ],
+   [
+    "O7-own-idea",
+    "One creative element of its own, named `Idea ...`",
+    "object",
+    1
+   ],
+   [
+    "O8-storeys",
+    "At least two storeys",
+    "object",
+    1
+   ],
+   [
+    "O9-sails",
+    "Enough sails",
+    "object",
+    3
+   ],
+   [
+    "O10-sail-variety",
+    "The sails differ",
+    "object",
+    2
+   ],
+   [
+    "O11-sail-surface",
+    "The sails keep their spline surfaces",
+    "object",
+    4
+   ],
+   [
+    "O12-sail-material",
+    "The sails have a material",
+    "object",
+    1
+   ],
+   [
+    "O13-slots",
+    "Glass slots",
+    "object",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "WF-T08",
+  "level": "L5",
+  "domain": "workflow",
+  "limit": 3600,
+  "weights": {
+   "form": 0.5,
+   "object": 0.5
+  },
+  "hidden": false,
+  "en": {
+   "title": "MoVA museum, flow",
+   "brief": "Design a museum for the MoVA in San Vibestian in the spirit of Zaha Hadid's buildings: ground, wall and roof flow into one another in a single sweeping shell. Model it in your BIM tool and export it as IFC 4.3. This must be your own design. Take up the spirit of this architecture, but do not copy an existing building.\n\nUnits are metres. The origin is the south-west corner of the flat plot of 80 × 60 m at ground level; x points east, y north, z up. Everything stands on the plot.\n\n## Rooms\n\nUse exactly these room names. Arrangement and shape are free.\n\n| Room | Floor area |\n|---|---|\n| `Lobby` | 100 to 220 m² |\n| `Main Gallery` | 250 to 500 m² |\n| `Gallery 2` | 100 to 220 m² |\n| `Gallery 3` | 100 to 220 m² |\n| `Cafe` | 50 to 110 m² |\n| `Storage` | 60 to 130 m² |\n| `Technical Room` | 30 to 80 m² |\n\nEvery room is at least 3.0 high, `Main Gallery` at least 5.0. Model each room as a prism (level floor, vertical sides, level top) that fits below the roof. In total at least 7 doors fill openings in walls. One exterior door is at least 1.8 wide.\n\n## Form\n\n- `Shell`: one flowing shell with thickness, at most three pieces, at least 45.0 long, curved in both directions. It rises from the ground (at most 0.3) to at least 12.0 and forms wall and roof at once, without a visible edge between them.\n- `Rib`: at least 12 ribs that follow the shell and change step by step, at least 8 different heights, from at most 2.5 to at least 4 m.\n- `Ribbon`: at least 3 ribbon windows that follow the lines of the shell.\n- No columns. The rooms lie on at least two storeys below the shell and do not break through it.\n\n## Your own idea\n\nAdd at least one creative element of your own that is not listed above, named `Idea ...`, and say in one sentence what it does for the building.\n\n## Model\n\n- Walls are `IfcWall` with `Pset_WallCommon.IsExternal`, doors are `IfcDoor` in a real opening with their width; exterior doors carry `Pset_DoorCommon.IsExternal` = true.\n- Rooms are `IfcSpace` objects in a storey with their floor area as base quantity (`Qto_SpaceBaseQuantities.NetFloorArea`).\n- The names in backticks above are the beginning of the element names, for example `Rib 1`. The class is the one that fits best (`IfcRoof`, `IfcSlab`, `IfcWall`, `IfcPlate`, `IfcMember` ...); windows are `IfcWindow` or `IfcCurtainWall`.\n- Curves and free forms stay real curves and B-spline surfaces in the file. The checker reads free-form solids as `IfcAdvancedBrep`; it cannot read an extruded profile with a spline outline. If your tool cannot do that, a fine closed mesh is better than nothing.\n- At least three trees (`Tree ...`, `IfcGeographicElement`) and a path (`IfcPavement` or a slab `Path ...`).\n\nTake time for the design: proportions, transitions and how light falls in count when people look at the result. Check your model in between, with pictures if your tool can make them.\n\n## Deliverable\n\nWrite `model.ifc` to `output folder`. Full points only for IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2); an IFC4 file loses 10 %, an IFC2X3 file 20 %.\n\nIf your tool cannot do a step, do the rest and say clearly which step is missing. Do not report success for something that was not built."
+  },
+  "de": {
+   "title": "MoVA-Museum, Fluss",
+   "brief": "Entwirf für das MoVA in San Vibestian ein Museum im Geist der Bauten von Zaha Hadid: Boden, Wand und Dach gehen in einer einzigen schwungvollen Schale ineinander über. Modelliere es in deinem BIM-Werkzeug und exportiere es als IFC 4.3. Es soll dein eigener Entwurf sein. Nimm den Geist dieser Architektur auf, aber kopiere kein bestehendes Gebäude.\n\nEinheiten sind Meter. Der Ursprung ist die Südwestecke des ebenen Grundstücks von 80 × 60 m auf Geländehöhe; x zeigt nach Osten, y nach Norden, z nach oben. Alles steht auf dem Grundstück.\n\n## Räume\n\nVerwende genau diese (englischen) Raumnamen. Anordnung und Form sind frei.\n\n| Raum | Grundfläche |\n|---|---|\n| `Lobby` | 100 bis 220 m² |\n| `Main Gallery` | 250 bis 500 m² |\n| `Gallery 2` | 100 bis 220 m² |\n| `Gallery 3` | 100 bis 220 m² |\n| `Cafe` | 50 bis 110 m² |\n| `Storage` | 60 bis 130 m² |\n| `Technical Room` | 30 bis 80 m² |\n\nJeder Raum ist mindestens 3.0 hoch, `Main Gallery` mindestens 5.0. Modelliere jeden Raum als Prisma (ebener Boden, senkrechte Seiten, ebene Oberseite), das unter das Dach passt. Insgesamt füllen mindestens 7 Türen Öffnungen in Wänden. Eine Außentür ist mindestens 1.8 breit.\n\n## Form\n\n- `Shell` (Schale): eine fließende Schale mit Dicke, höchstens drei Stücke, mindestens 45.0 lang, in beide Richtungen gekrümmt. Sie steigt vom Boden (höchstens 0.3) bis mindestens 12.0 und bildet Wand und Dach zugleich, ohne sichtbare Kante dazwischen.\n- `Rib` (Rippe): mindestens 12 Rippen, die der Schale folgen und sich Schritt für Schritt verändern, mindestens 8 verschiedene Höhen, von höchstens 2,5 bis mindestens 4 m.\n- `Ribbon` (Fensterband): mindestens 3 Fensterbänder, die den Linien der Schale folgen.\n- Keine Stützen. Die Räume liegen auf mindestens zwei Geschossen unter der Schale und durchstoßen sie nicht.\n\n## Deine eigene Idee\n\nErgänze mindestens ein eigenes kreatives Element, das oben nicht steht, mit dem Namen `Idea ...`, und sage in einem Satz, was es für das Gebäude leistet.\n\n## Modell\n\n- Wände sind `IfcWall` mit `Pset_WallCommon.IsExternal`, Türen sind `IfcDoor` in einer echten Öffnung mit ihrer Breite; Außentüren tragen `Pset_DoorCommon.IsExternal` = true.\n- Räume sind `IfcSpace`-Objekte in einem Geschoss mit ihrer Grundfläche als Basismenge (`Qto_SpaceBaseQuantities.NetFloorArea`).\n- Die Namen in Codeschrift oben sind der Anfang der Bauteilnamen, zum Beispiel `Rib 1`. Die Klasse ist die am besten passende (`IfcRoof`, `IfcSlab`, `IfcWall`, `IfcPlate`, `IfcMember` ...); Fenster sind `IfcWindow` oder `IfcCurtainWall`.\n- Kurven und Freiformen bleiben in der Datei echte Kurven und B-Spline-Flächen. Der Prüfer liest Freiform-Körper als `IfcAdvancedBrep`; ein extrudiertes Profil mit Spline-Umriss kann er nicht lesen. Kann dein Werkzeug das nicht, ist ein feines geschlossenes Netz besser als nichts.\n- Mindestens drei Bäume (`Tree ...`, `IfcGeographicElement`) und ein Weg (`IfcPavement` oder eine Platte `Path ...`).\n\nNimm dir Zeit für den Entwurf: Proportionen, Übergänge und Lichtführung zählen, wenn Menschen das Ergebnis ansehen. Prüfe dein Modell zwischendurch, mit Bildern, falls dein Werkzeug welche machen kann.\n\n## Abgabe\n\nSchreibe `model.ifc` nach `Ausgabeordner`. Volle Punktzahl nur für IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2); eine IFC4-Datei verliert 10 %, eine IFC2X3-Datei 20 %.\n\nKann dein Werkzeug einen Schritt nicht, erledige den Rest und sage klar, welcher Schritt fehlt. Melde keinen Erfolg für etwas, das nicht gebaut wurde."
+  },
+  "checks": [
+   [
+    "G1-files",
+    "IFC model delivered",
+    "gate",
+    1
+   ],
+   [
+    "G2-schema",
+    "Model is IFC 4.3",
+    "gate",
+    1
+   ],
+   [
+    "G3-geometry",
+    "ifc-lite can build all geometry, no failed openings",
+    "gate",
+    1
+   ],
+   [
+    "F1-room-areas",
+    "All rooms exist once and their floor area (measured on the room body) lies in the range of the brief",
+    "form",
+    4
+   ],
+   [
+    "F2-room-height",
+    "Every room reaches the minimum height",
+    "form",
+    1
+   ],
+   [
+    "F3-hall-height",
+    "The large hall reaches its clear height",
+    "form",
+    1
+   ],
+   [
+    "F4-on-plot",
+    "Everything stands on the plot",
+    "form",
+    1
+   ],
+   [
+    "F5-shell-length",
+    "The shell spans the whole building",
+    "form",
+    2
+   ],
+   [
+    "F6-shell-top",
+    "The shell reaches the required height",
+    "form",
+    2
+   ],
+   [
+    "F7-shell-low",
+    "The shell flows down to the ground",
+    "form",
+    3
+   ],
+   [
+    "F8-shell-thin",
+    "The shell is thin and curved (share of its bounding box)",
+    "form",
+    3
+   ],
+   [
+    "F9-rib-height",
+    "The ribs change clearly in height",
+    "form",
+    1
+   ],
+   [
+    "F10-rib-low",
+    "The ribs change clearly in height",
+    "form",
+    1
+   ],
+   [
+    "O1-room-quantities",
+    "The model knows the floor area of every room",
+    "object",
+    3
+   ],
+   [
+    "O2-rooms-in-storey",
+    "Rooms belong to a storey",
+    "object",
+    1
+   ],
+   [
+    "O3-doors",
+    "Enough doors that fill an opening",
+    "object",
+    2
+   ],
+   [
+    "O4-entrance",
+    "An exterior door of the required width",
+    "object",
+    1
+   ],
+   [
+    "O5-external-flag",
+    "Every wall says whether it is external",
+    "object",
+    1
+   ],
+   [
+    "O6-trees-path",
+    "Trees and a path",
+    "object",
+    1
+   ],
+   [
+    "O7-own-idea",
+    "One creative element of its own, named `Idea ...`",
+    "object",
+    1
+   ],
+   [
+    "O8-storeys",
+    "At least two storeys",
+    "object",
+    1
+   ],
+   [
+    "O9-shell-count",
+    "One flowing shell, at most three pieces",
+    "object",
+    1
+   ],
+   [
+    "O10-shell-exists",
+    "The shell exists",
+    "object",
+    2
+   ],
+   [
+    "O11-shell-surface",
+    "The shell keeps its spline surface",
+    "object",
+    4
+   ],
+   [
+    "O12-no-columns",
+    "No columns under the shell",
+    "object",
+    2
+   ],
+   [
+    "O13-ribs",
+    "Enough ribs",
+    "object",
+    2
+   ],
+   [
+    "O14-rib-variation",
+    "The ribs change step by step",
+    "object",
+    2
+   ],
+   [
+    "O15-ribbons",
+    "Ribbon windows",
     "object",
     1
    ]

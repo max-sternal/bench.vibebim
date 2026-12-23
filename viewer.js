@@ -5,8 +5,8 @@ export const CLASSES = [
   { id: 'WALL', en: 'Walls', de: 'Wände', c: 0xe2dbcb, d: 0xcfc6b2 },
   { id: 'SLAB', en: 'Slabs', de: 'Decken', c: 0xa5adb8, d: 0x8d96a3 },
   { id: 'ROOF', en: 'Roof', de: 'Dach', c: 0xc06a4c, d: 0xc06a4c },
-  { id: 'STAIR', en: 'Stairs', de: 'Treppen', c: 0xe5b04a, d: 0xe5b04a },
-  { id: 'WINDOW', en: 'Windows', de: 'Fenster', c: 0x5fa8e6, d: 0x5fa8e6 },
+  { id: 'STAIR', en: 'Stairs, ramps', de: 'Treppen, Rampen', c: 0xe5b04a, d: 0xe5b04a },
+  { id: 'WINDOW', en: 'Windows, glass', de: 'Fenster, Glas', c: 0x5fa8e6, d: 0x5fa8e6 },
   { id: 'DOOR', en: 'Doors', de: 'Türen', c: 0x7d573d, d: 0x9a6f50 },
   { id: 'SPACE', en: 'Rooms', de: 'Räume', c: 0x00b894, d: 0x00b894 },
   { id: 'OTHER', en: 'Other', de: 'Sonstige', c: 0x8fae7a, d: 0x8fae7a },
@@ -15,9 +15,10 @@ const colour = Object.fromEntries(CLASSES.map(k => [k.id, k]));
 const HOT = 0xf47230;
 
 export function classOf(el) {
-  if (el.u) return el.u; // class of the element it is a part of
-  if (/^(STAIR|RAILING)/.test(el.c)) return 'STAIR';
-  return colour[el.c] ? el.c : 'OTHER';
+  const c = el.u || el.c; // u is the class of the element it is a part of
+  if (/^(STAIR|RAILING|RAMP)/.test(c)) return 'STAIR';
+  if (/^(CURTAINWALL|PLATE)/.test(c)) return 'WINDOW';
+  return colour[c] ? c : 'OTHER';
 }
 
 const dark = () => {

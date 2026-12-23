@@ -47,5 +47,19 @@
   "version": "2.0.8",
   "mcp": "VibeBIMBench adapter",
   "rule": "a"
+ },
+ {
+  "id": "openarch",
+  "name": "OpenArch BIM",
+  "version": "0.1.0-alpha.1",
+  "mcp": "VibeBIMBench adapter",
+  "rule": "d"
+ },
+ {
+  "id": "arch3d",
+  "name": "Arch3D",
+  "version": "0.2.1",
+  "mcp": "VibeBIMBench adapter",
+  "rule": "d"
  }
 ]

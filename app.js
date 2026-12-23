@@ -9,21 +9,26 @@ const L = (en, de) => lang === 'de' ? de : en;
 const nf = (v, d) => v.toLocaleString(lang === 'de' ? 'de-DE' : 'en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
 const usd = v => v == null ? '–' : nf(v, v < 0.1 ? 3 : 2) + ' USD';
 const mins = s => s == null ? '–' : s < 90 ? nf(s, 0) + ' s' : nf(s / 60, 1) + ' min';
-const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const mean = all => { const a = all.filter(x => x != null); return a.length ? a.reduce((x, y) => x + y, 0) / a.length : null; };
 
 let TOOLS = [], TASKS = [], RUNS = [], GROUPS = [], SUITE = {}, HAS3D = new Set();
 const tool = id => TOOLS.find(t => t.id === id);
-const MODEL_NAMES = { 'claude-sonnet-5-6': 'Claude Sonnet 5.6', 'hy4-flash': 'Hy4 Flash' };
-// A group is one model at one reasoning effort. Groups are never mixed.
-const groupOf = r => r.model + '|' + r.effort;
-const groupName = g => { const [m, e] = g.split('|'); return `${MODEL_NAMES[m] || m}, ${e}`; };
-const MAIN = 'claude-sonnet-5-6|high';
+const MODEL_NAMES = { 'claude-sonnet-5-6': 'Claude Sonnet 5.6', 'claude-opus-5-6': 'Claude Opus 5.6', 'hy4-flash': 'Hy4 Flash', 'mistral-5-flash': 'Mistral 5 Flash' };
+const HARNESS = { pi: 'Pi 1.11.0', 'claude-code': 'Claude Code 2.1' };
+const EFFORT = { off: ['no thinking', 'ohne Denken'] };
+// A group is one model at one reasoning effort in one harness. Groups are never mixed.
+const groupOf = r => [r.model, r.effort, r.harness].join('|');
+const groupName = g => { const [m, e, h] = g.split('|'); return `${MODEL_NAMES[m] || m}, ${EFFORT[e] ? L(...EFFORT[e]) : e} (${HARNESS[h].replace(/ [\d.]+$/, '')})`; };
+const MAIN = 'claude-opus-5-6|low|claude-code';
+const ORDER = [MAIN, 'claude-sonnet-5-6|low|pi', 'claude-sonnet-5-6|low|claude-code', 'claude-sonnet-5-6|medium|pi', 'claude-sonnet-5-6|high|pi', 'claude-opus-5-6|medium|claude-code', 'claude-opus-5-6|xhigh|claude-code', 'mistral-5-flash|low|pi', 'hy4-flash|high|pi', 'hy4-flash|off|pi', 'hy4-flash|low|pi'];
 const CORE4 = ['REL-T01', 'SPC-T01', 'SPC-T02', 'WF-T01'];
 const SHORT = {
   'GEO-T04': ['Boolean cut', 'Boolescher Schnitt'], 'OBJ-T05': ['Type change', 'Typ ändern'], 'OBJ-T09': ['Straight stair', 'Gerade Treppe'],
   'OBJ-T10': ['Curved wall', 'Runde Wand'], 'REL-T01': ['Wall joint', 'Wandanschluss'], 'REL-T03': ['Wall thickness', 'Wanddicke'],
   'SPC-T01': ['Storeys', 'Geschosse'], 'SPC-T02': ['Rooms', 'Räume'], 'SPC-T03': ['Rooms follow', 'Räume folgen'],
   'SPC-T06': ['Grid', 'Raster'], 'WF-T01': ['House', 'Haus'], 'WF-T02': ['Vibiennale pavilion', 'Vibiennale-Pavillon'], 'WF-T03': ['Small house', 'Kleines Haus'],
+  'WF-T04': ['Museum', 'Museum'], 'WF-T05': ['Pavilion, own design', 'Pavillon, eigener Entwurf'], 'WF-T06': ['Museum, spiral', 'Museum, Spirale'],
+  'WF-T07': ['Museum, sails', 'Museum, Segel'], 'WF-T08': ['Museum, flow', 'Museum, Fluss'],
 };
 const short = t => L(...SHORT[t]);
 const DOMAINS = {
@@ -47,7 +52,9 @@ const find = q => RUNS.filter(r => Object.entries(q).every(([k, v]) => r[k] === 
 const task = id => TASKS.find(t => t.id === id);
 const core = (id, m) => RUNS.filter(r => r.tool === id && r.group === m && CORE4.includes(r.task));
 const passes = rs => rs.filter(r => r.status === 'PASS').length;
-const perPass = rs => passes(rs) ? rs.reduce((s, r) => s + r.usd, 0) / passes(rs) : null;
+const perPass = rs => passes(rs) ? rs.reduce((s, r) => s + (r.usd ?? 0), 0) / passes(rs) : null;
+const DESIGN = ['WF-T05', 'WF-T06', 'WF-T07', 'WF-T08']; // free designs: the checks cover only minimum requirements
+const count = (n, en, de) => `${n} ${L(n === 1 ? en[0] : en[1], n === 1 ? de[0] : de[1])}`;
 
 let views = [];
 const track = v => (views.push(v), v);
@@ -60,12 +67,13 @@ function show(cv, id, rig, opt = {}) {
 document.addEventListener('nowebgl', e => e.target.replaceWith(Object.assign(document.createElement('div'), { className: 'ph', textContent: L('3D needs WebGL, which this browser does not offer.', '3D braucht WebGL, das dieser Browser nicht anbietet.') })));
 
 const seg = (name, opts, cur, label) => `<div class="f"><span id="l-${name}">${label}</span><div class="seg" role="group" aria-labelledby="l-${name}" data-seg="${name}">${opts.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === cur}">${t}</button>`).join('')}</div></div>`;
-const modelSeg = (groups = GROUPS) => seg('group', groups.map(g => [g, groupName(g)]), state.group, L('Model that operates the program', 'Modell, das das Programm bedient'));
+const modelSeg = (groups = GROUPS) => `<label for="group">${L('Model that operates the program', 'Modell, das das Programm bedient')}<select id="group" data-pick="group">${groups.map(g => `<option value="${g}" ${g === state.group ? 'selected' : ''}>${esc(groupName(g))}</option>`).join('')}</select></label>`;
 function wireSegs(root, redraw) {
   $$('[data-seg]', root).forEach(s => s.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     state[s.dataset.seg] = b.dataset.v; redraw();
   }));
+  $$('[data-pick]', root).forEach(s => s.addEventListener('change', () => { state[s.dataset.pick] = s.value; redraw(); $('#' + s.id)?.focus(); }));
 }
 
 /* ---------- home ---------- */
@@ -73,7 +81,7 @@ function home(main) {
   if (!RUNS.some(r => r.group === state.group && r.task === 'WF-T01' && r.model3d)) state.group = MAIN;
   const house = m => TOOLS.map(t => [t, find({ tool: t.id, task: 'WF-T01', group: m })]).filter(([, r]) => r[0]?.model3d);
   const full = TOOLS.filter(t => { const r = find({ tool: t.id, task: 'WF-T01', group: MAIN }); return r.length === 3 && passes(r) === 3; });
-  const costs = TOOLS.map(t => [t, core(t.id, MAIN)]).filter(([, r]) => r.length === 12).map(([t, r]) => [t, perPass(r)]).sort((a, b) => a[1] - b[1]);
+  const costs = TOOLS.map(t => [t, core(t.id, MAIN)]).filter(([, r]) => r.length === 12 && passes(r)).map(([t, r]) => [t, perPass(r)]).sort((a, b) => a[1] - b[1]);
   main.innerHTML = `
   <div class="stage"><div class="wrap">
     <div class="head"><div>
@@ -85,13 +93,13 @@ function home(main) {
   <section><div class="wrap">
     <h2>${L('What the pretest shows so far', 'Was der Vortest bisher zeigt')}</h2>
     <div class="facts">
-      <p><strong>${full.map(t => t.name).join(', ')}</strong>${full.length === 1 ? L('is the only program in which Sonnet 5.6 (high) passed the house in all three runs.', 'ist das einzige Programm, in dem Sonnet 5.6 (high) das Haus in allen drei Läufen bestanden hat.') : L('passed the house in all three runs with Sonnet 5.6 (high).', 'haben mit Sonnet 5.6 (high) das Haus in allen drei Läufen bestanden.')}</p>
-      <p><strong class="num">${usd(costs[0][1])}</strong>${L(`per passed run is the lowest cost over the four core tasks (${costs[0][0].name}). The highest is ${usd(costs.at(-1)[1])} (${costs.at(-1)[0].name}).`, `je bestandenem Lauf ist der niedrigste Preis über die vier Kernaufgaben (${costs[0][0].name}). Der höchste ist ${usd(costs.at(-1)[1])} (${costs.at(-1)[0].name}).`)}</p>
+      <p><strong>${full.map(t => t.name).join(', ')}</strong>${full.length === 1 ? L('is the only program in which Opus 5.6 (low) passed the house in all three runs.', 'ist das einzige Programm, in dem Opus 5.6 (low) das Haus in allen drei Läufen bestanden hat.') : L('passed the house in all three runs with Opus 5.6 (low).', 'haben mit Opus 5.6 (low) das Haus in allen drei Läufen bestanden.')}</p>
+      <p><strong class="num">${usd(costs[0][1])}</strong>${L(`per passed run is the lowest cost over the four core tasks with Opus 5.6 (low), at list prices (${costs[0][0].name}). The highest is ${usd(costs.at(-1)[1])} (${costs.at(-1)[0].name}).`, `je bestandenem Lauf ist der niedrigste Preis über die vier Kernaufgaben mit Opus 5.6 (low), nach Listenpreis (${costs[0][0].name}). Der höchste ist ${usd(costs.at(-1)[1])} (${costs.at(-1)[0].name}).`)}</p>
       <p><strong class="num">${RUNS.length}</strong>${L(`runs on ${new Set(RUNS.map(r => r.task)).size} tasks. At most three per cell, so read differences of one run as noise.`, `Läufe zu ${new Set(RUNS.map(r => r.task)).size} Aufgaben. Höchstens drei je Zelle, ein Lauf Unterschied kann also Zufall sein.`)}</p>
     </div>
     <div class="ways">${[
       ['results', L('Compare programs', 'Programme vergleichen'), L('Every run by program and task, with score, cost and time.', 'Jeder Lauf nach Programm und Aufgabe, mit Punkten, Kosten und Zeit.')],
-      ['run-blender-bonsai-WF-T01-claude-sonnet-5-6-high-1', L('Follow one run', 'Einen Lauf nachvollziehen'), L('The model in 3D, each check on it, and what the agent did step by step.', 'Das Modell in 3D, jede Prüfung daran und die Schritte des Agenten.')],
+      ['run-blender-bonsai-WF-T01-claude-opus-5-6-low-1', L('Follow one run', 'Einen Lauf nachvollziehen'), L('The model in 3D, each check on it, and what the agent did step by step.', 'Das Modell in 3D, jede Prüfung daran und die Schritte des Agenten.')],
       ['tasks', L('Read the tasks', 'Aufgaben lesen'), L('The full brief, the reference model and what is measured.', 'Der volle Auftrag, das Referenzmodell und was gemessen wird.')],
       ['method', L('Check the method', 'Methode prüfen'), L('Harness, scoring, how programs are selected, known limits.', 'Harness, Bewertung, Auswahl der Programme, bekannte Grenzen.')],
     ].map(([h, a, b]) => `<a href="#${h}"><strong>${a}</strong><span class="small">${b}</span></a>`).join('')}</div>
@@ -128,7 +136,7 @@ function results(main) {
     <div class="scroll"><table class="matrix"><thead><tr><th>${L('Program', 'Programm')}</th>${cols.map(c => `<th><a href="#task-${c}" class="id">${c}</a><small>${short(c)}</small></th>`).join('')}</tr></thead><tbody>
     ${rows.map(t => `<tr><th><a href="#tool-${t.id}">${esc(t.name)}</a><small>${esc(t.version)}</small></th>${cols.map(c => { const rs = find({ tool: t.id, task: c, group: state.group }); return rs.length ? `<td>${pips(rs)}<small class="num">${val(rs)}</small></td>` : `<td class="none small">${L('not run', 'kein Lauf')}</td>`; }).join('')}</tr>`).join('')}
     </tbody></table></div>
-    <p class="small muted" style="margin-top:10px">${L('Harness Pi 1.11.0, verifier 0.6. The first four tasks are the core set. Reasoning efforts such as high and medium are separate groups. Autodesk Revit was tested too; its results follow after the licence terms are checked.', 'Harness Pi 1.11.0, Prüfer 0.6. Die ersten vier Aufgaben sind der Kernsatz. Denkstufen wie high und medium sind getrennte Gruppen. Autodesk Revit wurde auch getestet; die Ergebnisse folgen nach der Prüfung der Lizenzbedingungen.')}</p>
+    <p class="small muted" style="margin-top:10px">${L(`Harness ${HARNESS[state.group.split('|')[2]]}. Runs of 21 and 22 December are scored with verifier 0.7, runs of 23 December with 0.11. The first four tasks are the core set. Each model, reasoning effort and harness is a separate group.`, `Harness ${HARNESS[state.group.split('|')[2]]}. Läufe vom 21. und 22. Dezember sind mit Prüfer 0.7 bewertet, Läufe vom 23. Dezember mit 0.11. Die ersten vier Aufgaben sind der Kernsatz. Jedes Modell, jede Denkstufe und jeder Harness ist eine eigene Gruppe.`)} ${state.group.endsWith('claude-code') ? L('These runs used a Claude subscription, so their cost is the list price, not money spent.', 'Diese Läufe liefen über ein Claude-Abo. Ihre Kosten sind deshalb Listenpreise und kein ausgegebenes Geld.') + ' ' : ''}${L('Autodesk Revit was tested too; its results follow after the licence terms are checked.', 'Autodesk Revit wurde auch getestet; die Ergebnisse folgen nach der Prüfung der Lizenzbedingungen.')}</p>
   </div></section>
   <section style="padding-top:0"><div class="wrap">
     <h2>${L('Passed runs against cost', 'Bestandene Läufe und Kosten')}</h2>
@@ -163,8 +171,8 @@ function scatter() {
 /* ---------- program page ---------- */
 function toolPage(main, id) {
   const t = tool(id); if (!t) return home(main);
-  const all = RUNS.filter(r => r.tool === id), meshes = all.filter(r => r.model3d && r.group === MAIN);
-  const rule = { a: L('Open source with its own MCP server', 'Open Source mit eigenem MCP-Server'), b: L('Open source, MCP server from the community', 'Open Source, MCP-Server aus der Community'), c: L('Closed source, reachable over MCP', 'Closed Source, über MCP erreichbar') }[t.rule] || L('Baseline: IFC library without an authoring program', 'Vergleichswert: IFC-Bibliothek ohne Autorenprogramm');
+  const all = RUNS.filter(r => r.tool === id), meshes = all.filter(r => r.model3d && r.group === MAIN && r.run === 1);
+  const rule = { a: L('Open source with its own MCP server', 'Open Source mit eigenem MCP-Server'), b: L('Open source, MCP server from the community', 'Open Source, MCP-Server aus der Community'), c: L('Closed source, reachable over MCP', 'Closed Source, über MCP erreichbar'), d: L('Open source without an MCP server, we built an adapter', 'Open Source ohne MCP-Server, wir haben einen Adapter gebaut') }[t.rule] || L('Baseline: IFC library without an authoring program', 'Vergleichswert: IFC-Bibliothek ohne Autorenprogramm');
   main.innerHTML = `<section><div class="wrap">
     <p class="crumb"><a href="#results">${L('Results', 'Ergebnisse')}</a></p>
     <h1>${esc(t.name)}</h1>
@@ -188,7 +196,7 @@ function tasks(main) {
   const built = new Set(TASKS.map(t => t.id));
   main.innerHTML = `<section><div class="wrap">
     <h1>${L('Tasks', 'Aufgaben')}</h1>
-    <p class="sub" style="margin-top:8px">${L(`${TASKS.length} tasks can be run today. Each has a written brief, a reference model that passes every check, and a verifier that measures the delivered IFC file.`, `${TASKS.length} Aufgaben sind heute lauffähig. Jede hat einen schriftlichen Auftrag, ein Referenzmodell, das alle Prüfungen besteht, und einen Prüfer, der die abgegebene IFC-Datei misst.`)}</p>
+    <p class="sub" style="margin-top:8px">${L(`${TASKS.length} tasks can be run today. Each has a written brief, a reference model that passes every check, and a verifier that measures the delivered IFC file. Four of them ask for an own design; there the checks cover only minimum requirements.`, `${TASKS.length} Aufgaben sind heute lauffähig. Jede hat einen schriftlichen Auftrag, ein Referenzmodell, das alle Prüfungen besteht, und einen Prüfer, der die abgegebene IFC-Datei misst. Vier davon verlangen einen eigenen Entwurf; dort decken die Prüfungen nur Mindestanforderungen ab.`)}</p>
     <div class="cards" id="cards"></div>
   </div></section>
   <section style="padding-top:0"><div class="wrap">
@@ -197,12 +205,11 @@ function tasks(main) {
     <div class="dom">${Object.entries(SUITE).map(([d, ids]) => `<span>${L(...DOMAINS[d])}</span><span class="b">${ids.map(i => `<i class="${built.has(i) ? 'on' : ''}" data-tip="${i}${built.has(i) ? ', ' + L('built', 'gebaut') : ', ' + L('specified', 'beschrieben')}"></i>`).join('')}</span><span class="num muted">${ids.filter(i => built.has(i)).length} ${L('of', 'von')} ${ids.length}</span>`).join('')}</div>
     <div class="ways">${[
       [L('Hidden change step', 'Verdeckter Änderungsschritt'), L('After the model is delivered, a second brief asks for a change. Proposed for the next version of the house.', 'Nach der Abgabe verlangt ein zweiter Auftrag eine Änderung. Vorschlag für die nächste Fassung des Hauses.')],
-      [L('MoVA, Museum of Vibe Arts', 'MoVA, Museum of Vibe Arts'), L('A second signature task with arches, free-form surfaces and clean openings. Requirements still open.', 'Zweite Signaturaufgabe mit Bögen, Freiformflächen und sauberen Öffnungen. Anforderungen noch offen.')],
       [L('2D plans to a 3D model', 'Aus 2D-Plänen ein 3D-Modell'), L('The brief is a PDF drawing instead of text. On the roadmap.', 'Der Auftrag ist eine PDF-Zeichnung statt Text. Auf der Roadmap.')],
       [L('Hidden subset', 'Verdeckter Teilsatz'), L('A few variants per stage stay private. Only score and status are shown, never the file.', 'Einige Varianten je Etappe bleiben unter Verschluss. Gezeigt werden nur Punkte und Status, nie die Datei.')],
     ].map(([a, b]) => `<div class="panel"><h3>${a}</h3><p class="small" style="margin-top:4px">${b}</p></div>`).join('')}</div>
   </div></section>`;
-  const order = ['WF-T02', 'WF-T01', 'WF-T03'];
+  const order = ['WF-T01', 'WF-T02', 'WF-T04', 'WF-T05', 'WF-T06', 'WF-T07', 'WF-T08', 'WF-T03'];
   cards($('#cards'), [...TASKS].sort((a, b) => (order.indexOf(b.id) >= 0) - (order.indexOf(a.id) >= 0) || order.indexOf(a.id) - order.indexOf(b.id) || a.id.localeCompare(b.id)).map(t => {
     const n = RUNS.filter(r => r.task === t.id).length;
     return { id: hasRef(t.id) ? 'reference-' + t.id : null, ph: L('Grid lines only, no solid geometry', 'Nur Rasterlinien, keine Körper'), href: '#task-' + t.id, t: L(t.en.title, t.de.title), s: `${t.id}, ${L('level', 'Stufe')} ${t.level.slice(1)}, ${t.checks.filter(c => c[2] !== 'info').length} ${L('checks', 'Prüfungen')}, ${n ? n + ' ' + L('runs', 'Läufe') : L('no runs yet', 'noch keine Läufe')}` };
@@ -216,11 +223,12 @@ function taskPage(main, id) {
   main.innerHTML = `<section><div class="wrap">
     <p class="crumb"><a href="#tasks">${L('Tasks', 'Aufgaben')}</a> / <span class="id">${id}</span></p>
     <h1>${esc(L(t.en.title, t.de.title))}</h1>
-    <dl class="meta">${[[L('Domain', 'Bereich'), DOMAINS[t.domain] ? L(...DOMAINS[t.domain]) : L('Workflow', 'Workflow')], [L('Level', 'Stufe'), t.level.slice(1) + ' / 4'], [L('Time limit', 'Zeitlimit'), mins(t.limit)], [L('Form counts', 'Form zählt'), nf(t.weights.form * 100, 0) + ' %'], [L('Objects count', 'Objekte zählen'), nf(t.weights.object * 100, 0) + ' %']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+    <dl class="meta">${[[L('Domain', 'Bereich'), DOMAINS[t.domain] ? L(...DOMAINS[t.domain]) : L('Workflow', 'Workflow')], [L('Level', 'Stufe'), t.level.slice(1) + ' / 5'], [L('Time limit', 'Zeitlimit'), mins(t.limit)], [L('Form counts', 'Form zählt'), nf(t.weights.form * 100, 0) + ' %'], [L('Objects count', 'Objekte zählen'), nf(t.weights.object * 100, 0) + ' %']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
     <div class="two" style="margin-top:18px">
-      <div><h2>${L('Reference model', 'Referenzmodell')}</h2><div class="view" style="margin-top:8px">${hasRef(id) ? '<div class="views"><canvas id="ref" tabindex="0" role="img" aria-label="Reference"></canvas></div>' : `<div class="ph">${L('Grid lines only, no solid geometry', 'Nur Rasterlinien, keine Körper')}</div>`}</div><p class="small muted" style="margin-top:6px">${L('Passes every check with score 1.00. Agents never see it.', 'Besteht alle Prüfungen mit 1,00 Punkten. Agenten sehen es nie.')}</p></div>
+      <div><h2>${L('Reference model', 'Referenzmodell')}</h2><div class="view" style="margin-top:8px">${hasRef(id) ? '<div class="views"><canvas id="ref" tabindex="0" role="img" aria-label="Reference"></canvas></div>' : `<div class="ph">${L('Grid lines only, no solid geometry', 'Nur Rasterlinien, keine Körper')}</div>`}</div><p class="small muted" style="margin-top:6px">${L('Passes every check with score 1.00. Agents never see it.', 'Besteht alle Prüfungen mit 1,00 Punkten. Agenten sehen es nie.')}${DESIGN.includes(id) ? ' ' + L('It is one valid design of many, not the model answer.', 'Es ist ein gültiger Entwurf von vielen, keine Musterlösung.') : ''}</p></div>
       <div><h2>${L('Brief given to the agent', 'Auftrag an den Agenten')}</h2><div class="panel brief" style="margin-top:8px" tabindex="0">${esc(L(t.en.brief, t.de.brief)).replace(/^\|[-| :]+\|\n/gm, '').replace(/^\| (.*) \|$/gm, (_, r) => '– ' + r.replace(/ \| /g, ': ')).replace(/^#+ (.*)$/gm, '<strong>$1</strong>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>')}</div></div>
     </div>
+    ${DESIGN.includes(id) ? '' : `<p class="small muted" style="margin-top:10px">${L('Changed on 23 December 2026: the sentence on the IFC version. All runs shown here had the older wording, which said that an IFC4 or IFC2X3 file scores 0.', 'Geändert am 23. Dezember 2026: der Satz zur IFC-Version. Alle hier gezeigten Läufe hatten noch die ältere Fassung, nach der eine IFC4- oder IFC2X3-Datei 0 Punkte bekommt.')}</p>`}
     <h2 style="margin-top:28px">${L('Results on this task', 'Ergebnisse zu dieser Aufgabe')}</h2>
     ${rs.length ? legend() + `<div class="scroll"><table><thead><tr><th>${L('Program', 'Programm')}</th>${GROUPS.filter(m => rs.some(r => r.group === m)).map(m => `<th>${groupName(m)}</th>`).join('')}</tr></thead><tbody>${TOOLS.filter(x => rs.some(r => r.tool === x.id)).map(x => `<tr><td><a href="#tool-${x.id}">${esc(x.name)}</a></td>${GROUPS.filter(m => rs.some(r => r.group === m)).map(m => `<td>${pips(find({ tool: x.id, task: id, group: m })) || '–'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : `<p class="panel">${L('No runs yet.', 'Noch keine Läufe.')}</p>`}
     <h2 style="margin-top:28px">${L('What the verifier measures', 'Was der Prüfer misst')}</h2>
@@ -284,16 +292,16 @@ async function runPage(main, id) {
       <div class="view"><div class="views" id="views"></div></div>
       <div class="tools" id="vt"></div>
       <p class="small muted" id="pick" aria-live="polite"></p>
-      ${detail.ifc ? `<p class="small"><a href="data/ifc/${r.id}.ifc" download>${L('Download the IFC file', 'IFC-Datei herunterladen')}</a> (${nf(detail.ifc.bytes / 1024, 0)} KB)</p>` : ''}
+      ${detail.ifc?.offered === false ? `<p class="small muted">${L(`The IFC file has ${nf(detail.ifc.bytes / 1e6, 0)} MB and is not offered here.`, `Die IFC-Datei hat ${nf(detail.ifc.bytes / 1e6, 0)} MB und wird hier nicht angeboten.`)}</p>` : detail.ifc ? `<p class="small"><a href="data/ifc/${r.id}.ifc" download>${L('Download the IFC file', 'IFC-Datei herunterladen')}</a> (${nf(detail.ifc.bytes / 1024, 0)} KB)</p>` : ''}
     </div>
     <div class="panel"><p class="small muted">${L('Select a check to see the elements it is about.', 'Wähle eine Prüfung, um die betroffenen Bauteile zu sehen.')}</p>
       <ul class="checks">${groups.map(([g, cs]) => `<li><h3>${group(g)} <span class="muted small num">${g === 'gate' ? '' : nf(g === 'form' ? r.form ?? 0 : r.object ?? 0, 2)}</span></h3></li>${cs.map(row).join('')}`).join('')}</ul></div>
     </div>
-    <dl class="meta">${[[L('Model', 'Modell'), groupName(r.group)], ['Harness', 'Pi 1.11.0'], [L('Program version', 'Programmversion'), tl.version], [L('Cost', 'Kosten'), usd(r.usd)], [L('Time', 'Zeit'), mins(r.sec)], [L('Turns / tool calls', 'Runden / Aufrufe'), `${r.turns} / ${r.calls}`], [L('Tokens in / out', 'Tokens ein / aus'), `${nf(r.tok_in, 0)} / ${nf(r.tok_out, 0)}`], [L('Mode', 'Modus'), r.mode === 'code' ? L('writes code', 'schreibt Code') : L('named tools', 'benannte Werkzeuge')], [L('Verifier', 'Prüfer'), '0.6']].map(([a, b]) => `<div><dt>${a}</dt><dd class="num">${esc(b)}</dd></div>`).join('')}</dl>
+    <dl class="meta">${[[L('Model', 'Modell'), groupName(r.group)], ['Harness', HARNESS[r.harness]], [L('Program version', 'Programmversion'), tl.version], [r.harness === 'pi' ? L('Cost', 'Kosten') : L('Cost at list price', 'Kosten nach Listenpreis'), usd(r.usd)], [L('Time', 'Zeit'), mins(r.sec)], [L('Turns / tool calls', 'Runden / Aufrufe'), `${r.turns} / ${r.calls}`], [L('Tokens in / out', 'Tokens ein / aus'), `${nf(r.tok_in, 0)} / ${nf(r.tok_out, 0)}`], [L('Mode', 'Modus'), r.mode === 'code' ? L('writes code', 'schreibt Code') : L('named tools', 'benannte Werkzeuge')], [L('Verifier', 'Prüfer'), r.verifier]].map(([a, b]) => `<div><dt>${a}</dt><dd class="num">${esc(b)}</dd></div>`).join('')}</dl>
   </div></section>
   <section><div class="wrap"><h2>${L('What the agent did', 'Was der Agent getan hat')}</h2>
-    ${steps ? `<p class="sub">${L('Cost so far over time. Each dot is one turn; select it to read its calls.', 'Bisherige Kosten über die Zeit. Jeder Punkt ist eine Runde; wähle ihn, um die Aufrufe zu lesen.')}</p>
-    <div class="panel" style="margin-top:12px"><svg id="trace" role="img" aria-label="${L('Cost so far over time', 'Bisherige Kosten über die Zeit')}"></svg><div class="bar" style="margin:12px 0 0;align-items:center"><button class="btn" type="button" id="prev">${L('Previous', 'Zurück')}</button><button class="btn" type="button" id="next">${L('Next', 'Weiter')}</button><p id="turn" aria-live="polite" style="flex:1 1 260px"></p></div></div>` : `<p class="panel" style="margin-top:10px">${L('No step list for this run.', 'Für diesen Lauf gibt es keine Schrittliste.')}</p>`}
+    ${steps ? `<p class="sub">${steps[0][0] == null ? L('Tool calls so far over time. Each dot is one turn; select it to read its calls. Claude Code reports the cost only for the whole run.', 'Bisherige Aufrufe über die Zeit. Jeder Punkt ist eine Runde; wähle ihn, um die Aufrufe zu lesen. Claude Code meldet die Kosten nur für den ganzen Lauf.') : L('Cost so far over time. Each dot is one turn; select it to read its calls.', 'Bisherige Kosten über die Zeit. Jeder Punkt ist eine Runde; wähle ihn, um die Aufrufe zu lesen.')}</p>
+    <div class="panel" style="margin-top:12px"><svg id="trace" role="img" aria-label="${steps[0][0] == null ? L('Tool calls so far over time', 'Bisherige Aufrufe über die Zeit') : L('Cost so far over time', 'Bisherige Kosten über die Zeit')}"></svg><div class="bar" style="margin:12px 0 0;align-items:center"><button class="btn" type="button" id="prev">${L('Previous', 'Zurück')}</button><button class="btn" type="button" id="next">${L('Next', 'Weiter')}</button><p id="turn" aria-live="polite" style="flex:1 1 260px"></p></div></div>` : `<p class="panel" style="margin-top:10px">${L('No step list for this run.', 'Für diesen Lauf gibt es keine Schrittliste.')}</p>`}
   </div></section>`;
   const go = e => { location.hash = 'run-' + (e.target.dataset.go || e.target.value); };
   $('#other').addEventListener('change', go); $('#what').addEventListener('change', go);
@@ -341,20 +349,21 @@ function viewer(r, ref, t) {
 }
 
 function trace(steps) {
-  const svg = $('#trace'); let cur = 0;
+  const svg = $('#trace'); let cur = 0, sum = 0;
+  const priced = steps[0][0] != null, level = steps.map(([c, , calls]) => priced ? c : (sum += calls.reduce((n, k) => n + k[1], 0)));
   const label = i => { const [c, s, calls] = steps[i]; const bad = calls.reduce((n, k) => n + k[2], 0);
-    return `<strong>${L('Turn', 'Runde')} ${i + 1} ${L('of', 'von')} ${steps.length}</strong>, ${mins(s)}, ${usd(c)}<br>${calls.length ? calls.map(([n, k]) => `${L(...KINDS[kind(n)])}: <code>${esc(n)}</code>${k > 1 ? ` × ${k}` : ''}`).join(', ') : L('No call, final answer', 'Kein Aufruf, Schlussantwort')}${bad ? `. ${bad} ${L(bad > 1 ? 'calls returned an error' : 'call returned an error', bad > 1 ? 'Aufrufe meldeten einen Fehler' : 'Aufruf meldete einen Fehler')}` : ''}`; };
+    return `<strong>${L('Turn', 'Runde')} ${i + 1} ${L('of', 'von')} ${steps.length}</strong>, ${mins(s)}, ${priced ? usd(c) : `${level[i]} ${L('calls so far', 'Aufrufe bisher')}`}<br>${calls.length ? calls.map(([n, k]) => `${L(...KINDS[kind(n)])}: <code>${esc(n)}</code>${k > 1 ? ` × ${k}` : ''}`).join(', ') : L('No call, final answer', 'Kein Aufruf, Schlussantwort')}${bad ? `. ${bad} ${L(bad > 1 ? 'calls returned an error' : 'call returned an error', bad > 1 ? 'Aufrufe meldeten einen Fehler' : 'Aufruf meldete einen Fehler')}` : ''}`; };
   const draw = () => {
     const W = svg.clientWidth, H = 230; if (!W) return;
-    const l = 46, b = 28, end = steps.at(-1), step = end[0] > 1.2 ? 0.5 : 0.25, top = Math.ceil(end[0] / step) * step, x = s => l + s / end[1] * (W - l - 12), y = c => H - b - c / top * (H - b - 12);
-    let d = `M${x(0)} ${y(0)}`; steps.forEach(([c, s]) => { d += `H${x(s)}V${y(c)}`; });
+    const l = 46, b = 28, end = steps.at(-1), last = level.at(-1), step = priced ? (last > 1.2 ? 0.5 : 0.25) : [1, 2, 5, 10, 20, 50, 100, 200, 500].find(x => last / x <= 6) || 1000, top = Math.ceil(last / step) * step || step, minute = [1, 2, 5, 10].find(m => end[1] / 60 / m <= W / 60) || 20, x = s => l + s / (end[1] || 1) * (W - l - 12), y = c => H - b - c / top * (H - b - 12);
+    let d = `M${x(0)} ${y(0)}`; steps.forEach(([, s], i) => { d += `H${x(s)}V${y(level[i])}`; });
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px';
     const ticks = []; for (let v = 0; v <= top + 1e-9; v += step) ticks.push(v);
-    svg.innerHTML = ticks.map(v => `<line class="grid" x1="${l}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${l - 8}" y="${y(v) + 4}" text-anchor="end">${nf(v, 2)}</text>`).join('') +
-      Array.from({ length: Math.floor(end[1] / 60) + 1 }, (_, m) => `<text x="${x(m * 60)}" y="${H - 6}" text-anchor="middle">${m}${m ? ' min' : ''}</text>`).join('') +
+    svg.innerHTML = ticks.map(v => `<line class="grid" x1="${l}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${l - 8}" y="${y(v) + 4}" text-anchor="end">${nf(v, priced ? 2 : 0)}</text>`).join('') +
+      Array.from({ length: Math.floor(end[1] / 60 / minute) + 1 }, (_, k) => k * minute).map(m => `<text x="${x(m * 60)}" y="${H - 6}" text-anchor="middle">${m}${m ? ' min' : ''}</text>`).join('') +
       `<path d="${d}" fill="none" stroke="var(--s1)" stroke-width="2"/>` +
-      steps.map(([c, s, calls], i) => { const bad = calls.some(k => k[2]); return `<g data-i="${i}" data-tip="${esc(`${L('Turn', 'Runde')} ${i + 1}: ${calls.map(k => k[0]).join(', ') || L('final answer', 'Schlussantwort')}${bad ? ' (' + L('error', 'Fehler') + ')' : ''}`)}" style="cursor:pointer"><circle cx="${x(s)}" cy="${y(c)}" r="11" fill="transparent"/>${bad ? `<rect x="${x(s) - 5}" y="${y(c) - 5}" width="10" height="10" transform="rotate(45 ${x(s)} ${y(c)})" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/>` : `<circle cx="${x(s)}" cy="${y(c)}" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/>`}${i === cur ? `<circle cx="${x(s)}" cy="${y(c)}" r="10" fill="none" stroke="var(--ink)" stroke-width="2"/>` : ''}</g>`; }).join('') +
-      `<text x="${l + 6}" y="14">USD</text><g transform="translate(${l + 48} 10)"><rect x="-4" y="-4" width="8" height="8" transform="rotate(45)" fill="var(--s2)"/><text x="11" y="4">${L('turn with an error', 'Runde mit Fehler')}</text></g>`;
+      steps.map(([, s, calls], i) => { const c = level[i], bad = calls.some(k => k[2]); return `<g data-i="${i}" data-tip="${esc(`${L('Turn', 'Runde')} ${i + 1}: ${calls.map(k => k[0]).join(', ') || L('final answer', 'Schlussantwort')}${bad ? ' (' + L('error', 'Fehler') + ')' : ''}`)}" style="cursor:pointer"><circle cx="${x(s)}" cy="${y(c)}" r="11" fill="transparent"/>${bad ? `<rect x="${x(s) - 5}" y="${y(c) - 5}" width="10" height="10" transform="rotate(45 ${x(s)} ${y(c)})" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/>` : `<circle cx="${x(s)}" cy="${y(c)}" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/>`}${i === cur ? `<circle cx="${x(s)}" cy="${y(c)}" r="10" fill="none" stroke="var(--ink)" stroke-width="2"/>` : ''}</g>`; }).join('') +
+      `<text x="${l + 6}" y="14">${priced ? 'USD' : L('calls', 'Aufrufe')}</text><g transform="translate(${l + 62} 10)"><rect x="-4" y="-4" width="8" height="8" transform="rotate(45)" fill="var(--s2)"/><text x="11" y="4">${L('turn with an error', 'Runde mit Fehler')}</text></g>`;
   };
   const set = i => { cur = Math.max(0, Math.min(steps.length - 1, i)); $('#turn').innerHTML = label(cur); draw(); };
   svg.addEventListener('click', e => { const g = e.target.closest('[data-i]'); if (g) set(+g.dataset.i); });
@@ -387,11 +396,11 @@ function gallery(main) {
 function method(main) {
   const flow = [
     [L('Brief', 'Auftrag'), L('Text with sizes, names, data', 'Text mit Maßen, Namen, Daten'), L('The agent gets one written brief in English and an empty folder. It never sees the checks or the reference model.', 'Der Agent bekommt einen schriftlichen Auftrag auf Englisch und einen leeren Ordner. Prüfungen und Referenzmodell sieht er nie.')],
-    ['Harness', 'Pi 1.11.0', L('The harness starts the model, hands over the tools and counts tokens, cost and time. It stops a run at the time or cost limit. Within one round nothing here changes.', 'Der Harness startet das Modell, übergibt die Werkzeuge und zählt Tokens, Kosten und Zeit. Am Zeit- oder Kostenlimit beendet er den Lauf. Innerhalb einer Runde ändert sich hier nichts.')],
+    ['Harness', L('Pi or Claude Code', 'Pi oder Claude Code'), L('The harness starts the model, hands over the tools and counts tokens, cost and time. It stops a run at the time or cost limit. Within one round nothing here changes. Sonnet, Hy4 and Mistral ran in Pi, Opus and the Sonnet designs in Claude Code.', 'Der Harness startet das Modell, übergibt die Werkzeuge und zählt Tokens, Kosten und Zeit. Am Zeit- oder Kostenlimit beendet er den Lauf. Innerhalb einer Runde ändert sich hier nichts. Sonnet, Hy4 und Mistral liefen in Pi, Opus und die Sonnet-Entwürfe in Claude Code.')],
     [L('MCP server', 'MCP-Server'), L('The only way in', 'Der einzige Zugang'), L('The agent reaches the program only through its MCP server. File and shell tools of the harness are off. Servers that accept free code are marked as code mode and form their own group.', 'Der Agent erreicht das Programm nur über dessen MCP-Server. Datei- und Shell-Werkzeuge des Harness sind aus. Server, die freien Code annehmen, sind als Code-Modus markiert und bilden eine eigene Gruppe.')],
     [L('BIM program', 'BIM-Programm'), L('What we vary', 'Was wir variieren'), L('One pinned version per round, starting from a fresh project. This is the row in the result table.', 'Eine feste Version je Runde, jeweils mit frischem Projekt. Das ist die Zeile in der Ergebnistabelle.')],
-    ['model.ifc', L('The delivery', 'Die Abgabe'), L('Only the exported IFC 4.3 file counts, plus plans where the brief asks for them. What the agent claims in its answer does not count.', 'Nur die exportierte IFC-4.3-Datei zählt, dazu Pläne, wo der Auftrag sie verlangt. Was der Agent in seiner Antwort behauptet, zählt nicht.')],
-    [L('Verifier', 'Prüfer'), L('Measures, no AI judge', 'Misst, kein KI-Richter'), L('A script rebuilds the geometry and measures volumes, sizes, counts, relations and property sets. All 13 reference models score 1.00 with version 0.6.', 'Ein Skript baut die Geometrie nach und misst Volumen, Maße, Anzahlen, Beziehungen und Property Sets. Alle 13 Referenzmodelle erreichen mit Version 0.6 die volle Punktzahl.')],
+    ['model.ifc', L('The delivery', 'Die Abgabe'), L('Only the exported IFC file counts, plus plans where the brief asks for them. IFC 4.3 gets full points, IFC4 loses 10 %, IFC2X3 20 %. What the agent claims in its answer does not count, and a file changed without the program scores 0.', 'Nur die exportierte IFC-Datei zählt, dazu Pläne, wo der Auftrag sie verlangt. IFC 4.3 bekommt volle Punkte, IFC4 verliert 10 %, IFC2X3 20 %. Was der Agent in seiner Antwort behauptet, zählt nicht, und eine am Programm vorbei geänderte Datei bekommt 0 Punkte.')],
+    [L('Verifier', 'Prüfer'), L('Measures, no AI judge', 'Misst, kein KI-Richter'), L('A script rebuilds the geometry and measures volumes, sizes, counts, relations and property sets. All 18 reference models score 1.00 with the newest version, 0.12.', 'Ein Skript baut die Geometrie nach und misst Volumen, Maße, Anzahlen, Beziehungen und Property Sets. Alle 18 Referenzmodelle erreichen mit der neuesten Version 0.12 die volle Punktzahl.')],
   ];
   main.innerHTML = `<section><div class="wrap">
     <h1>${L('How a run becomes a number', 'Wie aus einem Lauf eine Zahl wird')}</h1>
@@ -400,8 +409,9 @@ function method(main) {
   </div></section>
   <section style="padding-top:0"><div class="wrap two">
     <div class="panel calc"><h2>${L('Try the scoring', 'Bewertung ausprobieren')}</h2>
-      <p class="small muted" style="margin-top:6px">${L('House task: form counts 40 %, objects count 60 %. If a gate check fails, the score is 0.', 'Hausaufgabe: Form zählt 40 %, Objekte zählen 60 %. Fällt eine Tor-Prüfung durch, sind es 0 Punkte.')}</p>
-      <label class="tick" for="c-gate"><input type="checkbox" id="c-gate" checked> ${L('Gate passed: file delivered, IFC 4.3, geometry builds', 'Tor bestanden: Datei da, IFC 4.3, Geometrie baubar')}</label>
+      <p class="small muted" style="margin-top:6px">${L('House task: form counts 40 %, objects count 60 %. A run passes only with full points, IFC 4.3 and geometry that can be built.', 'Hausaufgabe: Form zählt 40 %, Objekte zählen 60 %. Bestanden ist ein Lauf nur mit voller Punktzahl, IFC 4.3 und baubarer Geometrie.')}</p>
+      <label for="c-ifc">${L('Delivered file', 'Abgegebene Datei')}<select id="c-ifc"><option value="1">IFC 4.3</option><option value="0.9">IFC4</option><option value="0.8">IFC2X3</option><option value="0">${L('no readable model', 'kein lesbares Modell')}</option></select></label>
+      <label class="tick" for="c-gate"><input type="checkbox" id="c-gate" checked> ${L('All geometry can be built', 'Die ganze Geometrie ist baubar')}</label>
       <label for="c-form">${L('Form: shapes and sizes', 'Form: Körper und Maße')}<input type="range" id="c-form" min="0" max="1" step="0.01" value="0.9"></label>
       <label for="c-obj">${L('Objects: classes, relations, data', 'Objekte: Klassen, Beziehungen, Daten')}<input type="range" id="c-obj" min="0" max="1" step="0.01" value="0.8"></label>
       <p><output id="c-out" for="c-gate c-form c-obj"></output> <span id="c-why" class="muted"></span></p></div>
@@ -425,18 +435,24 @@ function method(main) {
     <div><h2>${L('Known limits', 'Bekannte Grenzen')}</h2><ul class="plain">${[
       L('One to three runs per cell. That is a diagnosis, not a ranking.', 'Ein bis drei Läufe je Zelle. Das ist eine Diagnose, keine Rangliste.'),
       L('The program and its MCP server are measured together. A weak server can hide a strong program.', 'Programm und MCP-Server werden zusammen gemessen. Ein schwacher Server kann ein starkes Programm verdecken.'),
-      L('Files in IFC 4 score 0 today, because the gate asks for IFC 4.3.', 'IFC-4-Dateien bekommen heute 0 Punkte, weil das Tor IFC 4.3 verlangt.'),
+      L('Programs that only write IFC4 lose 10 % on every run and cannot pass. That measures the format, not the building.', 'Programme, die nur IFC4 schreiben, verlieren in jedem Lauf 10 % und können nicht bestehen. Das misst das Format, nicht das Gebäude.'),
+      L('The runs were done in two harnesses. Opus ran in Claude Code, most others in Pi, so a gap between them is not the model alone.', 'Die Läufe fanden in zwei Harnesses statt. Opus lief in Claude Code, die meisten anderen in Pi. Ein Abstand liegt also nicht nur am Modell.'),
+      L('For the free designs the checks cover only minimum requirements.', 'Bei den freien Entwürfen decken die Prüfungen nur Mindestanforderungen ab.'),
       L('Architectural quality is not judged.', 'Architektonische Qualität wird nicht bewertet.'),
     ].map(x => `<li>${x}</li>`).join('')}</ul></div>
     <div><h2>${L('Corrections', 'Korrekturen')}</h2><ul class="plain">${[
+      L('22 December 2026: verifier 0.7 replaces 0.6. A failed gate check no longer sets the whole score to 0, it only rules out a pass.', '22. Dezember 2026: Prüfer 0.7 ersetzt 0.6. Eine nicht bestandene Tor-Prüfung setzt nicht mehr alles auf 0, sie schließt nur ein Bestehen aus.'),
+      L('23 December 2026: IFC4 loses 10 %, IFC2X3 20 %. Before, both scored 0. Runs of that day are scored with verifier 0.11.', '23. Dezember 2026: IFC4 verliert 10 %, IFC2X3 20 %. Vorher bekamen beide 0 Punkte. Läufe dieses Tages sind mit Prüfer 0.11 bewertet.'),
+      L('23 December 2026: 56 FreeCAD runs were repeated, because a leftover recovery dialog had slowed the first ones down. The repeats replace them here.', '23. Dezember 2026: 56 FreeCAD-Läufe wurden wiederholt, weil ein offener Wiederherstellungsdialog die ersten gebremst hatte. Die Wiederholungen ersetzen sie hier.'),
+      L('Runs whose agent changed the file without the program score 0 and carry a note.', 'Läufe, in denen der Agent die Datei am Programm vorbei geändert hat, bekommen 0 Punkte und tragen einen Hinweis.'),
       L('Some runs in this data carry a note, for example that the test PC restarted during verification. They stay visible.', 'Einige Läufe in diesen Daten tragen einen Hinweis, zum Beispiel dass der Test-PC während der Prüfung neu startete. Sie bleiben sichtbar.'),
-      L('When the verifier changes, all stored files are scored again.', 'Ändert sich der Prüfer, werden alle gespeicherten Dateien neu bewertet.'),
+      L('When the verifier changes, stored files are scored again. Each run shows the version that scored it.', 'Ändert sich der Prüfer, werden gespeicherte Dateien neu bewertet. Jeder Lauf zeigt die Version, die ihn bewertet hat.'),
       L('Anyone can report a mistake as an issue on GitHub. Every correction gets a date and a reason.', 'Fehler kann jeder als Issue auf GitHub melden. Jede Korrektur bekommt Datum und Grund.'),
     ].map(x => `<li>${x}</li>`).join('')}</ul></div>
   </div></section>`;
   $('#flow').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#flow button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#flowtext').textContent = flow[b.dataset.i][2]; });
-  const calc = () => { const g = $('#c-gate').checked, f = +$('#c-form').value, o = +$('#c-obj').value, s = g ? 0.4 * f + 0.6 * o : 0; $('#c-out').textContent = nf(s, 2); $('#c-why').textContent = `${g ? nf(1, 0) : 0} × (${nf(0.4, 1)} × ${nf(f, 2)} + ${nf(0.6, 1)} × ${nf(o, 2)}), ${g ? (s >= 0.9995 ? stat('PASS') : stat('PARTIAL')) : stat('FAIL')}`; };
-  ['c-gate', 'c-form', 'c-obj'].forEach(i => $('#' + i).addEventListener('input', calc)); calc();
+  const calc = () => { const g = $('#c-gate').checked, w = +$('#c-ifc').value, f = +$('#c-form').value, o = +$('#c-obj').value, s = w * (0.4 * f + 0.6 * o); $('#c-out').textContent = nf(s, 2); $('#c-why').textContent = `${nf(w, 1)} × (${nf(0.4, 1)} × ${nf(f, 2)} + ${nf(0.6, 1)} × ${nf(o, 2)}), ${!w ? stat('FAIL') : g && w === 1 && s >= 0.9995 ? stat('PASS') : stat('PARTIAL')}`; };
+  ['c-ifc', 'c-gate', 'c-form', 'c-obj'].forEach(i => $('#' + i).addEventListener('input', calc)); calc();
   const sel = () => { const [b, o, m, a] = ['s-bim', 's-oss', 's-mcp', 's-add'].map(i => $('#' + i).checked);
     $('#s-out').innerHTML = !b ? `<strong>${L('Atlas only.', 'Nur Atlas.')}</strong> ${L('The benchmark measures building models.', 'Der Benchmark misst Gebäudemodelle.')}` : m ? `<strong>${L('Core.', 'Kern.')}</strong> ${o ? L('Open source with MCP.', 'Open Source mit MCP.') : L('Closed source with MCP.', 'Closed Source mit MCP.')}` : o && a ? `<strong>${L('Core, after we add a server.', 'Kern, sobald ein Server angebaut ist.')}</strong> ${L('Open source where MCP can be added.', 'Open Source, an die sich MCP anbauen lässt.')}` : `<strong>${L('Atlas only.', 'Nur Atlas.')}</strong> ${L('An agent has no way in.', 'Ein Agent kommt nicht hinein.')}`; };
   ['s-bim', 's-oss', 's-mcp', 's-add'].forEach(i => $('#' + i).addEventListener('input', sel)); sel();
@@ -504,6 +520,7 @@ Promise.all(['data/runs.json', 'data/tasks.json', 'data/models.json', 'data/tool
   RUNS = runs; TASKS = tasks_; TOOLS = tools; SUITE = suite; HAS3D = new Set(models);
   RUNS.forEach(r => { r.group = groupOf(r); r.model3d = HAS3D.has(r.id); });
   const n = g => RUNS.filter(r => r.group === g).length;
-  GROUPS = [...new Set(RUNS.map(r => r.group))].sort((a, b) => (b === MAIN) - (a === MAIN) || n(b) - n(a));
+  const at = g => ORDER.includes(g) ? ORDER.indexOf(g) : ORDER.length;
+  GROUPS = [...new Set(RUNS.map(r => r.group))].sort((a, b) => at(a) - at(b) || n(b) - n(a));
   route();
 }).catch(() => { $('#main').innerHTML = '<section><div class="wrap"><p>The run data could not be loaded. Reload the page.</p></div></section>'; });
