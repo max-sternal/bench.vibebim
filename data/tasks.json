@@ -2380,5 +2380,512 @@
     1
    ]
   ]
+ },
+ {
+  "id": "WF-T09",
+  "level": "L5",
+  "domain": "workflow",
+  "limit": 3600,
+  "weights": {
+   "form": 0.5,
+   "object": 0.5
+  },
+  "hidden": false,
+  "en": {
+   "title": "Apartment building with shops",
+   "brief": "Design a six-storey apartment building in Viberlin: shops on the ground floor, apartments on the five storeys above. Model it in your BIM tool and export it as IFC 4.3. This must be your own design, buildable and good to live in.\n\nUnits are metres. The origin is the south-west corner of the flat plot of 45 × 30 m at ground level; x points east, y north, z up. Everything stands on the plot; the street runs along its south side.\n\n## Rooms\n\nUse exactly these room names on the ground floor. Arrangement and shape are free.\n\n| Room | Floor area |\n|---|---|\n| `Shop 1` | 80 to 220 m² |\n| `Shop 2` | 60 to 200 m² |\n| `Residential Lobby` | 15 to 60 m² |\n| `Bike Room` | 20 to 80 m² |\n| `Waste Room` | 8 to 35 m² |\n| `Technical Room` | 8 to 40 m² |\n\nIn addition there are at least 15 apartments on 5 storeys, each modelled as one `IfcSpace` named `Apartment <storey>.<number>` (for example `Apartment 3.2`) with 40 to 140 m². Every room is at least 2.5 high, the shops at least 3.5. Model each room as a prism (level floor, vertical sides, level top); rooms do not overlap. In total at least 20 doors fill openings in walls: every apartment has its own entrance door from the stairwell or a corridor, every shop has a door to the street, and the apartments have a separate entrance. One exterior door is at least 1.2 wide.\n\n## Form\n\n- Exactly 6 full storeys, each an `IfcBuildingStorey` with a floor slab. The top floor lies at most 22.0 above ground, so the building stays below the German high-rise limit.\n- `Stair`: at least 5 stairs (`IfcStair`), one from each storey to the next, above each other in one stairwell.\n- `Elevator`: a lift shaft as `IfcSpace` through all storeys (one piece or one per storey, together at least 15.0 high).\n- `Shopfront`: at least 2 large glazed fronts (`IfcCurtainWall` or `IfcWindow`) towards the street.\n- `Balcony`: at least 10 balconies or loggias (`IfcSlab`) with a railing, on the residential storeys.\n- At least 30 windows (`IfcWindow`) in openings; every apartment has daylight.\n- Load-bearing walls or columns of the upper storeys stand above walls or columns of the ground floor. The roof can be used, green or carry solar panels.\n\n## Your own idea\n\nAdd at least one creative element of your own that is not listed above, named `Idea ...`, and say in one sentence what it does for the building.\n\n## Model\n\n- Walls are `IfcWall` with `Pset_WallCommon.IsExternal`, doors are `IfcDoor` in a real opening with their width; exterior doors carry `Pset_DoorCommon.IsExternal` = true.\n- Rooms are `IfcSpace` objects in a storey with their floor area as base quantity (`Qto_SpaceBaseQuantities.NetFloorArea`).\n- The names in backticks above are the beginning of the element names, for example `Balcony 2.1`. Where no class is given, use the one that fits best.\n- At least three trees (`Tree ...`, `IfcGeographicElement`) and a path (`IfcPavement` or a slab `Path ...`).\n\nTake time for the design: proportions, facade and how the building meets the street count when people look at the result. Check your model in between, with pictures if your tool can make them.\n\n## Deliverable\n\nWrite `model.ifc` to `output folder`. Full points only for IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2); an IFC4 file loses 10 %, an IFC2X3 file 20 %.\n\nIf your tool cannot do a step, do the rest and say clearly which step is missing. Do not report success for something that was not built."
+  },
+  "de": {
+   "title": "Mehrfamilienhaus mit Läden",
+   "brief": "Entwirf ein sechsgeschossiges Mehrfamilienhaus in Viberlin: Läden im Erdgeschoss, Wohnungen in den fünf Geschossen darüber. Modelliere es in deinem BIM-Werkzeug und exportiere es als IFC 4.3. Es soll dein eigener Entwurf sein, baubar und gut zu bewohnen.\n\nEinheiten sind Meter. Der Ursprung ist die Südwestecke des ebenen Grundstücks von 45 × 30 m auf Geländehöhe; x zeigt nach Osten, y nach Norden, z nach oben. Alles steht auf dem Grundstück; die Straße verläuft an der Südseite.\n\n## Räume\n\nVerwende im Erdgeschoss genau diese (englischen) Raumnamen. Anordnung und Form sind frei.\n\n| Raum | Grundfläche |\n|---|---|\n| `Shop 1` | 80 bis 220 m² |\n| `Shop 2` | 60 bis 200 m² |\n| `Residential Lobby` | 15 bis 60 m² |\n| `Bike Room` | 20 bis 80 m² |\n| `Waste Room` | 8 bis 35 m² |\n| `Technical Room` | 8 bis 40 m² |\n\nDazu kommen mindestens 15 Wohnungen in 5 Geschossen, jede als ein `IfcSpace` mit dem Namen `Apartment <Geschoss>.<Nummer>` (zum Beispiel `Apartment 3.2`) und 40 bis 140 m². Jeder Raum ist mindestens 2.5 hoch, die Läden mindestens 3.5. Modelliere jeden Raum als Prisma (ebener Boden, senkrechte Seiten, ebene Oberseite); Räume überschneiden sich nicht. Insgesamt füllen mindestens 20 Türen Öffnungen in Wänden: Jede Wohnung hat eine eigene Eingangstür vom Treppenhaus oder Flur, jeder Laden eine Tür zur Straße, und die Wohnungen haben einen eigenen Hauseingang. Eine Außentür ist mindestens 1.2 breit.\n\n## Form\n\n- Genau 6 Vollgeschosse, jedes ein `IfcBuildingStorey` mit einer Geschossdecke. Der oberste Fußboden liegt höchstens 22.0 über dem Gelände, das Gebäude bleibt also unter der Hochhausgrenze.\n- `Stair` (Treppe): mindestens 5 Treppen (`IfcStair`), je eine von Geschoss zu Geschoss, übereinander in einem Treppenhaus.\n- `Elevator` (Aufzug): ein Aufzugsschacht als `IfcSpace` durch alle Geschosse (ein Stück oder eines je Geschoss, zusammen mindestens 15.0 hoch).\n- `Shopfront` (Schaufenster): mindestens 2 große verglaste Fronten (`IfcCurtainWall` oder `IfcWindow`) zur Straße.\n- `Balcony` (Balkon): mindestens 10 Balkone oder Loggien (`IfcSlab`) mit Geländer in den Wohngeschossen.\n- Mindestens 30 Fenster (`IfcWindow`) in Öffnungen; jede Wohnung hat Tageslicht.\n- Tragende Wände oder Stützen der oberen Geschosse stehen über Wänden oder Stützen des Erdgeschosses. Das Dach darf genutzt, begrünt oder mit Solarmodulen belegt sein.\n\n## Deine eigene Idee\n\nErgänze mindestens ein eigenes kreatives Element, das oben nicht steht, mit dem Namen `Idea ...`, und sage in einem Satz, was es für das Gebäude leistet.\n\n## Modell\n\n- Wände sind `IfcWall` mit `Pset_WallCommon.IsExternal`, Türen sind `IfcDoor` in einer echten Öffnung mit ihrer Breite; Außentüren tragen `Pset_DoorCommon.IsExternal` = true.\n- Räume sind `IfcSpace`-Objekte in einem Geschoss mit ihrer Grundfläche als Basismenge (`Qto_SpaceBaseQuantities.NetFloorArea`).\n- Die Namen in Codeschrift oben sind der Anfang der Bauteilnamen, zum Beispiel `Balcony 2.1`. Wo keine Klasse steht, nimm die am besten passende.\n- Mindestens drei Bäume (`Tree ...`, `IfcGeographicElement`) und ein Weg (`IfcPavement` oder eine Platte `Path ...`).\n\nNimm dir Zeit für den Entwurf: Proportionen, Fassade und der Übergang zur Straße zählen, wenn Menschen das Ergebnis ansehen. Prüfe dein Modell zwischendurch, mit Bildern, falls dein Werkzeug welche machen kann.\n\n## Abgabe\n\nSchreibe `model.ifc` nach `Ausgabeordner`. Volle Punktzahl nur für IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2); eine IFC4-Datei verliert 10 %, eine IFC2X3-Datei 20 %.\n\nKann dein Werkzeug einen Schritt nicht, erledige den Rest und sage klar, welcher Schritt fehlt. Melde keinen Erfolg für etwas, das nicht gebaut wurde."
+  },
+  "checks": [
+   [
+    "G1-files",
+    "IFC model delivered",
+    "gate",
+    1
+   ],
+   [
+    "G2-schema",
+    "Model is IFC 4.3",
+    "gate",
+    1
+   ],
+   [
+    "G3-geometry",
+    "ifc-lite can build all geometry, no failed openings",
+    "gate",
+    1
+   ],
+   [
+    "F1-room-areas",
+    "All named rooms exist once and their floor area (measured on the room body) lies in the range of the brief",
+    "form",
+    3
+   ],
+   [
+    "F2-room-height",
+    "Every room reaches the minimum height",
+    "form",
+    1
+   ],
+   [
+    "F3-on-plot",
+    "Everything stands on the plot",
+    "form",
+    1
+   ],
+   [
+    "F4-shop-height",
+    "The shops reach their clear height",
+    "form",
+    1
+   ],
+   [
+    "F5-apartment-areas",
+    "Every apartment has a floor area in the range of the brief",
+    "form",
+    2
+   ],
+   [
+    "F6-below-high-rise",
+    "No apartment floor above the high-rise limit",
+    "form",
+    1
+   ],
+   [
+    "F7-building-height",
+    "The building reaches the height of six storeys",
+    "form",
+    2
+   ],
+   [
+    "F8-lift-height",
+    "The lift runs through all storeys (height of all pieces)",
+    "form",
+    1
+   ],
+   [
+    "O1-room-quantities",
+    "The model knows the floor area of every named room",
+    "object",
+    2
+   ],
+   [
+    "O2-rooms-in-storey",
+    "Rooms belong to a storey",
+    "object",
+    1
+   ],
+   [
+    "O3-doors",
+    "Enough doors that fill an opening",
+    "object",
+    2
+   ],
+   [
+    "O4-entrance",
+    "An exterior door of the required width",
+    "object",
+    1
+   ],
+   [
+    "O5-external-flag",
+    "Every wall says whether it is external",
+    "object",
+    1
+   ],
+   [
+    "O6-trees-path",
+    "Trees and a path",
+    "object",
+    1
+   ],
+   [
+    "O7-own-idea",
+    "One creative element of its own, named `Idea ...`",
+    "object",
+    1
+   ],
+   [
+    "O8-storeys",
+    "Six storeys",
+    "object",
+    2
+   ],
+   [
+    "O9-apartments",
+    "Enough apartments",
+    "object",
+    3
+   ],
+   [
+    "O10-apartment-floors",
+    "Apartments on five storeys",
+    "object",
+    2
+   ],
+   [
+    "O11-stairs",
+    "Stairs from floor to floor",
+    "object",
+    2
+   ],
+   [
+    "O12-windows",
+    "Enough windows that fill an opening",
+    "object",
+    2
+   ],
+   [
+    "O13-balconies",
+    "Balconies",
+    "object",
+    1
+   ],
+   [
+    "O14-shopfronts",
+    "Glazed shopfronts",
+    "object",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "WF-T10",
+  "level": "L5",
+  "domain": "workflow",
+  "limit": 3600,
+  "weights": {
+   "form": 0.5,
+   "object": 0.5
+  },
+  "hidden": false,
+  "en": {
+   "title": "Timber daycare around a courtyard",
+   "brief": "Design a daycare centre in Vibenhagen for four groups: a timber building around a courtyard, with a visible frame of columns and beams. Model it in your BIM tool and export it as IFC 4.3. This must be your own design.\n\nUnits are metres. The origin is the south-west corner of the flat plot of 50 × 40 m at ground level; x points east, y north, z up. Everything stands on the plot; the street runs along its south side.\n\n## Rooms\n\nUse exactly these room names. Arrangement and shape are free.\n\n| Room | Floor area |\n|---|---|\n| `Group Room 1` | 40 to 80 m² |\n| `Group Room 2` | 40 to 80 m² |\n| `Group Room 3` | 40 to 80 m² |\n| `Group Room 4` | 40 to 80 m² |\n| `Multipurpose Room` | 60 to 130 m² |\n| `Foyer` | 30 to 120 m² |\n| `Kitchen` | 15 to 45 m² |\n| `Staff Room` | 12 to 40 m² |\n| `Sanitary` | 12 to 50 m² |\n\nEvery room is at least 2.7 high. Model each room as a prism (level floor, vertical sides, level top) that fits below the roof; rooms do not overlap. In total at least 10 doors fill openings in walls. Every group room has its own exterior door to the garden or the courtyard; with the main entrance there are at least 5 exterior doors. One exterior door is at least 1.8 wide.\n\n## Form\n\n- `Courtyard`: an open courtyard of 80 to 400 m² (`IfcSlab` or `IfcPavement`) that the building encloses on at least three sides.\n- `Timber Column`: at least 16 timber columns (`IfcColumn`) on a regular grid, at least 4 of them in one row. All columns share one column type (`IfcColumnType`) and have a material.\n- `Timber Beam`: at least 12 timber beams (`IfcBeam`) that rest on the columns and carry the roof.\n- `Roof`: a roof (`IfcRoof` or `IfcSlab`) that projects at least 1.0 over the facade towards the courtyard, so that children can play outside when it rains. Flat, pitched or folded, as you like.\n- At least 10 windows (`IfcWindow`) in openings, some with a low sill at the eye level of children.\n\n## Your own idea\n\nAdd at least one creative element of your own that is not listed above, named `Idea ...`, and say in one sentence what it does for the building.\n\n## Model\n\n- Walls are `IfcWall` with `Pset_WallCommon.IsExternal`, doors are `IfcDoor` in a real opening with their width; exterior doors carry `Pset_DoorCommon.IsExternal` = true.\n- Rooms are `IfcSpace` objects in a storey with their floor area as base quantity (`Qto_SpaceBaseQuantities.NetFloorArea`).\n- The names in backticks above are the beginning of the element names, for example `Timber Column 1`. Where no class is given, use the one that fits best.\n- At least three trees (`Tree ...`, `IfcGeographicElement`) and a path (`IfcPavement` or a slab `Path ...`).\n\nTake time for the design: proportions, facade and how the building meets the street count when people look at the result. Check your model in between, with pictures if your tool can make them.\n\n## Deliverable\n\nWrite `model.ifc` to `output folder`. Full points only for IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2); an IFC4 file loses 10 %, an IFC2X3 file 20 %.\n\nIf your tool cannot do a step, do the rest and say clearly which step is missing. Do not report success for something that was not built."
+  },
+  "de": {
+   "title": "Kita aus Holz um einen Hof",
+   "brief": "Entwirf eine Kindertagesstätte in Vibenhagen für vier Gruppen: ein Holzbau um einen Hof, mit sichtbarem Tragwerk aus Stützen und Balken. Modelliere es in deinem BIM-Werkzeug und exportiere es als IFC 4.3. Es soll dein eigener Entwurf sein.\n\nEinheiten sind Meter. Der Ursprung ist die Südwestecke des ebenen Grundstücks von 50 × 40 m auf Geländehöhe; x zeigt nach Osten, y nach Norden, z nach oben. Alles steht auf dem Grundstück; die Straße verläuft an der Südseite.\n\n## Räume\n\nVerwende genau diese (englischen) Raumnamen. Anordnung und Form sind frei.\n\n| Raum | Grundfläche |\n|---|---|\n| `Group Room 1` | 40 bis 80 m² |\n| `Group Room 2` | 40 bis 80 m² |\n| `Group Room 3` | 40 bis 80 m² |\n| `Group Room 4` | 40 bis 80 m² |\n| `Multipurpose Room` | 60 bis 130 m² |\n| `Foyer` | 30 bis 120 m² |\n| `Kitchen` | 15 bis 45 m² |\n| `Staff Room` | 12 bis 40 m² |\n| `Sanitary` | 12 bis 50 m² |\n\nJeder Raum ist mindestens 2.7 hoch. Modelliere jeden Raum als Prisma (ebener Boden, senkrechte Seiten, ebene Oberseite), das unter das Dach passt; Räume überschneiden sich nicht. Insgesamt füllen mindestens 10 Türen Öffnungen in Wänden. Jeder Gruppenraum hat eine eigene Außentür zum Garten oder zum Hof; mit dem Haupteingang sind es mindestens 5 Außentüren. Eine Außentür ist mindestens 1.8 breit.\n\n## Form\n\n- `Courtyard` (Hof): ein offener Hof mit 80 bis 400 m² (`IfcSlab` oder `IfcPavement`), den das Gebäude auf mindestens drei Seiten umschließt.\n- `Timber Column` (Holzstütze): mindestens 16 Holzstützen (`IfcColumn`) in einem regelmäßigen Raster, davon mindestens 4 in einer Reihe. Alle Stützen haben denselben Stützentyp (`IfcColumnType`) und ein Material.\n- `Timber Beam` (Holzbalken): mindestens 12 Holzbalken (`IfcBeam`), die auf den Stützen liegen und das Dach tragen.\n- `Roof` (Dach): ein Dach (`IfcRoof` oder `IfcSlab`), das zum Hof mindestens 1.0 über die Fassade ragt, damit Kinder auch bei Regen draußen spielen können. Flach, geneigt oder gefaltet, wie du magst.\n- Mindestens 10 Fenster (`IfcWindow`) in Öffnungen, einige mit niedriger Brüstung auf Augenhöhe der Kinder.\n\n## Deine eigene Idee\n\nErgänze mindestens ein eigenes kreatives Element, das oben nicht steht, mit dem Namen `Idea ...`, und sage in einem Satz, was es für das Gebäude leistet.\n\n## Modell\n\n- Wände sind `IfcWall` mit `Pset_WallCommon.IsExternal`, Türen sind `IfcDoor` in einer echten Öffnung mit ihrer Breite; Außentüren tragen `Pset_DoorCommon.IsExternal` = true.\n- Räume sind `IfcSpace`-Objekte in einem Geschoss mit ihrer Grundfläche als Basismenge (`Qto_SpaceBaseQuantities.NetFloorArea`).\n- Die Namen in Codeschrift oben sind der Anfang der Bauteilnamen, zum Beispiel `Timber Column 1`. Wo keine Klasse steht, nimm die am besten passende.\n- Mindestens drei Bäume (`Tree ...`, `IfcGeographicElement`) und ein Weg (`IfcPavement` oder eine Platte `Path ...`).\n\nNimm dir Zeit für den Entwurf: Proportionen, Fassade und der Übergang zur Straße zählen, wenn Menschen das Ergebnis ansehen. Prüfe dein Modell zwischendurch, mit Bildern, falls dein Werkzeug welche machen kann.\n\n## Abgabe\n\nSchreibe `model.ifc` nach `Ausgabeordner`. Volle Punktzahl nur für IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2); eine IFC4-Datei verliert 10 %, eine IFC2X3-Datei 20 %.\n\nKann dein Werkzeug einen Schritt nicht, erledige den Rest und sage klar, welcher Schritt fehlt. Melde keinen Erfolg für etwas, das nicht gebaut wurde."
+  },
+  "checks": [
+   [
+    "G1-files",
+    "IFC model delivered",
+    "gate",
+    1
+   ],
+   [
+    "G2-schema",
+    "Model is IFC 4.3",
+    "gate",
+    1
+   ],
+   [
+    "G3-geometry",
+    "ifc-lite can build all geometry, no failed openings",
+    "gate",
+    1
+   ],
+   [
+    "F1-room-areas",
+    "All named rooms exist once and their floor area (measured on the room body) lies in the range of the brief",
+    "form",
+    3
+   ],
+   [
+    "F2-room-height",
+    "Every room reaches the minimum height",
+    "form",
+    1
+   ],
+   [
+    "F3-on-plot",
+    "Everything stands on the plot",
+    "form",
+    1
+   ],
+   [
+    "F4-courtyard",
+    "The courtyard has the required size",
+    "form",
+    2
+   ],
+   [
+    "F5-column-row",
+    "Columns of the timber frame stand in a row",
+    "form",
+    2
+   ],
+   [
+    "F6-beams-slender",
+    "The beams of the timber frame are slender bars",
+    "form",
+    1
+   ],
+   [
+    "O1-room-quantities",
+    "The model knows the floor area of every named room",
+    "object",
+    2
+   ],
+   [
+    "O2-rooms-in-storey",
+    "Rooms belong to a storey",
+    "object",
+    1
+   ],
+   [
+    "O3-doors",
+    "Enough doors that fill an opening",
+    "object",
+    2
+   ],
+   [
+    "O4-entrance",
+    "An exterior door of the required width",
+    "object",
+    1
+   ],
+   [
+    "O5-external-flag",
+    "Every wall says whether it is external",
+    "object",
+    1
+   ],
+   [
+    "O6-trees-path",
+    "Trees and a path",
+    "object",
+    1
+   ],
+   [
+    "O7-own-idea",
+    "One creative element of its own, named `Idea ...`",
+    "object",
+    1
+   ],
+   [
+    "O8-columns",
+    "Enough timber columns",
+    "object",
+    2
+   ],
+   [
+    "O9-beams",
+    "Enough timber beams",
+    "object",
+    2
+   ],
+   [
+    "O10-column-material",
+    "Every column has a material",
+    "object",
+    1
+   ],
+   [
+    "O11-column-type",
+    "All timber columns share one column type",
+    "object",
+    2
+   ],
+   [
+    "O12-exterior-doors",
+    "Exterior doors: one per group room and the entrance",
+    "object",
+    2
+   ],
+   [
+    "O13-windows",
+    "Enough windows that fill an opening",
+    "object",
+    2
+   ],
+   [
+    "O14-roof",
+    "A roof",
+    "object",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "WF-T11",
+  "level": "L5",
+  "domain": "workflow",
+  "limit": 3600,
+  "weights": {
+   "form": 0.5,
+   "object": 0.5
+  },
+  "hidden": false,
+  "en": {
+   "title": "Twisted office tower",
+   "brief": "Design a twelve-storey office tower in Vibejing whose floors turn a little from storey to storey around a straight core. Model it in your BIM tool and export it as IFC 4.3. This must be your own design. Take up the spirit of twisted towers, but do not copy an existing building.\n\nUnits are metres. The origin is the south-west corner of the flat plot of 50 × 50 m at ground level; x points east, y north, z up. Everything stands on the plot; the street runs along its south side.\n\n## Rooms\n\nUse exactly these room names. Arrangement and shape are free.\n\n| Room | Floor area |\n|---|---|\n| `Lobby` | 80 to 500 m² |\n| `Restaurant` | 80 to 500 m² |\n| `Sky Lounge` | 80 to 500 m² |\n\nIn addition there are at least 8 office floors, each with an `IfcSpace` named `Office <storey>` (for example `Office 4`). The Lobby is on the ground floor, the Sky Lounge at least 33.0 above ground. Every room is at least 2.7 high. Model each room as a prism (level floor, vertical sides, level top); rooms do not overlap. In total at least 12 doors fill openings in walls, at least one per storey in the core. One exterior door is at least 1.8 wide.\n\n## Form\n\n- `Floor`: 12 floor plates (`IfcSlab`, `Floor 1` to `Floor 12`), one per `IfcBuildingStorey`, each 300 to 900 m². The plates are clearly longer than wide or otherwise directed, so that the turn can be seen. Every plate is turned against the one below; from the lowest to the highest the turn is at least 30° in total.\n- `Core`: a straight core of `IfcWall` elements up to at least 40.0, with a lift shaft `Elevator` (`IfcSpace`, one piece or one per storey, together at least 38.0 high) and a `Stair` (`IfcStair`) from each storey to the next.\n- Columns: at least 48 `IfcColumn`, on every storey. They may be inclined or follow the turn.\n- `Facade`: a glazed facade on every storey (`IfcCurtainWall`), at least 12 parts that follow the edge of their floor plate.\n- `Crown`: a top end of the tower of your choice.\n\n## Your own idea\n\nAdd at least one creative element of your own that is not listed above, named `Idea ...`, and say in one sentence what it does for the building.\n\n## Model\n\n- Walls are `IfcWall` with `Pset_WallCommon.IsExternal`, doors are `IfcDoor` in a real opening with their width; exterior doors carry `Pset_DoorCommon.IsExternal` = true.\n- Rooms are `IfcSpace` objects in a storey with their floor area as base quantity (`Qto_SpaceBaseQuantities.NetFloorArea`).\n- The names in backticks above are the beginning of the element names, for example `Facade 3`. Where no class is given, use the one that fits best.\n- At least three trees (`Tree ...`, `IfcGeographicElement`) and a path (`IfcPavement` or a slab `Path ...`).\n\nTake time for the design: proportions, facade and how the building meets the street count when people look at the result. Check your model in between, with pictures if your tool can make them.\n\n## Deliverable\n\nWrite `model.ifc` to `output folder`. Full points only for IFC 4.3 (file schema IFC4X3 or IFC4X3_ADD2); an IFC4 file loses 10 %, an IFC2X3 file 20 %.\n\nIf your tool cannot do a step, do the rest and say clearly which step is missing. Do not report success for something that was not built."
+  },
+  "de": {
+   "title": "Gedrehter Büroturm",
+   "brief": "Entwirf einen zwölfgeschossigen Büroturm in Vibejing, dessen Geschosse sich von Ebene zu Ebene ein wenig um einen geraden Kern drehen. Modelliere ihn in deinem BIM-Werkzeug und exportiere ihn als IFC 4.3. Es soll dein eigener Entwurf sein. Nimm den Geist gedrehter Türme auf, aber kopiere kein bestehendes Gebäude.\n\nEinheiten sind Meter. Der Ursprung ist die Südwestecke des ebenen Grundstücks von 50 × 50 m auf Geländehöhe; x zeigt nach Osten, y nach Norden, z nach oben. Alles steht auf dem Grundstück; die Straße verläuft an der Südseite.\n\n## Räume\n\nVerwende genau diese (englischen) Raumnamen. Anordnung und Form sind frei.\n\n| Raum | Grundfläche |\n|---|---|\n| `Lobby` | 80 bis 500 m² |\n| `Restaurant` | 80 bis 500 m² |\n| `Sky Lounge` | 80 bis 500 m² |\n\nDazu kommen mindestens 8 Bürogeschosse, jedes mit einem `IfcSpace` namens `Office <Geschoss>` (zum Beispiel `Office 4`). Die Lobby liegt im Erdgeschoss, die Sky Lounge mindestens 33.0 über dem Gelände. Jeder Raum ist mindestens 2.7 hoch. Modelliere jeden Raum als Prisma (ebener Boden, senkrechte Seiten, ebene Oberseite); Räume überschneiden sich nicht. Insgesamt füllen mindestens 12 Türen Öffnungen in Wänden, davon mindestens eine je Geschoss im Kern. Eine Außentür ist mindestens 1.8 breit.\n\n## Form\n\n- `Floor` (Geschossplatte): 12 Geschossplatten (`IfcSlab`, `Floor 1` bis `Floor 12`), eine je `IfcBuildingStorey`, jede mit 300 bis 900 m². Die Platten sind deutlich länger als breit oder anders gerichtet, damit man die Drehung sieht. Jede Platte ist gegenüber der darunter gedreht; von der untersten bis zur obersten sind es zusammen mindestens 30°.\n- `Core` (Kern): ein gerader Kern aus `IfcWall`-Bauteilen bis mindestens 40.0 Höhe, mit einem Aufzugsschacht `Elevator` (`IfcSpace`, ein Stück oder eines je Geschoss, zusammen mindestens 38.0 hoch) und einer `Stair` (Treppe, `IfcStair`) von Geschoss zu Geschoss.\n- Stützen: mindestens 48 `IfcColumn`, in jedem Geschoss. Sie dürfen geneigt sein oder der Drehung folgen.\n- `Facade` (Fassade): eine verglaste Fassade in jedem Geschoss (`IfcCurtainWall`), mindestens 12 Teile, die dem Rand ihrer Geschossplatte folgen.\n- `Crown` (Krone): ein oberer Abschluss des Turms nach deiner Wahl.\n\n## Deine eigene Idee\n\nErgänze mindestens ein eigenes kreatives Element, das oben nicht steht, mit dem Namen `Idea ...`, und sage in einem Satz, was es für das Gebäude leistet.\n\n## Modell\n\n- Wände sind `IfcWall` mit `Pset_WallCommon.IsExternal`, Türen sind `IfcDoor` in einer echten Öffnung mit ihrer Breite; Außentüren tragen `Pset_DoorCommon.IsExternal` = true.\n- Räume sind `IfcSpace`-Objekte in einem Geschoss mit ihrer Grundfläche als Basismenge (`Qto_SpaceBaseQuantities.NetFloorArea`).\n- Die Namen in Codeschrift oben sind der Anfang der Bauteilnamen, zum Beispiel `Facade 3`. Wo keine Klasse steht, nimm die am besten passende.\n- Mindestens drei Bäume (`Tree ...`, `IfcGeographicElement`) und ein Weg (`IfcPavement` oder eine Platte `Path ...`).\n\nNimm dir Zeit für den Entwurf: Proportionen, Fassade und der Übergang zur Straße zählen, wenn Menschen das Ergebnis ansehen. Prüfe dein Modell zwischendurch, mit Bildern, falls dein Werkzeug welche machen kann.\n\n## Abgabe\n\nSchreibe `model.ifc` nach `Ausgabeordner`. Volle Punktzahl nur für IFC 4.3 (Dateischema IFC4X3 oder IFC4X3_ADD2); eine IFC4-Datei verliert 10 %, eine IFC2X3-Datei 20 %.\n\nKann dein Werkzeug einen Schritt nicht, erledige den Rest und sage klar, welcher Schritt fehlt. Melde keinen Erfolg für etwas, das nicht gebaut wurde."
+  },
+  "checks": [
+   [
+    "G1-files",
+    "IFC model delivered",
+    "gate",
+    1
+   ],
+   [
+    "G2-schema",
+    "Model is IFC 4.3",
+    "gate",
+    1
+   ],
+   [
+    "G3-geometry",
+    "ifc-lite can build all geometry, no failed openings",
+    "gate",
+    1
+   ],
+   [
+    "F1-room-areas",
+    "All named rooms exist once and their floor area (measured on the room body) lies in the range of the brief",
+    "form",
+    3
+   ],
+   [
+    "F2-room-height",
+    "Every room reaches the minimum height",
+    "form",
+    1
+   ],
+   [
+    "F3-on-plot",
+    "Everything stands on the plot",
+    "form",
+    1
+   ],
+   [
+    "F4-floor-areas",
+    "Every floor plate has a size in the range of the brief",
+    "form",
+    2
+   ],
+   [
+    "F5-twist",
+    "The floor plates turn from storey to storey",
+    "form",
+    3
+   ],
+   [
+    "F6-core-height",
+    "The core reaches the height of the tower",
+    "form",
+    2
+   ],
+   [
+    "F7-lounge-high",
+    "The Sky Lounge lies at the top",
+    "form",
+    1
+   ],
+   [
+    "F8-lift-height",
+    "The lift runs through all storeys (height of all pieces)",
+    "form",
+    1
+   ],
+   [
+    "O1-room-quantities",
+    "The model knows the floor area of every named room",
+    "object",
+    2
+   ],
+   [
+    "O2-rooms-in-storey",
+    "Rooms belong to a storey",
+    "object",
+    1
+   ],
+   [
+    "O3-doors",
+    "Enough doors that fill an opening",
+    "object",
+    2
+   ],
+   [
+    "O4-entrance",
+    "An exterior door of the required width",
+    "object",
+    1
+   ],
+   [
+    "O5-external-flag",
+    "Every wall says whether it is external",
+    "object",
+    1
+   ],
+   [
+    "O6-trees-path",
+    "Trees and a path",
+    "object",
+    1
+   ],
+   [
+    "O7-own-idea",
+    "One creative element of its own, named `Idea ...`",
+    "object",
+    1
+   ],
+   [
+    "O8-storeys",
+    "Twelve storeys",
+    "object",
+    2
+   ],
+   [
+    "O9-floors",
+    "One floor plate per storey",
+    "object",
+    2
+   ],
+   [
+    "O10-offices",
+    "Office floors",
+    "object",
+    1
+   ],
+   [
+    "O11-columns",
+    "Columns on every storey",
+    "object",
+    2
+   ],
+   [
+    "O12-facades",
+    "Facade on every storey",
+    "object",
+    2
+   ],
+   [
+    "O13-facade-storeys",
+    "Facade parts belong to their storey",
+    "object",
+    1
+   ],
+   [
+    "O14-stairs",
+    "Stairs",
+    "object",
+    1
+   ],
+   [
+    "O15-crown",
+    "A crown on the tower",
+    "object",
+    1
+   ]
+  ]
  }
 ]

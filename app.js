@@ -13,14 +13,15 @@ const mean = all => { const a = all.filter(x => x != null); return a.length ? a.
 
 let TOOLS = [], TASKS = [], RUNS = [], GROUPS = [], SUITE = {}, HAS3D = new Set();
 const tool = id => TOOLS.find(t => t.id === id);
-const MODEL_NAMES = { 'claude-sonnet-5-6': 'Claude Sonnet 5.6', 'claude-opus-5-6': 'Claude Opus 5.6', 'hy4-flash': 'Hy4 Flash', 'mistral-5-flash': 'Mistral 5 Flash' };
+const MODEL_NAMES = { 'claude-sonnet-5-6': 'Claude Sonnet 5.6', 'claude-opus-5-6': 'Claude Opus 5.6', 'hy4-flash': 'Hy4 Flash', 'hy4-flash-fireworks': 'Hy4 Flash via Fireworks', 'mistral-5-flash': 'Mistral 5 Flash' };
 const HARNESS = { pi: 'Pi 1.11.0', 'claude-code': 'Claude Code 2.1' };
 const EFFORT = { off: ['no thinking', 'ohne Denken'] };
-// A group is one model at one reasoning effort in one harness. Groups are never mixed.
+// A group is one model at one reasoning effort in one harness; another model provider is another group. Groups are never mixed.
 const groupOf = r => [r.model, r.effort, r.harness].join('|');
 const groupName = g => { const [m, e, h] = g.split('|'); return `${MODEL_NAMES[m] || m}, ${EFFORT[e] ? L(...EFFORT[e]) : e} (${HARNESS[h].replace(/ [\d.]+$/, '')})`; };
 const MAIN = 'claude-opus-5-6|low|claude-code';
-const ORDER = [MAIN, 'claude-sonnet-5-6|low|pi', 'claude-sonnet-5-6|low|claude-code', 'claude-sonnet-5-6|medium|pi', 'claude-sonnet-5-6|high|pi', 'claude-opus-5-6|medium|claude-code', 'claude-opus-5-6|xhigh|claude-code', 'mistral-5-flash|low|pi', 'hy4-flash|high|pi', 'hy4-flash|off|pi', 'hy4-flash|low|pi'];
+const ORDER = [MAIN, 'claude-sonnet-5-6|low|pi', 'claude-sonnet-5-6|low|claude-code', 'claude-sonnet-5-6|medium|pi', 'claude-sonnet-5-6|high|pi', 'claude-opus-5-6|medium|claude-code', 'claude-opus-5-6|xhigh|claude-code', 'mistral-5-flash|low|pi', 'hy4-flash|high|pi', 'hy4-flash-fireworks|high|pi', 'hy4-flash|off|pi', 'hy4-flash|low|pi'];
+const BY_CODE = 'freecad-ifc-code'; // FreeCAD runs whose parts were made by IfcOpenShell code, set apart in the export
 const CORE4 = ['REL-T01', 'SPC-T01', 'SPC-T02', 'WF-T01'];
 const SHORT = {
   'GEO-T04': ['Boolean cut', 'Boolescher Schnitt'], 'OBJ-T05': ['Type change', 'Typ ändern'], 'OBJ-T09': ['Straight stair', 'Gerade Treppe'],
@@ -29,8 +30,11 @@ const SHORT = {
   'SPC-T06': ['Grid', 'Raster'], 'WF-T01': ['House', 'Haus'], 'WF-T02': ['Vibiennale pavilion', 'Vibiennale-Pavillon'], 'WF-T03': ['Small house', 'Kleines Haus'],
   'WF-T04': ['Museum', 'Museum'], 'WF-T05': ['Pavilion, own design', 'Pavillon, eigener Entwurf'], 'WF-T06': ['Museum, spiral', 'Museum, Spirale'],
   'WF-T07': ['Museum, sails', 'Museum, Segel'], 'WF-T08': ['Museum, flow', 'Museum, Fluss'],
+  'WF-T09': ['Apartment building', 'Wohnhaus mit Läden'], 'WF-T10': ['Timber daycare', 'Kita aus Holz'], 'WF-T11': ['Twisted tower', 'Gedrehter Turm'],
 };
-const short = t => L(...SHORT[t]);
+const short = t => SHORT[t] ? L(...SHORT[t]) : t; // a task without a short name shows its id
+// Verifier versions of the runs on the page, counted from the data.
+const verifiers = () => { const n = {}; RUNS.forEach(r => { n[r.verifier] = (n[r.verifier] || 0) + 1; }); return Object.keys(n).sort((a, b) => a.split('.')[1] - b.split('.')[1]).map(v => `${v} (${n[v]})`).join(', '); };
 const DOMAINS = {
   A: ['Geometry kernel', 'Geometrie-Kern'], B: ['Building elements', 'Bauteilobjekte'], C: ['Relations and parametrics', 'Beziehungen und Parametrik'],
   D: ['Editing', 'Bearbeiten'], E: ['Rooms and structure', 'Raum und Struktur'], F: ['Data and quantities', 'Daten und Mengen'], G: ['Drawings', 'Darstellung'],
@@ -53,7 +57,7 @@ const task = id => TASKS.find(t => t.id === id);
 const core = (id, m) => RUNS.filter(r => r.tool === id && r.group === m && CORE4.includes(r.task));
 const passes = rs => rs.filter(r => r.status === 'PASS').length;
 const perPass = rs => passes(rs) ? rs.reduce((s, r) => s + (r.usd ?? 0), 0) / passes(rs) : null;
-const DESIGN = ['WF-T05', 'WF-T06', 'WF-T07', 'WF-T08']; // free designs: the checks cover only minimum requirements
+const DESIGN = ['WF-T05', 'WF-T06', 'WF-T07', 'WF-T08', 'WF-T09', 'WF-T10', 'WF-T11']; // free designs: the checks cover only minimum requirements
 const count = (n, en, de) => `${n} ${L(n === 1 ? en[0] : en[1], n === 1 ? de[0] : de[1])}`;
 
 let views = [];
@@ -134,9 +138,9 @@ function results(main) {
       <label for="sort">${L('Sort programs by', 'Programme sortieren nach')}<select id="sort"><option value="house">${L('House score', 'Punkte im Haus')}</option><option value="cost">${L('Cost per passed run', 'Kosten je bestandenem Lauf')}</option><option value="name">Name</option></select></label>
     </div>${legend()}
     <div class="scroll"><table class="matrix"><thead><tr><th>${L('Program', 'Programm')}</th>${cols.map(c => `<th><a href="#task-${c}" class="id">${c}</a><small>${short(c)}</small></th>`).join('')}</tr></thead><tbody>
-    ${rows.map(t => `<tr><th><a href="#tool-${t.id}">${esc(t.name)}</a><small>${esc(t.version)}</small></th>${cols.map(c => { const rs = find({ tool: t.id, task: c, group: state.group }); return rs.length ? `<td>${pips(rs)}<small class="num">${val(rs)}</small></td>` : `<td class="none small">${L('not run', 'kein Lauf')}</td>`; }).join('')}</tr>`).join('')}
+    ${rows.map(t => `<tr><th><a href="#tool-${t.id}">${esc(t.name)}</a><small>${esc(t.version)}</small></th>${cols.map(c => { const rs = find({ tool: t.id, task: c, group: state.group }); return rs.length ? `<td>${pips(rs)}<small class="num">${val(rs)}</small></td>` : `<td class="none small">${t.id === 'freecad' && find({ tool: BY_CODE, task: c, group: state.group }).length ? L('all by IFC code', 'alle per IFC-Code') : L('not run', 'kein Lauf')}</td>`; }).join('')}</tr>`).join('')}
     </tbody></table></div>
-    <p class="small muted" style="margin-top:10px">${L(`Harness ${HARNESS[state.group.split('|')[2]]}. Runs of 21 and 22 December are scored with verifier 0.7, runs of 23 December with 0.11. The first four tasks are the core set. Each model, reasoning effort and harness is a separate group.`, `Harness ${HARNESS[state.group.split('|')[2]]}. Läufe vom 21. und 22. Dezember sind mit Prüfer 0.7 bewertet, Läufe vom 23. Dezember mit 0.11. Die ersten vier Aufgaben sind der Kernsatz. Jedes Modell, jede Denkstufe und jeder Harness ist eine eigene Gruppe.`)} ${state.group.endsWith('claude-code') ? L('These runs used a Claude subscription, so their cost is the list price, not money spent.', 'Diese Läufe liefen über ein Claude-Abo. Ihre Kosten sind deshalb Listenpreise und kein ausgegebenes Geld.') + ' ' : ''}${L('Autodesk Revit was tested too; its results follow after the licence terms are checked.', 'Autodesk Revit wurde auch getestet; die Ergebnisse folgen nach der Prüfung der Lizenzbedingungen.')}</p>
+    <p class="small muted" style="margin-top:10px">${L(`Harness ${HARNESS[state.group.split('|')[2]]}. Verifier version with the number of runs: ${verifiers()}. The first four tasks are the core set. Each model, reasoning effort and harness is a separate group.`, `Harness ${HARNESS[state.group.split('|')[2]]}. Prüferversion mit Zahl der Läufe: ${verifiers()}. Die ersten vier Aufgaben sind der Kernsatz. Jedes Modell, jede Denkstufe und jeder Harness ist eine eigene Gruppe.`)} ${state.group.endsWith('claude-code') ? L('These runs used a Claude subscription, so their cost is the list price, not money spent.', 'Diese Läufe liefen über ein Claude-Abo. Ihre Kosten sind deshalb Listenpreise und kein ausgegebenes Geld.') + ' ' : ''}${rows.some(t => t.id === BY_CODE) ? L('FreeCAD has two rows, because some agents made the building parts with IfcOpenShell code instead of FreeCAD’s own tools. Read them together when you compare FreeCAD with other programs: each row holds only part of the runs.', 'FreeCAD hat zwei Zeilen, weil einige Agenten die Bauteile mit IfcOpenShell-Code statt mit den Werkzeugen von FreeCAD erzeugt haben. Lies beide zusammen, wenn du FreeCAD mit anderen Programmen vergleichst: Jede Zeile enthält nur einen Teil der Läufe.') + ' ' : ''}${L('Autodesk Revit was tested too; its results follow after the licence terms are checked.', 'Autodesk Revit wurde auch getestet; die Ergebnisse folgen nach der Prüfung der Lizenzbedingungen.')}</p>
   </div></section>
   <section style="padding-top:0"><div class="wrap">
     <h2>${L('Passed runs against cost', 'Bestandene Läufe und Kosten')}</h2>
@@ -177,6 +181,7 @@ function toolPage(main, id) {
     <p class="crumb"><a href="#results">${L('Results', 'Ergebnisse')}</a></p>
     <h1>${esc(t.name)}</h1>
     <dl class="meta">${[[L('Version tested', 'Geprüfte Version'), t.version], ['MCP server', t.mcp], [L('Why it is in the core', 'Warum im Kern'), rule]].map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+    ${id === BY_CODE ? `<p class="panel small" style="margin-top:12px">${L('In these runs the agent worked inside FreeCAD, but made the building parts with IfcOpenShell code instead of FreeCAD’s own BIM tools. They say little about those tools, so they are kept apart from', 'In diesen Läufen arbeitete der Agent in FreeCAD, erzeugte die Bauteile aber mit IfcOpenShell-Code statt mit den BIM-Werkzeugen von FreeCAD. Über diese Werkzeuge sagen sie wenig aus, deshalb stehen sie getrennt von')} <a href="#tool-freecad">FreeCAD</a>.</p>` : ''}
     ${GROUPS.map(m => { const rs = all.filter(r => r.group === m); if (!rs.length) return ''; return `<h2 style="margin-top:28px">${groupName(m)}</h2>${m === MAIN ? legend() : ''}<div class="scroll" style="margin-top:8px"><table class="stack"><thead><tr><th>${L('Task', 'Aufgabe')}</th><th>${L('Runs', 'Läufe')}</th><th>${L('Mean score', 'Punkte im Mittel')}</th><th>${L('Cost per run', 'Kosten je Lauf')}</th><th>${L('What was missed most', 'Was am häufigsten fehlte')}</th></tr></thead><tbody>${TASKS.filter(k => rs.some(r => r.task === k.id)).map(k => { const x = rs.filter(r => r.task === k.id).sort((a, b) => a.run - b.run), miss = {}; x.forEach(r => r.checks.forEach(([c, p]) => { if (p < 1 && c[0] !== 'I') miss[c] = (miss[c] || 0) + 1; })); const top = Object.entries(miss).sort((a, b) => b[1] - a[1])[0]; return `<tr><td><a href="#task-${k.id}">${short(k.id)}</a> <span class="id muted">${k.id}</span></td><td>${pips(x)}</td><td class="num">${nf(mean(x.map(r => r.score)), 2)}</td><td class="num">${usd(mean(x.map(r => r.usd)))}</td><td>${top ? esc(k.checks.find(c => c[0] === top[0])?.[1] || top[0]) : '–'}</td></tr>`; }).join('')}</tbody></table></div>`; }).join('')}
     ${meshes.length ? `<h2 style="margin-top:28px">${L('Models it produced', 'Erzeugte Modelle')}</h2><div class="cards" id="cards"></div>` : ''}
   </div></section>`;
@@ -196,7 +201,7 @@ function tasks(main) {
   const built = new Set(TASKS.map(t => t.id));
   main.innerHTML = `<section><div class="wrap">
     <h1>${L('Tasks', 'Aufgaben')}</h1>
-    <p class="sub" style="margin-top:8px">${L(`${TASKS.length} tasks can be run today. Each has a written brief, a reference model that passes every check, and a verifier that measures the delivered IFC file. Four of them ask for an own design; there the checks cover only minimum requirements.`, `${TASKS.length} Aufgaben sind heute lauffähig. Jede hat einen schriftlichen Auftrag, ein Referenzmodell, das alle Prüfungen besteht, und einen Prüfer, der die abgegebene IFC-Datei misst. Vier davon verlangen einen eigenen Entwurf; dort decken die Prüfungen nur Mindestanforderungen ab.`)}</p>
+    <p class="sub" style="margin-top:8px">${L(`${TASKS.length} tasks can be run today. Each has a written brief, a reference model that passes every check, and a verifier that measures the delivered IFC file. ${TASKS.filter(k => DESIGN.includes(k.id)).length} of them ask for an own design; there the checks cover only minimum requirements.`, `${TASKS.length} Aufgaben sind heute lauffähig. Jede hat einen schriftlichen Auftrag, ein Referenzmodell, das alle Prüfungen besteht, und einen Prüfer, der die abgegebene IFC-Datei misst. ${TASKS.filter(k => DESIGN.includes(k.id)).length} davon verlangen einen eigenen Entwurf; dort decken die Prüfungen nur Mindestanforderungen ab.`)}</p>
     <div class="cards" id="cards"></div>
   </div></section>
   <section style="padding-top:0"><div class="wrap">
@@ -209,7 +214,7 @@ function tasks(main) {
       [L('Hidden subset', 'Verdeckter Teilsatz'), L('A few variants per stage stay private. Only score and status are shown, never the file.', 'Einige Varianten je Etappe bleiben unter Verschluss. Gezeigt werden nur Punkte und Status, nie die Datei.')],
     ].map(([a, b]) => `<div class="panel"><h3>${a}</h3><p class="small" style="margin-top:4px">${b}</p></div>`).join('')}</div>
   </div></section>`;
-  const order = ['WF-T01', 'WF-T02', 'WF-T04', 'WF-T05', 'WF-T06', 'WF-T07', 'WF-T08', 'WF-T03'];
+  const order = ['WF-T01', 'WF-T02', 'WF-T04', 'WF-T05', 'WF-T06', 'WF-T07', 'WF-T08', 'WF-T09', 'WF-T10', 'WF-T11', 'WF-T03'];
   cards($('#cards'), [...TASKS].sort((a, b) => (order.indexOf(b.id) >= 0) - (order.indexOf(a.id) >= 0) || order.indexOf(a.id) - order.indexOf(b.id) || a.id.localeCompare(b.id)).map(t => {
     const n = RUNS.filter(r => r.task === t.id).length;
     return { id: hasRef(t.id) ? 'reference-' + t.id : null, ph: L('Grid lines only, no solid geometry', 'Nur Rasterlinien, keine Körper'), href: '#task-' + t.id, t: L(t.en.title, t.de.title), s: `${t.id}, ${L('level', 'Stufe')} ${t.level.slice(1)}, ${t.checks.filter(c => c[2] !== 'info').length} ${L('checks', 'Prüfungen')}, ${n ? n + ' ' + L('runs', 'Läufe') : L('no runs yet', 'noch keine Läufe')}` };
@@ -396,11 +401,11 @@ function gallery(main) {
 function method(main) {
   const flow = [
     [L('Brief', 'Auftrag'), L('Text with sizes, names, data', 'Text mit Maßen, Namen, Daten'), L('The agent gets one written brief in English and an empty folder. It never sees the checks or the reference model.', 'Der Agent bekommt einen schriftlichen Auftrag auf Englisch und einen leeren Ordner. Prüfungen und Referenzmodell sieht er nie.')],
-    ['Harness', L('Pi or Claude Code', 'Pi oder Claude Code'), L('The harness starts the model, hands over the tools and counts tokens, cost and time. It stops a run at the time or cost limit. Within one round nothing here changes. Sonnet, Hy4 and Mistral ran in Pi, Opus and the Sonnet designs in Claude Code.', 'Der Harness startet das Modell, übergibt die Werkzeuge und zählt Tokens, Kosten und Zeit. Am Zeit- oder Kostenlimit beendet er den Lauf. Innerhalb einer Runde ändert sich hier nichts. Sonnet, Hy4 und Mistral liefen in Pi, Opus und die Sonnet-Entwürfe in Claude Code.')],
+    ['Harness', L('Pi or Claude Code', 'Pi oder Claude Code'), L('The harness starts the model, hands over the tools and counts tokens, cost and time. It stops a run at the time or cost limit. Within one round nothing here changes. Sonnet, Hy4 and Mistral ran in Pi, Opus and the Sonnet buildings in Claude Code.', 'Der Harness startet das Modell, übergibt die Werkzeuge und zählt Tokens, Kosten und Zeit. Am Zeit- oder Kostenlimit beendet er den Lauf. Innerhalb einer Runde ändert sich hier nichts. Sonnet, Hy4 und Mistral liefen in Pi, Opus und die Sonnet-Gebäude in Claude Code.')],
     [L('MCP server', 'MCP-Server'), L('The only way in', 'Der einzige Zugang'), L('The agent reaches the program only through its MCP server. File and shell tools of the harness are off. Servers that accept free code are marked as code mode and form their own group.', 'Der Agent erreicht das Programm nur über dessen MCP-Server. Datei- und Shell-Werkzeuge des Harness sind aus. Server, die freien Code annehmen, sind als Code-Modus markiert und bilden eine eigene Gruppe.')],
     [L('BIM program', 'BIM-Programm'), L('What we vary', 'Was wir variieren'), L('One pinned version per round, starting from a fresh project. This is the row in the result table.', 'Eine feste Version je Runde, jeweils mit frischem Projekt. Das ist die Zeile in der Ergebnistabelle.')],
     ['model.ifc', L('The delivery', 'Die Abgabe'), L('Only the exported IFC file counts, plus plans where the brief asks for them. IFC 4.3 gets full points, IFC4 loses 10 %, IFC2X3 20 %. What the agent claims in its answer does not count, and a file changed without the program scores 0.', 'Nur die exportierte IFC-Datei zählt, dazu Pläne, wo der Auftrag sie verlangt. IFC 4.3 bekommt volle Punkte, IFC4 verliert 10 %, IFC2X3 20 %. Was der Agent in seiner Antwort behauptet, zählt nicht, und eine am Programm vorbei geänderte Datei bekommt 0 Punkte.')],
-    [L('Verifier', 'Prüfer'), L('Measures, no AI judge', 'Misst, kein KI-Richter'), L('A script rebuilds the geometry and measures volumes, sizes, counts, relations and property sets. All 18 reference models score 1.00 with the newest version, 0.12.', 'Ein Skript baut die Geometrie nach und misst Volumen, Maße, Anzahlen, Beziehungen und Property Sets. Alle 18 Referenzmodelle erreichen mit der neuesten Version 0.12 die volle Punktzahl.')],
+    [L('Verifier', 'Prüfer'), L('Measures, no AI judge', 'Misst, kein KI-Richter'), L('A script rebuilds the geometry and measures volumes, sizes, counts, relations and property sets. The reference solution of every task scores 1.00 with the newest version, 0.12. Each run shows the version that scored it.', 'Ein Skript baut die Geometrie nach und misst Volumen, Maße, Anzahlen, Beziehungen und Property Sets. Die Referenzlösung jeder Aufgabe erreicht mit der neuesten Version 0.12 die volle Punktzahl. Jeder Lauf zeigt die Version, die ihn bewertet hat.')],
   ];
   main.innerHTML = `<section><div class="wrap">
     <h1>${L('How a run becomes a number', 'Wie aus einem Lauf eine Zahl wird')}</h1>
@@ -424,8 +429,8 @@ function method(main) {
     <h2>${L('45 core programs in five groups', '45 Kernprogramme in fünf Gruppen')}</h2>
     <p class="sub">${L('Groups are tested in order. IFC 4.3 with MCP comes first, because the verifier can measure it directly.', 'Die Gruppen werden der Reihe nach getestet. IFC 4.3 mit MCP kommt zuerst, weil der Prüfer das direkt messen kann.')}</p>
     <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>${L('Group', 'Gruppe')}</th><th>${L('Why it belongs here', 'Warum hier')}</th><th>${L('Programs', 'Programme')}</th></tr></thead><tbody>${[
-      ['1', L('Writes IFC 4.3 and has MCP', 'Schreibt IFC 4.3 und hat MCP'), 'Bonsai, FreeCAD, Lapin, MutinyBIM, OpenConstructionDesign, Revit, BIMCraft, IngeTrazo, Open BIM Studio, Open BIM Suite'],
-      ['2', L('IFC 4.3 and MCP, but the way in is limited', 'IFC 4.3 und MCP, der Zugang ist aber eingeschränkt'), 'IFClite, IfcSheet, CadCraft, Archicad, Tekla, Dataregium, Massing, Open Infra, Forma'],
+      ['1', L('Writes IFC 4.3 and has MCP', 'Schreibt IFC 4.3 und hat MCP'), 'Bonsai, FreeCAD, Lapin, MutinyBIM, OpenConstructionDesign, Revit, BIMCraft (IPedrax), IngeTrazo, Open BIM Studio, Open BIM Suite'],
+      ['2', L('IFC 4.3 and MCP, but the way in is limited', 'IFC 4.3 und MCP, der Zugang ist aber eingeschränkt'), 'IFClite, IfcSheet, BIMCraft, Archicad, Tekla, Dataregium, Massing, Open Infra Studio, Forma'],
       ['3', L('IFC 4 and MCP', 'IFC 4 und MCP'), 'Pascal, CreaBIM, ConstructCraft, Hestia, SketchUp, Syntopy, Qonic, WebCAD, Open Frame Studio'],
       ['4', L('Needs an own MCP server, or access is unclear', 'Braucht einen eigenen MCP-Server oder der Zugang ist ungeklärt'), 'OpenArch, Floorkit, DreamBIM, Arch3D, BIMopen, TWB, UNION, AIBIMTool, MicroStation'],
       ['5', L('MCP but no IFC, needs its own tasks', 'MCP, aber kein IFC, braucht eigene Aufgaben'), L('8 programs', '8 Programme')],
@@ -436,14 +441,19 @@ function method(main) {
       L('One to three runs per cell. That is a diagnosis, not a ranking.', 'Ein bis drei Läufe je Zelle. Das ist eine Diagnose, keine Rangliste.'),
       L('The program and its MCP server are measured together. A weak server can hide a strong program.', 'Programm und MCP-Server werden zusammen gemessen. Ein schwacher Server kann ein starkes Programm verdecken.'),
       L('Programs that only write IFC4 lose 10 % on every run and cannot pass. That measures the format, not the building.', 'Programme, die nur IFC4 schreiben, verlieren in jedem Lauf 10 % und können nicht bestehen. Das misst das Format, nicht das Gebäude.'),
-      L('The runs were done in two harnesses. Opus ran in Claude Code, most others in Pi, so a gap between them is not the model alone.', 'Die Läufe fanden in zwei Harnesses statt. Opus lief in Claude Code, die meisten anderen in Pi. Ein Abstand liegt also nicht nur am Modell.'),
+      L('The runs were done in two harnesses. Opus and the Sonnet buildings ran in Claude Code, all others in Pi, so a gap between them is not the model alone.', 'Die Läufe fanden in zwei Harnesses statt. Opus und die Sonnet-Gebäude liefen in Claude Code, alle anderen in Pi. Ein Abstand liegt also nicht nur am Modell.'),
+      L('Hy4 Flash ran through two providers, Tencent and Fireworks. They are separate groups and never averaged.', 'Hy4 Flash lief über zwei Anbieter, Tencent und Fireworks. Das sind getrennte Gruppen, die nie gemittelt werden.'),
+      L('The FreeCAD server can run code that reads the whole test computer. Two runs looked at the verifier or at other results that way; both carry a note.', 'Über den FreeCAD-Server kann Code den ganzen Testrechner lesen. Zwei Läufe haben sich so den Prüfer oder andere Ergebnisse angesehen; beide tragen einen Hinweis.'),
+      L('The stair task checks the volume of the stair, but the brief does not state the thickness of the waist. Some runs fail only because of that.', 'Die Treppenaufgabe prüft das Volumen der Treppe, der Auftrag nennt aber die Dicke der Laufplatte nicht. Einige Läufe scheitern nur daran.'),
       L('For the free designs the checks cover only minimum requirements.', 'Bei den freien Entwürfen decken die Prüfungen nur Mindestanforderungen ab.'),
       L('Architectural quality is not judged.', 'Architektonische Qualität wird nicht bewertet.'),
     ].map(x => `<li>${x}</li>`).join('')}</ul></div>
     <div><h2>${L('Corrections', 'Korrekturen')}</h2><ul class="plain">${[
       L('22 December 2026: verifier 0.7 replaces 0.6. A failed gate check no longer sets the whole score to 0, it only rules out a pass.', '22. Dezember 2026: Prüfer 0.7 ersetzt 0.6. Eine nicht bestandene Tor-Prüfung setzt nicht mehr alles auf 0, sie schließt nur ein Bestehen aus.'),
-      L('23 December 2026: IFC4 loses 10 %, IFC2X3 20 %. Before, both scored 0. Runs of that day are scored with verifier 0.11.', '23. Dezember 2026: IFC4 verliert 10 %, IFC2X3 20 %. Vorher bekamen beide 0 Punkte. Läufe dieses Tages sind mit Prüfer 0.11 bewertet.'),
+      L('22 December 2026: IFC4 loses 10 %, IFC2X3 20 % (verifier 0.8 and 0.9). Before, both scored 0. The brief of these runs still said so, and a few agents delivered nothing for that reason.', '22. Dezember 2026: IFC4 verliert 10 %, IFC2X3 20 % (Prüfer 0.8 und 0.9). Vorher bekamen beide 0 Punkte. Im Auftrag dieser Läufe stand das noch so, und einige Agenten haben deshalb nichts abgegeben.'),
       L('23 December 2026: 56 FreeCAD runs were repeated, because a leftover recovery dialog had slowed the first ones down. The repeats replace them here.', '23. Dezember 2026: 56 FreeCAD-Läufe wurden wiederholt, weil ein offener Wiederherstellungsdialog die ersten gebremst hatte. Die Wiederholungen ersetzen sie hier.'),
+      L('24 December 2026: FreeCAD runs whose building parts were made by IfcOpenShell code inside FreeCAD, not by its own BIM tools, keep their score but have their own row, “FreeCAD, by IFC code”. Runs that used both stay with FreeCAD.', '24. Dezember 2026: FreeCAD-Läufe, deren Bauteile durch IfcOpenShell-Code in FreeCAD entstanden sind und nicht mit dessen BIM-Werkzeugen, behalten ihre Punkte, haben aber eine eigene Zeile „FreeCAD, per IFC-Code“. Läufe, die beides nutzten, bleiben bei FreeCAD.'),
+      L('25 December 2026: all runs from 21 December on were scored again with verifier 0.12, from the stored files.', '25. Dezember 2026: Alle Läufe ab dem 21. Dezember wurden aus den gespeicherten Dateien mit Prüfer 0.12 neu bewertet.'),
       L('Runs whose agent changed the file without the program score 0 and carry a note.', 'Läufe, in denen der Agent die Datei am Programm vorbei geändert hat, bekommen 0 Punkte und tragen einen Hinweis.'),
       L('Some runs in this data carry a note, for example that the test PC restarted during verification. They stay visible.', 'Einige Läufe in diesen Daten tragen einen Hinweis, zum Beispiel dass der Test-PC während der Prüfung neu startete. Sie bleiben sichtbar.'),
       L('When the verifier changes, stored files are scored again. Each run shows the version that scored it.', 'Ändert sich der Prüfer, werden gespeicherte Dateien neu bewertet. Jeder Lauf zeigt die Version, die ihn bewertet hat.'),
@@ -499,7 +509,7 @@ function route(keep = false) {
   $('#nav').innerHTML = NAV().map(([a, n]) => `<a href="#${a}" ${a === top ? 'aria-current="page"' : ''}>${n}</a>`).join('');
   const at = $('#nav [aria-current]'); if (at) $('#nav').scrollLeft = at.offsetLeft - 40;
   $('#draft').textContent = L('Pretest, December 2026. Few runs per cell, not a ranking.', 'Vortest, Dezember 2026. Wenige Läufe je Zelle, keine Rangliste.');
-  $('#foot').innerHTML = `${L('Data as of', 'Datenstand')} ${RUNS.map(r => r.date).sort().at(-1)}. <a href="data/runs.csv" download>${L('All runs as CSV', 'Alle Läufe als CSV')}</a>. ${L('Code under MIT, data and texts under CC BY 4.0.', 'Code unter MIT, Daten und Texte unter CC BY 4.0.')} <a href="https://github.com/max-sternal/bench.vibebim/issues">${L('Report a mistake on GitHub', 'Fehler auf GitHub melden')}</a>. ${L('This site sets no cookies and does no tracking.', 'Diese Seite setzt keine Cookies und misst keine Besuche.')}`;
+  $('#foot').innerHTML = `${L('Data as of', 'Datenstand')} ${RUNS.map(r => r.date).sort().at(-1)}. <a href="data/runs.csv" download>${L('All runs as CSV', 'Alle Läufe als CSV')}</a>. ${L('Code under MIT, data and texts under CC BY 4.0.', 'Code unter MIT, Daten und Texte unter CC BY 4.0.')} <a href="https://github.com/max-sternal/bench.vibebim/issues">${L('Report a mistake on GitHub', 'Fehler auf GitHub melden')}</a>. ${L('The programs and their sources are described in the', 'Die Programme und ihre Quellen beschreibt der')} <a href="https://atlas.vibebim.org/">VibeBIMAtlas</a>. ${L('This site sets no cookies and does no tracking.', 'Diese Seite setzt keine Cookies und misst keine Besuche.')}`;
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   const main = $('#main');
   ({ run: runPage, task: taskPage, tool: toolPage }[k] || PAGES[top])(main, id);
@@ -517,7 +527,7 @@ addEventListener('hashchange', () => route());
 
 const get = f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
 Promise.all(['data/runs.json', 'data/tasks.json', 'data/models.json', 'data/tools.json', 'suite.json'].map(get)).then(([runs, tasks_, models, tools, suite]) => {
-  RUNS = runs; TASKS = tasks_; TOOLS = tools; SUITE = suite; HAS3D = new Set(models);
+  RUNS = runs; TASKS = tasks_; TOOLS = tools; TOOLS.filter(t => t.name_de).forEach(t => { const en = t.name; Object.defineProperty(t, 'name', { get: () => L(en, t.name_de) }); }); SUITE = suite; HAS3D = new Set(models);
   RUNS.forEach(r => { r.group = groupOf(r); r.model3d = HAS3D.has(r.id); });
   const n = g => RUNS.filter(r => r.group === g).length;
   const at = g => ORDER.includes(g) ? ORDER.indexOf(g) : ORDER.length;
