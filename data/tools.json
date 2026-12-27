@@ -69,5 +69,12 @@
   "version": "0.2.1",
   "mcp": "VibeBIMBench adapter",
   "rule": "d"
+ },
+ {
+  "id": "creabim",
+  "name": "CreaBIM",
+  "version": "1.2.1",
+  "mcp": "CreaBIM MCP + VibeBIMBench adapter",
+  "rule": "a"
  }
 ]
