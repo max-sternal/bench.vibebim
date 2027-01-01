@@ -3,22 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VibeBIMBench</title>
-<meta name="description" content="Benchmark for BIM programs operated by AI agents: every run with its 3D model, measured checks and steps.">
+<title>VibeBIMBench: AI agents in BIM programs, measured</title>
+<meta name="description" content="1,986 runs of AI agents in 14 BIM programs: every run with its 3D model, its measured checks, cost and time. Pretest, December 2026.">
+<link rel="canonical" href="https://bench.vibebim.org/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VibeBIMBench">
+<meta property="og:title" content="VibeBIMBench: AI agents in BIM programs, measured">
+<meta property="og:description" content="1,986 runs in 14 BIM programs, each with its 3D model and its measured checks. Pretest, December 2026.">
+<meta property="og:url" content="https://bench.vibebim.org/">
+<meta property="og:image" content="https://bench.vibebim.org/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="vibebim.css">
 <link rel="stylesheet" href="style.css">
+<script>
+// The start page stands below as plain HTML. Other pages and the German text wait for app.js, so nothing jumps.
+let de = false; try { de = localStorage.getItem('vbb-lang') === 'de'; } catch (_) { /* storage blocked */ }
+if (de) document.documentElement.lang = 'de';
+if (de || location.hash.length > 1 && location.hash !== '#home') document.documentElement.classList.add('wait');
+</script>
+<noscript><style>.wait main { visibility: visible; } .film, .lang, .top nav { display: none; }</style></noscript>
 </head>
 <body>
-<div class="draft"><div class="wrap" id="draft">Pretest, December 2026. Few runs per cell, not a ranking.</div></div>
+<a class="skip" href="#main" onclick="document.getElementById('main').querySelector('h1').focus(); return false">Skip to content</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#home">VibeBIMBench</a>
-  <div class="lang seg" role="group" aria-label="Language / Sprache">
-    <button type="button" data-lang="en">EN</button><button type="button" data-lang="de">DE</button>
-  </div>
+  <a class="brand" href="#home"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><path class="o" d="M0 0h13v13H0z"/><path class="b" d="M17 0h13v13H17zM0 17h13v13H0z"/><path class="g" d="M17 17h13v13H17z"/></svg>VibeBIMBench</a>
+  <nav aria-label="Main" id="nav"><a href="#results">Results</a><a href="#tasks">Tasks</a><a href="#gallery">Gallery</a><a href="#method">Method</a><a href="#related">Related</a></nav>
+  <a class="sister" href="https://atlas.vibebim.org/"><span class="pre">VibeBIM</span>Atlas</a>
+  <div class="lang seg" role="group" aria-label="Language / Sprache"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></div>
 </div></header>
-<nav aria-label="Main"><div class="wrap" id="nav"></div></nav>
-<main id="main"><section><div class="wrap"><p>Loading runs …</p></div></section></main>
-<footer><div class="wrap"><div id="foot"></div><p style="margin-top:8px"><a href="imprint/">Impressum und Datenschutz / Imprint and privacy</a></p></div></footer>
+<main id="main">
+<div class="wrap hero">
+  <div>
+    <h1 tabindex="-1">How well do AI agents build in BIM programs?</h1>
+    <p class="sub">One written brief, many programs, one script that measures the finished IFC model.</p>
+    <p class="lead">Storeys and walls: reliable in 98 % of setups.<br>A whole house without a mistake: 5 %.</p>
+    <ul class="stats">
+      <li><a href="#results"><b>1,986</b><span>runs</span><span class="tag unsure">pretest</span></a></li>
+      <li><a href="#results"><b>14</b><span>programs</span></a></li>
+      <li><a href="#tasks"><b>21</b><span>tasks</span></a></li>
+      <li><a href="#method"><b>29,623</b><span>measured checks</span></a></li>
+    </ul>
+    <p class="cta"><a class="btn main" href="#results">Results</a><a class="btn" href="#gallery">3D gallery</a></p>
+  </div>
+  <figure class="film" data-film="film/bench"><video muted loop playsinline preload="none" controls aria-label="Film without sound: the runs, programs, models and tasks of the benchmark, with 3D models that agents built" data-de="Film ohne Ton: die Läufe, Programme, Modelle und Aufgaben des Benchmarks, mit 3D-Modellen, die Agenten gebaut haben"></video></figure>
+</div>
+<noscript><div class="wrap"><p>The result pages need JavaScript. <a href="data/runs.csv">All runs as CSV</a></p></div></noscript>
+</main>
+<footer><div class="wrap" id="foot"><span>Pretest, December 2026. Not a ranking.</span><a href="imprint/">Imprint and privacy</a></div></footer>
 <div class="tip" id="tip" hidden></div>
+<script src="film.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

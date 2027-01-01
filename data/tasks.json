@@ -83,7 +83,7 @@
   "checks": [
    [
     "G1-files",
-    "IFC model(s) delivered",
+    "First model delivered (a second model that is missing is read as the unchanged first one: step B not made)",
     "gate",
     1
    ],
@@ -119,9 +119,15 @@
    ],
    [
     "F2-volume-b",
-    "Step B: all three walls are 0.365 thick: 15.056",
+    "Step B: all three walls are 0.365 thick: 15.056. Counts only if the walls share a type that does not say another thickness: the change has to come from the type",
     "form",
     4
+   ],
+   [
+    "I1-type-thickness",
+    "Step B: where the type says a thickness itself (material layers, Width or Thickness), it says 0.365 (reported; a type that says nothing is no fault)",
+    "info",
+    0
    ],
    [
     "O1-type-a",
@@ -206,7 +212,7 @@
    ],
    [
     "F2-volume",
-    "Solid flight, volume between 0.60 and 1.70 m3 (waist 0.10 to 0.25)",
+    "Solid flight, volume between 0.35 m3 (the bare steps) and 5.67 m3 (solid down to the floor); the brief sets no waist",
     "form",
     1
    ],
@@ -431,7 +437,7 @@
   "checks": [
    [
     "G1-files",
-    "IFC model(s) delivered",
+    "First model delivered (a second model that is missing is read as the unchanged first one: step B not made)",
     "gate",
     1
    ],
@@ -686,7 +692,7 @@
   "checks": [
    [
     "G1-files",
-    "IFC model(s) delivered",
+    "First model delivered (a second model that is missing is read as the unchanged first one: step B not made)",
     "gate",
     1
    ],
@@ -1004,7 +1010,7 @@
    ],
    [
     "O13-stairwell",
-    "Floor slab over EG has a stairwell opening",
+    "Floor slab over EG is open above the flight (1.00 x 4.05), cut by an opening element or left out of the slab outline",
     "object",
     1
    ],

@@ -15,8 +15,8 @@
  },
  {
   "id": "freecad-ifc-code",
-  "name": "FreeCAD, by IFC code",
-  "name_de": "FreeCAD, per IFC-Code",
+  "name": "FreeCAD, via IfcOpenShell code",
+  "name_de": "FreeCAD, per IfcOpenShell-Code",
   "version": "26.3",
   "mcp": "neka-nat/freecad-mcp",
   "rule": "b"

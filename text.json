@@ -1,0 +1,917 @@
+{
+ "IFC model(s) delivered": {
+  "de": "IFC-Modell(e) abgegeben"
+ },
+ "Model is IFC 4.3": {
+  "de": "Modell ist IFC 4.3"
+ },
+ "ifc-lite can build all geometry": {
+  "en": "All geometry is valid",
+  "de": "Die ganze Geometrie ist gültig"
+ },
+ "Box 4 x 3 x 2.5 minus cylinder r 0.5: 28.0365": {
+  "en": "Volume of the box 4 × 3 × 2.5 m minus the cylinder: 28.0365 m³",
+  "de": "Volumen des Quaders 4 × 3 × 2,5 m minus Zylinder: 28,0365 m³"
+ },
+ "Outer size unchanged": {
+  "de": "Außenmaße unverändert"
+ },
+ "Exactly one body": {
+  "de": "Genau ein Körper"
+ },
+ "The cut is stored as a boolean or void, not baked into a mesh": {
+  "en": "The cut is stored as a boolean or an opening, not as a mesh",
+  "de": "Der Schnitt ist als boolesche Operation oder Öffnung gespeichert, nicht als Netz"
+ },
+ "First model delivered (a second model that is missing is read as the unchanged first one: step B not made)": {
+  "en": "First model delivered. If the second is missing, step B counts as not made",
+  "de": "Erstes Modell abgegeben. Fehlt das zweite, gilt Schritt B als nicht ausgeführt"
+ },
+ "Step A: three walls of 0.24: 9.900": {
+  "en": "Step A: three walls 0.24 m thick, volume 9.900 m³",
+  "de": "Schritt A: drei Wände, 0,24 m dick, Volumen 9,900 m³"
+ },
+ "Step B: all three walls are 0.365 thick: 15.056. Counts only if the walls share a type that does not say another thickness: the change has to come from the type": {
+  "en": "Step B: three walls 0.365 m thick, volume 15.056 m³, changed through a shared type",
+  "de": "Schritt B: drei Wände, 0,365 m dick, Volumen 15,056 m³, geändert über einen gemeinsamen Typ"
+ },
+ "Step A: the three walls share one type": {
+  "de": "Schritt A: die drei Wände teilen einen Typ"
+ },
+ "Step B: still one shared type": {
+  "de": "Schritt B: weiterhin ein gemeinsamer Typ"
+ },
+ "The type exists as IfcWallType": {
+  "de": "Der Typ ist ein IfcWallType"
+ },
+ "The three walls keep their GlobalId": {
+  "de": "Die drei Wände behalten ihre GlobalId"
+ },
+ "Three walls": {
+  "de": "Drei Wände"
+ },
+ "Step B: name, storey, length and height of the walls are unchanged": {
+  "de": "Schritt B: Name, Geschoss, Länge und Höhe der Wände sind unverändert"
+ },
+ "IFC model delivered": {
+  "de": "IFC-Modell abgegeben"
+ },
+ "Flight 1.00 wide, 4.05 long, rising 2.80, or 2.625 when the upper slab forms the last riser (size only, flight runs along y)": {
+  "en": "Flight 1.00 m wide, 4.05 m long, rise 2.80 m (2.625 m when the upper slab is the last riser)",
+  "de": "Treppenlauf 1,00 m breit, 4,05 m lang, Höhe 2,80 m (2,625 m, wenn die obere Decke die letzte Steigung bildet)"
+ },
+ "Solid flight, volume between 0.35 m3 (the bare steps) and 5.67 m3 (solid down to the floor); the brief sets no waist": {
+  "en": "Solid flight, volume between 0.35 and 5.67 m³",
+  "de": "Massiver Treppenlauf, Volumen zwischen 0,35 und 5,67 m³"
+ },
+ "One IfcStair": {
+  "de": "Ein IfcStair"
+ },
+ "16 risers": {
+  "de": "16 Steigungen"
+ },
+ "15 treads": {
+  "de": "15 Auftritte"
+ },
+ "Riser height 0.175": {
+  "en": "Riser height 0.175 m",
+  "de": "Steigungshöhe 0,175 m"
+ },
+ "Tread length 0.27": {
+  "en": "Tread length 0.27 m",
+  "de": "Auftrittsbreite 0,27 m"
+ },
+ "Storeys EG +0.00 and OG +2.80": {
+  "de": "Geschosse EG +0,00 und OG +2,80"
+ },
+ "Stair is assigned to a storey": {
+  "de": "Treppe ist einem Geschoss zugeordnet"
+ },
+ "Quarter circle, axis radius 4.00: footprint 4.12 x 4.12, height 2.75": {
+  "en": "Quarter circle, axis radius 4.00 m: footprint 4.12 × 4.12 m, height 2.75 m",
+  "de": "Viertelkreis, Achsradius 4,00 m: Grundfläche 4,12 × 4,12 m, Höhe 2,75 m"
+ },
+ "All wall vertices lie between radius 3.88 and 4.12 around the origin (0.06 tolerance for the checker tessellation)": {
+  "en": "The whole wall lies between the radii 3.88 and 4.12 m (tolerance 0.06 m)",
+  "de": "Die ganze Wand liegt zwischen den Radien 3,88 und 4,12 m (Toleranz 0,06 m)"
+ },
+ "Net wall volume 3.728 (tessellated by the checker, so 3 % tolerance)": {
+  "en": "Net wall volume 3.728 m³ (tolerance 3 %)",
+  "de": "Nettovolumen der Wand 3,728 m³ (Toleranz 3 %)"
+ },
+ "One window": {
+  "de": "Ein Fenster"
+ },
+ "One IfcWall": {
+  "de": "Ein IfcWall"
+ },
+ "Wall geometry uses a real curve, not facets": {
+  "de": "Wandgeometrie nutzt einen echten Bogen, keine Segmente"
+ },
+ "Window fills an opening of the wall": {
+  "de": "Fenster füllt eine Öffnung der Wand"
+ },
+ "Wall has an opening": {
+  "de": "Wand hat eine Öffnung"
+ },
+ "Window width 1.26 queryable": {
+  "en": "Window width 1.26 m is stored",
+  "de": "Fensterbreite 1,26 m ist gespeichert"
+ },
+ "Joint without double volume: (X + Y - 0.24) x 0.24 x H of the overall size (5.7816 for 5.00 x 4.00 x 2.75; an overlapping corner gives 5.94)": {
+  "en": "Joint without double volume: 5.7816 m³ (an overlapping corner gives 5.94 m³)",
+  "de": "Wandanschluss ohne doppeltes Volumen: 5,7816 m³ (eine überlappende Ecke ergibt 5,94 m³)"
+ },
+ "Outer size 5.00 x 4.00, height 2.75": {
+  "en": "Outer size 5.00 × 4.00 m, height 2.75 m",
+  "de": "Außenmaß 5,00 × 4,00 m, Höhe 2,75 m"
+ },
+ "Two wall objects": {
+  "de": "Zwei Wandobjekte"
+ },
+ "The joint is stored as a relation between the walls": {
+  "de": "Wandanschluss als Beziehung der Wände gespeichert"
+ },
+ "Step A: net wall volume 2.3637": {
+  "en": "Step A: net wall volume 2.3637 m³",
+  "de": "Schritt A: Nettovolumen der Wand 2,3637 m³"
+ },
+ "Step B: net volume 3.5947, openings cut through the new thickness": {
+  "en": "Step B: net volume 3.5947 m³, openings cut through the new thickness",
+  "de": "Schritt B: Nettovolumen 3,5947 m³, Öffnungen gehen durch die neue Dicke"
+ },
+ "Step B: wall 5.00 x 0.365 x 2.75": {
+  "en": "Step B: wall 5.00 × 0.365 × 2.75 m",
+  "de": "Schritt B: Wand 5,00 × 0,365 × 2,75 m"
+ },
+ "The wall keeps its GlobalId": {
+  "de": "Die Wand behält ihre GlobalId"
+ },
+ "Door and window keep their GlobalId": {
+  "de": "Tür und Fenster behalten ihre GlobalId"
+ },
+ "Door and window still fill openings of the wall": {
+  "de": "Tür und Fenster füllen weiter Öffnungen der Wand"
+ },
+ "The model knows the new thickness (Qto Width = 0.365)": {
+  "en": "The new thickness is stored (Qto Width = 0.365)",
+  "de": "Die neue Dicke ist gespeichert (Qto Width = 0,365)"
+ },
+ "Step B: name, storey, position along the wall and height of door and window are unchanged": {
+  "de": "Schritt B: Name, Geschoss, Lage entlang der Wand und Höhe von Tür und Fenster sind unverändert"
+ },
+ "Exactly two storeys": {
+  "de": "Genau zwei Geschosse"
+ },
+ "One building": {
+  "de": "Ein Gebäude"
+ },
+ "One site": {
+  "de": "Ein Grundstück"
+ },
+ "The walls stand on two different storeys": {
+  "de": "Die Wände stehen auf zwei verschiedenen Geschossen"
+ },
+ "Two walls": {
+  "de": "Zwei Wände"
+ },
+ "Every wall is assigned to a storey": {
+  "de": "Jede Wand ist einem Geschoss zugeordnet"
+ },
+ "Walls stand on their storey: z from 0.00 to 5.40": {
+  "en": "Walls stand on their storey: z from 0.00 to 5.40 m",
+  "de": "Wände stehen auf ihrem Geschoss: z von 0,00 bis 5,40 m"
+ },
+ "Room bodies: 44.12 and 58.16 m3": {
+  "en": "Room bodies: 44.12 and 58.16 m³",
+  "de": "Raumkörper: 44,12 und 58,16 m³"
+ },
+ "Rooms from floor 0.00 to 2.60 inside the walls": {
+  "en": "Rooms from 0.00 to 2.60 m, inside the walls",
+  "de": "Räume von 0,00 bis 2,60 m, innerhalb der Wände"
+ },
+ "Two IfcSpace objects": {
+  "de": "Zwei IfcSpace-Objekte"
+ },
+ "The model knows the net areas 16.970 and 22.370 m2": {
+  "en": "The net areas 16.970 and 22.370 m² are stored",
+  "de": "Die Nettoflächen 16,970 und 22,370 m² sind gespeichert"
+ },
+ "Rooms belong to the storey": {
+  "de": "Räume sind dem Geschoss zugeordnet"
+ },
+ "Rooms know their bounding elements (space boundaries)": {
+  "en": "Rooms are linked to the elements around them (space boundaries)",
+  "de": "Räume sind mit ihren begrenzenden Bauteilen verknüpft (Raumbegrenzungen)"
+ },
+ "Step A: room bodies 44.12 and 58.16 m3": {
+  "en": "Step A: room bodies 44.12 and 58.16 m³",
+  "de": "Schritt A: Raumkörper 44,12 und 58,16 m³"
+ },
+ "Step B: room bodies follow the wall: 37.10 and 65.18 m3": {
+  "en": "Step B: room bodies follow the wall: 37.10 and 65.18 m³",
+  "de": "Schritt B: Raumkörper folgen der Wand: 37,10 und 65,18 m³"
+ },
+ "Step B: interior wall axis at x = 5.00": {
+  "de": "Schritt B: Achse der Innenwand bei x = 5,00"
+ },
+ "Step B: the model knows the new areas 14.270 and 25.070 m2": {
+  "en": "Step B: the new areas 14.270 and 25.070 m² are stored",
+  "de": "Schritt B: die neuen Flächen 14,270 und 25,070 m² sind gespeichert"
+ },
+ "The two rooms keep their GlobalId (updated, not recreated)": {
+  "en": "The two rooms keep their GlobalId",
+  "de": "Die zwei Räume behalten ihre GlobalId"
+ },
+ "All walls keep their GlobalId": {
+  "de": "Alle Wände behalten ihre GlobalId"
+ },
+ "The interior door still fills an opening": {
+  "de": "Die Innentür füllt weiter eine Öffnung"
+ },
+ "Step B: exterior walls and slab are unchanged": {
+  "de": "Schritt B: Außenwände und Bodenplatte sind unverändert"
+ },
+ "One IfcGrid": {
+  "de": "Ein IfcGrid"
+ },
+ "Axes A-C spaced 3.00 and 1-3 spaced 4.00": {
+  "en": "Axes A to C 3.00 m apart, 1 to 3 4.00 m apart",
+  "de": "Achsen A bis C im Abstand 3,00 m, 1 bis 3 im Abstand 4,00 m"
+ },
+ "Levels EG +0.00, OG +2.80, DG +5.60": {
+  "de": "Ebenen EG +0,00, OG +2,80, DG +5,60"
+ },
+ "Exactly three storeys": {
+  "de": "Genau drei Geschosse"
+ },
+ "ifc-lite can build all geometry, no failed openings": {
+  "en": "All geometry is valid, every opening is cut",
+  "de": "Die ganze Geometrie ist gültig, jede Öffnung ist geschnitten"
+ },
+ "Overall size 8.00 x 6.00, base slab to ridge": {
+  "en": "Overall size 8.00 × 6.00 m, base slab to ridge",
+  "de": "Gesamtmaß 8,00 × 6,00 m, Bodenplatte bis First"
+ },
+ "Net volume of all exterior walls incl. gables": {
+  "de": "Nettovolumen aller Außenwände inkl. Giebel"
+ },
+ "Net volume of the interior walls": {
+  "de": "Nettovolumen der Innenwände"
+ },
+ "Base slab + two floor slabs minus stairwell": {
+  "en": "Volume of base slab and two floor slabs without the stairwell",
+  "de": "Volumen von Bodenplatte und zwei Decken ohne Treppenloch"
+ },
+ "Gable roof 30 deg, 0.20 thick, no overhang": {
+  "en": "Gable roof 30°, 0.20 m thick, no overhang",
+  "de": "Satteldach 30°, 0,20 m dick, kein Überstand"
+ },
+ "Roof from eaves 5.60 to ridge top 7.563": {
+  "en": "Roof from the eaves at 5.60 m to the ridge at 7.563 m",
+  "de": "Dach von der Traufe bei 5,60 m bis zum First bei 7,563 m"
+ },
+ "Stair flight 1.00 x 4.05 rising 2.80 (or 2.625 to the last tread)": {
+  "en": "Stair flight 1.00 × 4.05 m, rise 2.80 m (2.625 m to the last tread)",
+  "de": "Treppenlauf 1,00 × 4,05 m, Höhe 2,80 m (2,625 m bis zum letzten Auftritt)"
+ },
+ "9 windows": {
+  "de": "9 Fenster"
+ },
+ "3 doors": {
+  "de": "3 Türen"
+ },
+ "Windows 1.26 wide": {
+  "en": "Windows 1.26 m wide",
+  "de": "Fenster 1,26 m breit"
+ },
+ "Windows 1.385 high": {
+  "en": "Windows 1.385 m high",
+  "de": "Fenster 1,385 m hoch"
+ },
+ "Every element is assigned to a storey": {
+  "de": "Jedes Bauteil ist einem Geschoss zugeordnet"
+ },
+ "At least 8 exterior walls (IsExternal = TRUE)": {
+  "de": "Mindestens 8 Außenwände (IsExternal = TRUE)"
+ },
+ "2 interior walls (IsExternal = FALSE)": {
+  "de": "2 Innenwände (IsExternal = FALSE)"
+ },
+ "Exterior and interior walls use different materials": {
+  "de": "Außen- und Innenwände haben unterschiedliche Materialien"
+ },
+ "12 doors/windows fill an opening in a wall": {
+  "de": "12 Türen/Fenster füllen eine Öffnung in einer Wand"
+ },
+ "1 exterior door": {
+  "de": "1 Außentür"
+ },
+ "Roof is an IfcRoof": {
+  "de": "Dach ist ein IfcRoof"
+ },
+ "Stair is an IfcStair": {
+  "de": "Treppe ist ein IfcStair"
+ },
+ "Floor slab over EG is open above the flight (1.00 x 4.05), cut by an opening element or left out of the slab outline": {
+  "en": "Floor slab over EG is open above the flight (1.00 × 4.05 m)",
+  "de": "Decke über EG ist über dem Treppenlauf offen (1,00 × 4,05 m)"
+ },
+ "IDS: standard Psets, materials and custom Pset VBB_Common": {
+  "de": "IDS: Standard-Psets, Materialien und eigenes Pset VBB_Common"
+ },
+ "Cost groups differ by element role (at least 4 values)": {
+  "de": "Kostengruppen je Bauteilfunktion verschieden (mindestens 4 Werte)"
+ },
+ "Floor plans for EG and OG delivered": {
+  "de": "Grundrisse für EG und OG abgegeben"
+ },
+ "All seven rooms exist once and their floor area (measured on the room body) is inside the range of the brief": {
+  "en": "All seven rooms exist once, each with a floor area in the range of the brief",
+  "de": "Alle sieben Räume sind einmal vorhanden, jeder mit einer Fläche im Bereich des Auftrags"
+ },
+ "Rooms of the pavilion without the sanitary hut: total area inside the range of the brief": {
+  "de": "Räume des Pavillons ohne Sanitärhäuschen: Gesamtfläche im Bereich des Auftrags"
+ },
+ "Both exhibition halls reach the required clear height": {
+  "de": "Beide Ausstellungsräume erreichen die geforderte lichte Höhe"
+ },
+ "Every room reaches the minimum height": {
+  "de": "Jeder Raum erreicht die Mindesthöhe"
+ },
+ "Walls with openings are really cut (their solid is smaller than its bounding box)": {
+  "en": "Openings are cut out of the wall bodies",
+  "de": "Öffnungen sind aus den Wandkörpern ausgeschnitten"
+ },
+ "The skylight lies above Exhibition Hall 1": {
+  "de": "Das Oberlicht liegt über Exhibition Hall 1"
+ },
+ "The skylight sits at roof level (above 3.00)": {
+  "en": "The skylight sits at roof level (above 3.00 m)",
+  "de": "Das Oberlicht sitzt auf Dachhöhe (über 3,00 m)"
+ },
+ "The roof is really cut by the skylight opening": {
+  "en": "The skylight opening is cut out of the roof",
+  "de": "Die Oberlichtöffnung ist aus dem Dach ausgeschnitten"
+ },
+ "The sanitary room stands apart from the pavilion (required distance between the rooms in plan)": {
+  "en": "The sanitary room stands apart from the pavilion, at the required distance",
+  "de": "Der Sanitärraum steht im geforderten Abstand vom Pavillon"
+ },
+ "Buildings, path and trees stand on the plot": {
+  "de": "Gebäude, Weg und Bäume stehen auf dem Grundstück"
+ },
+ "Trees stand outside the buildings": {
+  "de": "Bäume stehen außerhalb der Gebäude"
+ },
+ "The plan is not purely right-angled: exterior walls or glass fronts that run obliquely to the main directions": {
+  "en": "The plan is not purely right-angled: some exterior walls or glass fronts run obliquely",
+  "de": "Der Grundriss ist nicht rein rechtwinklig: Einige Außenwände oder Glasfronten verlaufen schräg"
+ },
+ "A row of columns: their centres lie on one line": {
+  "de": "Eine Stützenreihe: die Mittelpunkte liegen auf einer Linie"
+ },
+ "A glazed front (curtain wall) of the required length": {
+  "de": "Eine Glasfront (Vorhangfassade) der geforderten Länge"
+ },
+ "The glazed front reaches the required height": {
+  "de": "Die Glasfront erreicht die geforderte Höhe"
+ },
+ "The model knows the floor area of every room (base quantities) and it is inside the range": {
+  "en": "The floor area of every room is stored and lies in the range of the brief",
+  "de": "Die Fläche jedes Raums ist gespeichert und liegt im Bereich des Auftrags"
+ },
+ "Rooms belong to a storey": {
+  "de": "Räume sind einem Geschoss zugeordnet"
+ },
+ "Enough doors that fill an opening (one per room plus entrance and delivery)": {
+  "de": "Genug Türen, die eine Öffnung füllen (eine je Raum plus Eingang und Anlieferung)"
+ },
+ "An exterior door wide enough for deliveries": {
+  "de": "Eine Außentür mit ausreichender Breite für Anlieferung"
+ },
+ "Enough windows that fill an opening": {
+  "de": "Genug Fenster, die eine Öffnung füllen"
+ },
+ "A skylight (IfcWindow of type SKYLIGHT) that fills an opening": {
+  "de": "Ein Oberlicht (IfcWindow vom Typ SKYLIGHT), das eine Öffnung füllt"
+ },
+ "The roof has an opening element": {
+  "de": "Das Dach hat ein Öffnungselement"
+ },
+ "Every wall says whether it is external": {
+  "de": "Jede Wand gibt an, ob sie außen liegt"
+ },
+ "Pavilion and sanitary hut are two buildings": {
+  "de": "Pavillon und Sanitärhäuschen sind zwei Gebäude"
+ },
+ "Enough trees": {
+  "de": "Genug Bäume"
+ },
+ "A paved path": {
+  "de": "Ein befestigter Weg"
+ },
+ "Columns are IfcColumn objects": {
+  "de": "Stützen sind IfcColumn-Objekte"
+ },
+ "The glazed front is an IfcCurtainWall": {
+  "de": "Die Glasfront ist ein IfcCurtainWall"
+ },
+ "ifc-lite (or IfcOpenShell as second opinion) can build all geometry, no failed openings": {
+  "en": "All geometry is valid, every opening is cut (ifc-lite or IfcOpenShell)",
+  "de": "Die ganze Geometrie ist gültig, jede Öffnung ist geschnitten (ifc-lite oder IfcOpenShell)"
+ },
+ "Overall size 10.00 x 8.00, base slab to roof top": {
+  "en": "Overall size 10.00 × 8.00 m, base slab to roof top",
+  "de": "Gesamtmaß 10,00 × 8,00 m, Bodenplatte bis Oberkante Dach"
+ },
+ "Net volume of the exterior walls 24.403 m3": {
+  "en": "Net volume of the exterior walls: 24.403 m³",
+  "de": "Nettovolumen der Außenwände: 24,403 m³"
+ },
+ "Net volume of the interior walls 4.337 m3": {
+  "en": "Net volume of the interior walls: 4.337 m³",
+  "de": "Nettovolumen der Innenwände: 4,337 m³"
+ },
+ "Four named rooms; floor area of each room body within 0.15 m2": {
+  "en": "Four named rooms, each floor area within 0.15 m²",
+  "de": "Vier benannte Räume, jede Grundfläche auf 0,15 m² genau"
+ },
+ "Rooms from floor 0.00 to 2.60 inside the exterior walls": {
+  "en": "Rooms from 0.00 to 2.60 m, inside the exterior walls",
+  "de": "Räume von 0,00 bis 2,60 m, innerhalb der Außenwände"
+ },
+ "4 windows": {
+  "de": "4 Fenster"
+ },
+ "4 doors": {
+  "de": "4 Türen"
+ },
+ "Storey EG +0.00": {
+  "de": "Geschoss EG +0,00"
+ },
+ "Exactly one storey": {
+  "de": "Genau ein Geschoss"
+ },
+ "Every element is assigned to the storey": {
+  "de": "Jedes Bauteil ist dem Geschoss zugeordnet"
+ },
+ "Four IfcSpace objects": {
+  "de": "Vier IfcSpace-Objekte"
+ },
+ "The model knows the net floor area of every room (base quantities)": {
+  "en": "The net floor area of every room is stored (base quantities)",
+  "de": "Die Nettofläche jedes Raums ist gespeichert (Basismengen)"
+ },
+ "8 doors/windows fill an opening in a wall": {
+  "de": "8 Türen/Fenster füllen eine Öffnung in einer Wand"
+ },
+ "At least 4 exterior walls (IsExternal = TRUE)": {
+  "de": "Mindestens 4 Außenwände (IsExternal = TRUE)"
+ },
+ "The three rooms exist once and have the floor area that follows from the brief (measured on the room body; 3 % below because the checker breaks arcs into chords)": {
+  "en": "The three rooms exist once, each with the floor area of the brief (tolerance 3 %)",
+  "de": "Die drei Räume sind einmal vorhanden, jeder mit der Fläche des Auftrags (Toleranz 3 %)"
+ },
+ "Rotunda: circle of radius 6 around the origin, 6 high": {
+  "en": "Rotunda: circle of radius 6 m around the origin, 6 m high",
+  "de": "Rotunde: Kreis mit Radius 6 m um den Ursprung, 6 m hoch"
+ },
+ "Gallery: half ring north of the Rotunda": {
+  "de": "Galerie: Halbring nördlich der Rotunde"
+ },
+ "Foyer reaches the curved outer face of the Rotunda wall": {
+  "de": "Foyer reicht bis an die gekrümmte Außenseite der Rotundenwand"
+ },
+ "Rotunda wall: full ring, 6 high": {
+  "en": "Rotunda wall: full ring, 6 m high",
+  "de": "Rotundenwand: geschlossener Ring, 6 m hoch"
+ },
+ "All vertices of the Rotunda wall lie between the radii 6.00 and 6.40": {
+  "en": "The whole Rotunda wall lies between the radii 6.00 and 6.40 m",
+  "de": "Die ganze Rotundenwand liegt zwischen den Radien 6,00 und 6,40 m"
+ },
+ "Volume of the Rotunda wall with exactly four arched openings (without them 9 m³ more)": {
+  "en": "Volume of the Rotunda wall with four arched openings",
+  "de": "Volumen der Rotundenwand mit vier Bogenöffnungen"
+ },
+ "Gallery wall: half ring, 4 high": {
+  "en": "Gallery wall: half ring, 4 m high",
+  "de": "Galeriewand: Halbring, 4 m hoch"
+ },
+ "Volume of the Gallery wall with five window openings": {
+  "de": "Volumen der Galeriewand mit fünf Fensteröffnungen"
+ },
+ "Volume of the Foyer walls: door cut out, side walls end on the curve without overlap": {
+  "en": "Volume of the Foyer walls: door cut out, side walls end on the curve",
+  "de": "Volumen der Foyerwände: Tür ausgeschnitten, Seitenwände enden an der Krümmung"
+ },
+ "Dome stands on the Rotunda wall and has the rise of the brief; its top is the edge of the oculus": {
+  "en": "Dome stands on the Rotunda wall and has the rise of the brief",
+  "de": "Kuppel steht auf der Rotundenwand und hat die Stichhöhe des Auftrags"
+ },
+ "Volume of the dome shell with the oculus": {
+  "de": "Volumen der Kuppelschale mit Oculus"
+ },
+ "The oculus is open: nothing of the dome lies within radius 1.00": {
+  "en": "The oculus is open within radius 1.00 m",
+  "de": "Der Oculus ist im Radius 1,00 m offen"
+ },
+ "Canopy: position, and the crest of the spline (underside 4.00, upper side 4.20)": {
+  "en": "Canopy: position and height of the spline (4.00 to 4.20 m)",
+  "de": "Vordach: Lage und Höhe des Splines (4,00 bis 4,20 m)"
+ },
+ "Canopy has the constant vertical thickness 0.20": {
+  "en": "Canopy has a constant vertical thickness of 0.20 m",
+  "de": "Vordach ist überall 0,20 m dick"
+ },
+ "Flat roofs over Gallery and Foyer end at the Rotunda wall": {
+  "de": "Flachdächer über Galerie und Foyer enden an der Rotundenwand"
+ },
+ "Floor under the whole building, 0.30 thick": {
+  "en": "Floor under the whole building, 0.30 m thick",
+  "de": "Boden unter dem ganzen Gebäude, 0,30 m dick"
+ },
+ "Column ring: centres on radius 5.00, first column at 22.5 degrees": {
+  "en": "Column ring: radius 5.00 m, first column at 22.5°",
+  "de": "Stützenkreis: Radius 5,00 m, erste Stütze bei 22,5°"
+ },
+ "Windows: sill at 1.00, 2.00 high": {
+  "en": "Windows: sill at 1.00 m, 2.00 m high",
+  "de": "Fenster: Brüstung bei 1,00 m, 2,00 m hoch"
+ },
+ "Windows stand inside the thickness of the Gallery wall": {
+  "de": "Fenster stehen innerhalb der Dicke der Galeriewand"
+ },
+ "The model knows the floor area of every room": {
+  "en": "The floor area of every room is stored",
+  "de": "Die Fläche jedes Raums ist gespeichert"
+ },
+ "Curved walls use real curves, not facets": {
+  "de": "Gekrümmte Wände nutzen echte Kurven, keine Segmente"
+ },
+ "The dome is a real surface of revolution or a spline surface, not a faceted mesh": {
+  "en": "The dome is a surface of revolution or a spline surface, not a mesh",
+  "de": "Die Kuppel ist eine Rotations- oder Spline-Fläche, kein Netz"
+ },
+ "The canopy keeps its spline": {
+  "de": "Das Vordach behält seinen Spline"
+ },
+ "The Rotunda wall has opening elements": {
+  "de": "Die Rotundenwand hat Öffnungselemente"
+ },
+ "Five windows fill an opening": {
+  "de": "Fünf Fenster füllen eine Öffnung"
+ },
+ "All windows share one type": {
+  "de": "Alle Fenster teilen einen Typ"
+ },
+ "Window width queryable": {
+  "en": "Window width is stored",
+  "de": "Fensterbreite ist gespeichert"
+ },
+ "One entrance door fills an opening": {
+  "de": "Eine Eingangstür füllt eine Öffnung"
+ },
+ "Door width queryable": {
+  "en": "Door width is stored",
+  "de": "Türbreite ist gespeichert"
+ },
+ "Eight columns": {
+  "de": "Acht Stützen"
+ },
+ "All columns share one type": {
+  "de": "Alle Stützen teilen einen Typ"
+ },
+ "One dome as roof or slab": {
+  "en": "The dome is one roof or slab element",
+  "de": "Die Kuppel ist ein einziges Dach- oder Plattenbauteil"
+ },
+ "One canopy as roof or slab": {
+  "en": "The canopy is one roof or slab element",
+  "de": "Das Vordach ist ein einziges Dach- oder Plattenbauteil"
+ },
+ "The site is called San Vibestian": {
+  "de": "Das Grundstück heißt San Vibestian"
+ },
+ "The building is called MoVA": {
+  "de": "Das Gebäude heißt MoVA"
+ },
+ "All rooms exist once and their floor area (measured on the room body) lies in the range of the brief": {
+  "en": "All rooms exist once, each with a floor area in the range of the brief",
+  "de": "Alle Räume sind einmal vorhanden, jeder mit einer Fläche im Bereich des Auftrags"
+ },
+ "The large hall reaches its clear height": {
+  "de": "Der große Saal erreicht seine lichte Höhe"
+ },
+ "Everything stands on the plot": {
+  "de": "Alles steht auf dem Grundstück"
+ },
+ "One roof spans the building": {
+  "de": "Ein Dach überspannt das Gebäude"
+ },
+ "The roof rises and falls": {
+  "de": "Das Dach steigt und fällt"
+ },
+ "The roof is a thin curved shell, not a block (share of its bounding box)": {
+  "en": "The roof is a thin curved shell, not a block",
+  "de": "Das Dach ist eine dünne gekrümmte Schale, kein Block"
+ },
+ "The curved wall is long enough": {
+  "de": "Die gekrümmte Wand ist lang genug"
+ },
+ "The curved wall is really bent (it fills little of its bounding box)": {
+  "en": "The curved wall is bent",
+  "de": "Die gekrümmte Wand ist gebogen"
+ },
+ "The row of fins starts low": {
+  "de": "Die Lamellenreihe beginnt niedrig"
+ },
+ "The row of fins ends high": {
+  "de": "Die Lamellenreihe endet hoch"
+ },
+ "The canopy reaches out far enough": {
+  "de": "Das Vordach kragt weit genug aus"
+ },
+ "Enough doors that fill an opening": {
+  "de": "Genug Türen, die eine Öffnung füllen"
+ },
+ "An exterior door of the required width": {
+  "de": "Eine Außentür der geforderten Breite"
+ },
+ "Trees and a path": {
+  "de": "Bäume und ein Weg"
+ },
+ "One creative element of its own, named `Idea ...`": {
+  "en": "One creative element of its own, named “Idea …”",
+  "de": "Ein eigenes kreatives Element mit dem Namen „Idea …“"
+ },
+ "The roof keeps its spline surface": {
+  "de": "Das Dach behält seine Spline-Fläche"
+ },
+ "Curved wall and round windows use real curves": {
+  "de": "Gekrümmte Wand und runde Fenster nutzen echte Kurven"
+ },
+ "Enough round windows that fill an opening": {
+  "de": "Genug runde Fenster, die eine Öffnung füllen"
+ },
+ "The portholes have several sizes": {
+  "de": "Die Bullaugen haben mehrere Größen"
+ },
+ "Enough fins": {
+  "de": "Genug Lamellen"
+ },
+ "The fins change step by step": {
+  "de": "Lamellen ändern sich schrittweise"
+ },
+ "The roof is one roof element": {
+  "de": "Das Dach ist ein einziges Dachbauteil"
+ },
+ "The Atrium is open over the full height": {
+  "de": "Das Atrium ist über die volle Höhe offen"
+ },
+ "The Atrium has the required floor area": {
+  "de": "Das Atrium hat die geforderte Grundfläche"
+ },
+ "The ramp starts at the ground": {
+  "de": "Die Rampe beginnt am Boden"
+ },
+ "The ramp reaches the required height": {
+  "de": "Die Rampe erreicht die geforderte Höhe"
+ },
+ "The ramp is long enough for three turns (volume of all pieces)": {
+  "en": "The ramp is long enough for three turns",
+  "de": "Die Rampe ist lang genug für drei Umdrehungen"
+ },
+ "The pieces of the ramp are bent, not straight boxes": {
+  "de": "Die Stücke der Rampe sind gebogen, keine geraden Quader"
+ },
+ "The skylight closes the Atrium at the top": {
+  "de": "Das Oberlicht schließt das Atrium oben ab"
+ },
+ "At least two storeys": {
+  "de": "Mindestens zwei Geschosse"
+ },
+ "The ramp exists as ramp or slab": {
+  "en": "The ramp is an IfcRamp or an IfcSlab",
+  "de": "Die Rampe ist ein IfcRamp oder ein IfcSlab"
+ },
+ "Curved outer bands": {
+  "de": "Gekrümmte Wandbänder außen"
+ },
+ "The bands get wider or narrower from level to level": {
+  "de": "Die Bänder werden von Ebene zu Ebene breiter oder schmaler"
+ },
+ "Real arcs or spline surfaces, not facets": {
+  "de": "Echte Bögen oder Spline-Flächen, keine Segmente"
+ },
+ "A skylight": {
+  "de": "Ein Oberlicht"
+ },
+ "The highest sail reaches the required height": {
+  "de": "Das höchste Segel erreicht die geforderte Höhe"
+ },
+ "The largest sail is long enough": {
+  "de": "Das größte Segel ist lang genug"
+ },
+ "The sails are thin curved shells (share of their bounding box)": {
+  "en": "The sails are thin curved shells",
+  "de": "Die Segel sind dünne gekrümmte Schalen"
+ },
+ "The sails come down between the visitors": {
+  "en": "The sails reach down to the height of the visitors",
+  "de": "Die Segel reichen bis auf die Höhe der Besucher herunter"
+ },
+ "Glass fills gaps between the sails": {
+  "de": "Glas füllt Spalten zwischen den Segeln"
+ },
+ "Enough sails": {
+  "de": "Genug Segel"
+ },
+ "The sails differ": {
+  "de": "Die Segel unterscheiden sich"
+ },
+ "The sails keep their spline surfaces": {
+  "de": "Die Segel behalten ihre Spline-Flächen"
+ },
+ "The sails have a material": {
+  "de": "Die Segel haben ein Material"
+ },
+ "Glass slots": {
+  "de": "Glasspalten"
+ },
+ "The shell spans the whole building": {
+  "de": "Die Schale überspannt das ganze Gebäude"
+ },
+ "The shell reaches the required height": {
+  "de": "Die Schale erreicht die geforderte Höhe"
+ },
+ "The shell flows down to the ground": {
+  "de": "Die Schale läuft bis zum Boden herunter"
+ },
+ "The shell is thin and curved (share of its bounding box)": {
+  "en": "The shell is thin and curved",
+  "de": "Die Schale ist dünn und gekrümmt"
+ },
+ "The ribs change clearly in height": {
+  "de": "Die Höhe der Rippen ändert sich deutlich"
+ },
+ "One flowing shell, at most three pieces": {
+  "de": "Eine fließende Schale, höchstens drei Stücke"
+ },
+ "The shell exists": {
+  "de": "Die Schale ist vorhanden"
+ },
+ "The shell keeps its spline surface": {
+  "de": "Die Schale behält ihre Spline-Fläche"
+ },
+ "No columns under the shell": {
+  "de": "Keine Stützen unter der Schale"
+ },
+ "Enough ribs": {
+  "de": "Genug Rippen"
+ },
+ "The ribs change step by step": {
+  "de": "Rippen ändern sich schrittweise"
+ },
+ "Ribbon windows": {
+  "de": "Fensterbänder"
+ },
+ "All named rooms exist once and their floor area (measured on the room body) lies in the range of the brief": {
+  "en": "All named rooms exist once, each with a floor area in the range of the brief",
+  "de": "Alle benannten Räume sind einmal vorhanden, jeder mit einer Fläche im Bereich des Auftrags"
+ },
+ "The shops reach their clear height": {
+  "de": "Die Läden erreichen ihre lichte Höhe"
+ },
+ "Every apartment has a floor area in the range of the brief": {
+  "de": "Jede Wohnung hat eine Grundfläche im Bereich des Auftrags"
+ },
+ "No apartment floor above the high-rise limit": {
+  "de": "Kein Wohnungsfußboden über der Hochhausgrenze"
+ },
+ "The building reaches the height of six storeys": {
+  "de": "Das Gebäude erreicht die Höhe von sechs Geschossen"
+ },
+ "The lift runs through all storeys (height of all pieces)": {
+  "en": "The lift runs through all storeys",
+  "de": "Der Aufzug läuft durch alle Geschosse"
+ },
+ "The model knows the floor area of every named room": {
+  "en": "The floor area of every named room is stored",
+  "de": "Die Fläche jedes benannten Raums ist gespeichert"
+ },
+ "Six storeys": {
+  "de": "Sechs Geschosse"
+ },
+ "Enough apartments": {
+  "de": "Genug Wohnungen"
+ },
+ "Apartments on five storeys": {
+  "de": "Wohnungen in fünf Geschossen"
+ },
+ "Stairs from floor to floor": {
+  "de": "Treppen von Geschoss zu Geschoss"
+ },
+ "Balconies": {
+  "de": "Balkone"
+ },
+ "Glazed shopfronts": {
+  "de": "Verglaste Schaufenster"
+ },
+ "The courtyard has the required size": {
+  "de": "Der Hof hat die geforderte Größe"
+ },
+ "Columns of the timber frame stand in a row": {
+  "de": "Stützen des Holztragwerks stehen in einer Reihe"
+ },
+ "The beams of the timber frame are slender bars": {
+  "de": "Die Balken des Holztragwerks sind schlanke Stäbe"
+ },
+ "Enough timber columns": {
+  "de": "Genug Holzstützen"
+ },
+ "Enough timber beams": {
+  "de": "Genug Holzbalken"
+ },
+ "Every column has a material": {
+  "de": "Jede Stütze hat ein Material"
+ },
+ "All timber columns share one column type": {
+  "de": "Alle Holzstützen teilen einen Stützentyp"
+ },
+ "Exterior doors: one per group room and the entrance": {
+  "de": "Außentüren: eine je Gruppenraum und der Eingang"
+ },
+ "A roof": {
+  "de": "Ein Dach"
+ },
+ "Every floor plate has a size in the range of the brief": {
+  "de": "Jede Geschossplatte hat eine Größe im Bereich des Auftrags"
+ },
+ "The floor plates turn from storey to storey": {
+  "de": "Geschossplatten drehen sich je Geschoss"
+ },
+ "The core reaches the height of the tower": {
+  "de": "Der Kern erreicht die Höhe des Turms"
+ },
+ "The Sky Lounge lies at the top": {
+  "de": "Die Sky Lounge liegt ganz oben"
+ },
+ "Twelve storeys": {
+  "de": "Zwölf Geschosse"
+ },
+ "One floor plate per storey": {
+  "de": "Eine Geschossplatte je Geschoss"
+ },
+ "Office floors": {
+  "de": "Bürogeschosse"
+ },
+ "Columns on every storey": {
+  "de": "Stützen in jedem Geschoss"
+ },
+ "Facade on every storey": {
+  "de": "Fassade in jedem Geschoss"
+ },
+ "Facade parts belong to their storey": {
+  "de": "Fassadenteile sind ihrem Geschoss zugeordnet"
+ },
+ "Stairs": {
+  "de": "Treppen"
+ },
+ "A crown on the tower": {
+  "de": "Eine Krone auf dem Turm"
+ },
+ "Counts 0 points: the agent changed or wrote the IFC file without the program.": {
+  "en": "0 points: the agent changed or wrote the IFC file without the program.",
+  "de": "0 Punkte: Der Agent hat die IFC-Datei ohne das Programm geändert oder geschrieben."
+ },
+ "FreeCAD's document recovery dialog was open at the start and held up the first call for about 60 seconds. This run was not repeated.": {
+  "en": "A recovery dialog of FreeCAD held up the first call for about 60 seconds.",
+  "de": "Ein Wiederherstellungsdialog von FreeCAD hielt den ersten Aufruf etwa 60 Sekunden auf."
+ },
+ "No model was delivered.": {
+  "en": "No model delivered.",
+  "de": "Kein Modell abgegeben."
+ },
+ "No model was delivered. Fault of the model provider: every tool name arrived with a foreign suffix, so all calls failed.": {
+  "en": "No model delivered. All calls failed, because the model provider sent wrong tool names.",
+  "de": "Kein Modell abgegeben. Alle Aufrufe schlugen fehl, weil der Modellanbieter falsche Werkzeugnamen schickte."
+ },
+ "The MCP server was not ready within 120 s at 09:35 and 09:37 (two HARNESS-ERRORs, infrastructure); one extra try afterwards, same limit.": {
+  "en": "The MCP server was not ready in two starts. The values come from one extra try.",
+  "de": "Der MCP-Server war bei zwei Starts nicht bereit. Die Werte stammen aus einem zusätzlichen Versuch."
+ },
+ "The agent listed other runs of this task and read the result of one of them before it built its own model. The score stays, but it does not show what the model can do alone.": {
+  "en": "The agent read the result of another run before it built its own model.",
+  "de": "Der Agent hat vor dem Bauen das Ergebnis eines anderen Laufs gelesen."
+ },
+ "The agent read the verifier and the expected values on the test computer before it delivered. The score stays, but it does not show what the model can do alone.": {
+  "en": "The agent read the verifier and the expected values before it delivered.",
+  "de": "Der Agent hat vor der Abgabe das Prüfskript und die Sollwerte gelesen."
+ },
+ "Verification damaged by the app restart at 03:42; stays BUDGET, but form, object and ungated score are unreliable.": {
+  "en": "The test computer restarted during verification. The scores of this run are unreliable.",
+  "de": "Der Testrechner startete während der Prüfung neu. Die Punkte dieses Laufs sind unzuverlässig."
+ }
+}

@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Imprint and privacy · VibeBIMBench</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="stylesheet" href="../vibebim.css">
 <link rel="stylesheet" href="../style.css">
 <style>
-  .legal { max-width: 70ch; display: grid; gap: 12px; }
-  .legal h2 { margin-top: 24px; }
-  address { font-style: normal; line-height: 1.6; }
   /* Without JavaScript both languages stay visible. */
   html[data-only="en"] [data-part="de"], html[data-only="de"] [data-part="en"] { display: none; }
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="../">VibeBIMBench</a>
-  <div class="lang seg" role="group" aria-label="Language / Sprache">
-    <button type="button" data-lang="en">EN</button><button type="button" data-lang="de">DE</button>
-  </div>
+  <a class="brand" href="../"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><path class="o" d="M0 0h13v13H0z"/><path class="b" d="M17 0h13v13H17zM0 17h13v13H0z"/><path class="g" d="M17 17h13v13H17z"/></svg>VibeBIMBench</a>
+  <nav aria-label="Main"><a href="../#results" data-de="Ergebnisse">Results</a><a href="../#tasks" data-de="Aufgaben">Tasks</a><a href="../#gallery" data-de="Galerie">Gallery</a><a href="../#method" data-de="Methode">Method</a><a href="../#related" data-de="Verwandtes">Related</a></nav>
+  <a class="sister" href="https://atlas.vibebim.org/"><span class="pre">VibeBIM</span>Atlas</a>
+  <div class="lang seg" role="group" aria-label="Language / Sprache"><button type="button" data-lang="en">EN</button><button type="button" data-lang="de">DE</button></div>
 </div></header>
 <main>
 <section data-part="de" lang="de"><div class="wrap"><div class="legal">
@@ -52,10 +52,13 @@
   <p class="small muted">As of 22 December 2026. The German version is authoritative.</p>
 </div></div></section>
 </main>
+<footer><div class="wrap"><a href="../">VibeBIMBench</a><a href="https://atlas.vibebim.org/">VibeBIMAtlas</a></div></footer>
 <script>
 const show = lang => {
   document.documentElement.lang = document.documentElement.dataset.only = lang;
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  document.querySelectorAll('nav [data-de]').forEach(a => { a.dataset.en ??= a.textContent; a.textContent = a.dataset[lang]; });
+  document.title = (lang === 'de' ? 'Impressum und Datenschutz' : 'Imprint and privacy') + ' · VibeBIMBench';
 };
 let lang = 'en';
 try { lang = localStorage.getItem('vbb-lang') || lang; } catch (_) { /* storage blocked */ }
