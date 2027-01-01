@@ -221,7 +221,7 @@
  },
  "The two rooms keep their GlobalId (updated, not recreated)": {
   "en": "The two rooms keep their GlobalId",
-  "de": "Die zwei Räume behalten ihre GlobalId"
+  "de": "Die beiden Räume behalten ihre GlobalId"
  },
  "All walls keep their GlobalId": {
   "de": "Alle Wände behalten ihre GlobalId"
@@ -523,7 +523,7 @@
  },
  "Canopy has the constant vertical thickness 0.20": {
   "en": "Canopy has a constant vertical thickness of 0.20 m",
-  "de": "Vordach ist überall 0,20 m dick"
+  "de": "Vordach ist senkrecht gemessen überall 0,20 m dick"
  },
  "Flat roofs over Gallery and Foyer end at the Rotunda wall": {
   "de": "Flachdächer über Galerie und Foyer enden an der Rotundenwand"

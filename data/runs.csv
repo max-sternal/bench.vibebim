@@ -1,4 +1,4 @@
-id,tool,task,model,effort,harness,run,round,status,score,form,object,usd,sec,turns,calls,tok_in,tok_out,mode,note,date,verifier,model3d
+id,tool,task,model,effort,harness,run,round,status,score,form,object,usd,sec,turns,calls,tok_in,tok_out,mode,note,date,verifier,delivered
 blender-bonsai-REL-T01-claude-sonnet-5-6-high-1,blender-bonsai,REL-T01,claude-sonnet-5-6,high,pi,1,2026-12-21-sonnet-5-6/central-high,PASS,1.0,1.0,1.0,0.214409,80.29,10,12,599675,8357,code,,2026-12-21,0.14,True
 freecad-REL-T01-claude-sonnet-5-6-high-1,freecad,REL-T01,claude-sonnet-5-6,high,pi,1,2026-12-23-freecad/central-high,PARTIAL,0.8667,1.0,0.6667,0.184481,225.52,11,12,238809,9591,code,,2026-12-23,0.14,True
 ifc-lite-REL-T01-claude-sonnet-5-6-high-1,ifc-lite,REL-T01,claude-sonnet-5-6,high,pi,1,2026-12-21-sonnet-5-6/central-high,PASS,1.0,1.0,1.0,0.242037,82.15,18,28,1110622,8138,code,,2026-12-21,0.14,True

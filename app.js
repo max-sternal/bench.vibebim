@@ -273,6 +273,7 @@ function scatter() {
 /* ---------- program page ---------- */
 function toolPage(main, id) {
   const t = tool(id); if (!t) return home(main);
+  const mcp = t.mcp.replace(', shortened tool list', ''); // shown as a tag
   const all = RUNS.filter(r => r.tool === id), groups = GROUPS.filter(g => all.some(r => r.group === g)), g = groups.includes(state.group) ? state.group : groups[0];
   const rs = all.filter(r => r.group === g), meshes = TASKS.map(k => find({ tool: id, task: k.id, group: g }).find(r => r.model3d)).filter(Boolean);
   const rule = { a: L('open source, own MCP server', 'Open Source, eigener MCP-Server'), b: L('open source, MCP server from the community', 'Open Source, MCP-Server aus der Community'), c: L('closed source, own MCP server', 'Closed Source, eigener MCP-Server'), d: L('open source, adapter by VibeBIMBench', 'Open Source, Adapter von VibeBIMBench') }[t.rule] || L('IFC library, baseline without a program', 'IFC-Bibliothek, Vergleich ohne Programm');
@@ -283,7 +284,7 @@ function toolPage(main, id) {
     <p class="crumb"><a href="#results">${L('Results', 'Ergebnisse')}</a></p>
     <h1 tabindex="-1">${esc(t.name)}</h1>
     <p class="tags">${tag(L('pretest', 'Vortest'), true)}${IFC4_ONLY.includes(id) ? tag(L('IFC4 only, max. 0.90', 'nur IFC4, max. 0,90')) : ''}${id === BY_CODE ? tag(L('parts made by IfcOpenShell code, not by FreeCAD tools', 'Bauteile per IfcOpenShell-Code, nicht mit FreeCAD-Werkzeugen')) : ''}${SERVER_ONLY_CORE.includes(id) ? tag(L('shortened tool list', 'gekürzte Werkzeugliste')) : ''}</p>
-    <dl class="meta">${[[L('Runs', 'Läufe'), nf(all.length, 0)], [L('Passed', 'Bestanden'), nf(passes(all), 0)], [L('Version', 'Version'), t.version], [L('MCP server', 'MCP-Server'), t.mcp], [L('Access', 'Zugang'), rule]].map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+    <dl class="meta">${[[L('Runs', 'Läufe'), nf(all.length, 0)], [L('Passed', 'Bestanden'), nf(passes(all), 0)], [L('Version', 'Version'), t.version], [L('MCP server', 'MCP-Server'), L(mcp, mcp.replace('VibeBIMBench adapter', 'VibeBIMBench-Adapter'))], [L('Access', 'Zugang'), rule]].map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
     ${id === 'freecad' ? `<p class="small" style="margin-top:12px"><a href="#tool-${BY_CODE}">${L('FreeCAD runs built with IfcOpenShell code', 'FreeCAD-Läufe mit IfcOpenShell-Code')}</a></p>` : ''}
   </div></section>
   ${able.length ? `<section><div class="wrap"><h2>${L('Abilities', 'Fähigkeiten')}</h2><p class="sub">${L('Reliable setups of this program, models in focus only.', 'Verlässliche Setups dieses Programms, nur Modelle im Fokus.')}</p>
