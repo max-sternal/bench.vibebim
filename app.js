@@ -270,6 +270,10 @@ function scatter() {
   plotWatch?.disconnect(); plotWatch = new ResizeObserver(draw); plotWatch.observe(svg);
 }
 
+/* ---------- reports: GitHub forms of .github/ISSUE_TEMPLATE, fields filled in by id ---------- */
+const REPORT = () => L('Missing or outdated? Report it', 'Etwas fehlt oder ist veraltet? Melden');
+const report = (form, fields) => 'https://github.com/max-sternal/bench.vibebim/issues/new' + (form ? '?' + esc(new URLSearchParams({ template: form + '.yml', ...fields })) : '/choose');
+
 /* ---------- program page ---------- */
 function toolPage(main, id) {
   const t = tool(id); if (!t) return home(main);
@@ -286,6 +290,7 @@ function toolPage(main, id) {
     <p class="tags">${tag(L('pretest', 'Vortest'), true)}${IFC4_ONLY.includes(id) ? tag(L('IFC4 only, max. 0.90', 'nur IFC4, max. 0,90')) : ''}${id === BY_CODE ? tag(L('parts made by IfcOpenShell code, not by FreeCAD tools', 'Bauteile per IfcOpenShell-Code, nicht mit FreeCAD-Werkzeugen')) : ''}${SERVER_ONLY_CORE.includes(id) ? tag(L('shortened tool list', 'gekürzte Werkzeugliste')) : ''}</p>
     <dl class="meta">${[[L('Runs', 'Läufe'), nf(all.length, 0)], [L('Passed', 'Bestanden'), nf(passes(all), 0)], [L('Version', 'Version'), t.version], [L('MCP server', 'MCP-Server'), L(mcp, mcp.replace('VibeBIMBench adapter', 'VibeBIMBench-Adapter'))], [L('Access', 'Zugang'), rule]].map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
     ${id === 'freecad' ? `<p class="small" style="margin-top:12px"><a href="#tool-${BY_CODE}">${L('FreeCAD runs built with IfcOpenShell code', 'FreeCAD-Läufe mit IfcOpenShell-Code')}</a></p>` : ''}
+    <p class="small" style="margin-top:12px"><a href="${report('outdated', { title: 'Outdated: ' + t.name, tool: t.name, shown: t.version })}">${REPORT()}</a></p>
   </div></section>
   ${able.length ? `<section><div class="wrap"><h2>${L('Abilities', 'Fähigkeiten')}</h2><p class="sub">${L('Reliable setups of this program, models in focus only.', 'Verlässliche Setups dieses Programms, nur Modelle im Fokus.')}</p>
     <div class="found" style="margin-top:16px">${list(L('In all setups', 'In allen Setups'), x => x.k === x.n)}${list(L('In some setups', 'In einigen Setups'), x => x.k && x.k < x.n)}${list(L('In no setup', 'In keinem Setup'), x => !x.k)}</div></div></section>` : ''}
@@ -411,6 +416,7 @@ async function runPage(main, id) {
       <div class="tools" id="vt"></div>
       <p class="small muted" id="pick" aria-live="polite"></p>
       ${detail.ifc?.offered === false ? `<p class="small muted">${L(`IFC file: ${nf(detail.ifc.bytes / 1e6, 0)} MB, no download`, `IFC-Datei: ${nf(detail.ifc.bytes / 1e6, 0)} MB, kein Download`)}</p>` : detail.ifc ? `<p class="small"><a href="data/ifc/${r.id}.ifc" download>${L('Download the IFC file', 'IFC-Datei herunterladen')}</a> (${nf(detail.ifc.bytes / 1024, 0)} KB)</p>` : ''}
+      <p class="small"><a href="${report('result', { title: `Result: ${brief(tl)}, ${short(r.task)}, run ${r.run}`, run: r.id })}">${L('Mistake in this run? Report it', 'Fehler in diesem Lauf? Melden')}</a></p>
     </div>
     <div class="panel"><h2>${L('Checks', 'Prüfungen')}</h2><p class="small muted">${L('Select a check: its elements light up in the model.', 'Prüfung auswählen: Ihre Bauteile leuchten im Modell auf.')}</p>
       <ul class="checks">${groups.map(([g, cs]) => `<li><h3>${group(g)} <span class="muted small num">${g === 'missed' ? cs.length : g === 'gate' ? '' : nf(g === 'form' ? r.form ?? 0 : r.object ?? 0, 2)}</span></h3></li>${cs.map(row).join('')}`).join('')}</ul></div>
@@ -680,7 +686,7 @@ function route(keep = false) {
   $('#nav').innerHTML = NAV().map(([a, n]) => `<a href="#${a}" ${a === top ? 'aria-current="page"' : ''}>${n}</a>`).join('');
   const at = $('#nav [aria-current]'), nav = $('#nav'); if (at && at.offsetLeft - nav.offsetLeft + at.offsetWidth > nav.clientWidth) nav.scrollLeft = nav.scrollWidth;
   const dates = RUNS.map(r => r.date).sort();
-  $('#foot').innerHTML = `<span>${L('Pretest', 'Vortest')}, ${span(dates[0], dates.at(-1))}. ${L('Not a ranking.', 'Keine Rangliste.')}</span><a href="data/runs.csv" download>${L('All runs as CSV', 'Alle Läufe als CSV')}</a><a href="https://github.com/max-sternal/bench.vibebim/issues">${L('Report a mistake', 'Fehler melden')}</a><span>${L('Code MIT, data and texts CC BY 4.0', 'Code MIT, Daten und Texte CC BY 4.0')}</span><a href="imprint/">${L('Imprint and privacy', 'Impressum und Datenschutz')}</a>`;
+  $('#foot').innerHTML = `<span>${L('Pretest', 'Vortest')}, ${span(dates[0], dates.at(-1))}. ${L('Not a ranking.', 'Keine Rangliste.')}</span><a href="${report()}">${REPORT()}</a><a href="data/runs.csv" download>${L('All runs as CSV', 'Alle Läufe als CSV')}</a><span>${L('Code MIT, data and texts CC BY 4.0', 'Code MIT, Daten und Texte CC BY 4.0')}</span><a href="imprint/">${L('Imprint and privacy', 'Impressum und Datenschutz')}</a>`;
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   $('.skip').textContent = L('Skip to content', 'Zum Inhalt springen');
   const main = $('#main');

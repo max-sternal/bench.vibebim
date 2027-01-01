@@ -1,0 +1,27 @@
+name: Mistake in a result
+description: "A check, a 3D model or a value of a run looks wrong / Eine Prüfung, ein 3D-Modell oder ein Wert wirkt falsch"
+title: "Result: "
+labels: [correction]
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are public. Please do not enter personal or confidential data. / Issues sind öffentlich. Bitte keine persönlichen oder vertraulichen Daten eintragen."
+  - type: input
+    id: run
+    attributes:
+      label: "Run / Lauf"
+      description: "The part of the address after #run-, or program and task / Der Teil der Adresse nach #run-, oder Programm und Aufgabe"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "What is wrong? / Was stimmt nicht?"
+    validations:
+      required: true
+  - type: checkboxes
+    id: involved
+    attributes:
+      label: "Involvement / Beteiligung"
+      options:
+        - label: "I work on this tool or for its vendor / Ich arbeite an diesem Tool oder beim Anbieter"

@@ -1,0 +1,14 @@
+name: Question
+description: "About the results or the method / Zu den Ergebnissen oder zur Methode"
+title: "Question: "
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are public. Please do not enter personal or confidential data. / Issues sind öffentlich. Bitte keine persönlichen oder vertraulichen Daten eintragen."
+  - type: textarea
+    id: question
+    attributes:
+      label: "Your question / Deine Frage"
+    validations:
+      required: true

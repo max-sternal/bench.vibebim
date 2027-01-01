@@ -52,12 +52,12 @@
   <p class="small muted">Stand: 22. Dezember 2026</p>
 </div></div></section>
 </main>
-<footer><div class="wrap"><a href="../">VibeBIMBench</a><a href="https://atlas.vibebim.org/">VibeBIMAtlas</a></div></footer>
+<footer><div class="wrap"><a href="../">VibeBIMBench</a><a href="https://atlas.vibebim.org/">VibeBIMAtlas</a><a href="https://github.com/max-sternal/bench.vibebim/issues/new/choose" data-de="Etwas fehlt oder ist veraltet? Melden">Missing or outdated? Report it</a></div></footer>
 <script>
 const show = lang => {
   document.documentElement.lang = document.documentElement.dataset.only = lang;
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
-  document.querySelectorAll('nav [data-de]').forEach(a => { a.dataset.en ??= a.textContent; a.textContent = a.dataset[lang]; });
+  document.querySelectorAll('[data-de]').forEach(a => { a.dataset.en ??= a.textContent; a.textContent = a.dataset[lang]; });
   document.title = (lang === 'de' ? 'Impressum und Datenschutz' : 'Imprint and privacy') + ' · VibeBIMBench';
 };
 let lang = 'en';

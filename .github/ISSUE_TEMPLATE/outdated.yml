@@ -1,0 +1,38 @@
+name: Version or detail is outdated
+description: "A version or another value is old or wrong / Eine Version oder andere Angabe ist veraltet oder falsch"
+title: "Outdated: "
+labels: [correction]
+body:
+  - type: markdown
+    attributes:
+      value: "Issues are public. Please do not enter personal or confidential data. / Issues sind öffentlich. Bitte keine persönlichen oder vertraulichen Daten eintragen."
+  - type: input
+    id: tool
+    attributes:
+      label: "Tool or entry / Tool oder Eintrag"
+    validations:
+      required: true
+  - type: input
+    id: shown
+    attributes:
+      label: "Shown on the site / Steht auf der Seite"
+      description: "This is the tested version. A newer one needs new runs. / Das ist die gemessene Version. Eine neuere braucht neue Läufe."
+  - type: textarea
+    id: correct
+    attributes:
+      label: "What is correct? / Was ist richtig?"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: "Source / Quelle"
+      description: "Link that shows it, best a release page / Link, der es belegt, am besten eine Release-Seite"
+    validations:
+      required: true
+  - type: checkboxes
+    id: involved
+    attributes:
+      label: "Involvement / Beteiligung"
+      options:
+        - label: "I work on this tool or for its vendor / Ich arbeite an diesem Tool oder beim Anbieter"

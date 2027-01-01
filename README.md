@@ -13,7 +13,7 @@ the same written brief for every program. Results are grouped by model, reasonin
 - `text.json`: check names and run notes in English and German
 - `vibebim.css`, `film.js`, `icon.svg`, `film/`: design shared with https://atlas.vibebim.org
 
-Found a mistake? Please open an issue and name the run.
+Something missing, outdated or wrong? [Report it](https://github.com/max-sternal/bench.vibebim/issues/new/choose).
 
 Everything in `data/` is generated; corrections are made in the export, not here.
 
